@@ -254,14 +254,17 @@
       overflow: visible;
     }
     .welding-spark {
-      position: absolute;
+      position: absolute !important;
       width: 4px;
       height: 4px;
+      margin: 0 !important;
+      padding: 0 !important;
       border-radius: 50%;
       background: #ffffff;
       box-shadow: 0 0 8px #ffaa00, 0 0 14px #ff6600;
       opacity: 0;
       pointer-events: none;
+      z-index: 10;
       animation: sparkFlyOut var(--duration, 0.7s) cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
     }
     @keyframes sparkFlyOut {
@@ -270,7 +273,7 @@
       100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -50px)) scale(0.15); }
     }
 
-    /* Redes sociales */
+    /* Redes sociales + Ubicación */
     .social-row {
       display: flex;
       justify-content: center;
@@ -308,6 +311,155 @@
       border-color: #fff;
       box-shadow: 0 0 25px rgba(255, 170, 0, 0.95);
       transform: scale(0.94);
+    }
+
+    /* Barra discreta de app de navegación seleccionada */
+    .nav-pref-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -14px 0 22px;
+      font-size: 12px;
+      color: var(--color-muted);
+      flex-wrap: wrap;
+    }
+    .nav-pref-bar strong {
+      color: var(--color-brand-glow);
+    }
+    .nav-pref-mini-icon {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .nav-pref-change-btn {
+      background: transparent;
+      border: 0;
+      color: var(--color-brand-orange);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .nav-pref-change-btn:hover {
+      color: #ffffff;
+    }
+
+    /* Modal Selector de Navegación */
+    .nav-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9998;
+    }
+    .nav-modal {
+      position: fixed;
+      z-index: 9999;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 420px);
+      background: #12161c;
+      border: 1.5px solid var(--color-brand-orange);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px 20px;
+      color: var(--color-text);
+      text-align: center;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 102, 0, 0.25);
+    }
+    .nav-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .nav-modal h2 {
+      font-family: "Teko", sans-serif;
+      font-size: 32px;
+      color: var(--color-brand-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .nav-modal p {
+      font-size: 13px;
+      color: var(--color-muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .nav-app-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .nav-app-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 8px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, #1c222b, #12161c);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .nav-app-option img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      transition: transform 0.22s ease;
+    }
+    .nav-app-option:hover {
+      border-color: var(--color-brand-orange);
+      background: rgba(255, 102, 0, 0.16);
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px rgba(255, 102, 0, 0.4);
+    }
+    .nav-app-option:hover img {
+      transform: scale(1.1);
+    }
+    .nav-app-option.is-selected {
+      border-color: var(--color-brand-orange);
+      background: rgba(255, 102, 0, 0.2);
+      box-shadow: 0 0 16px rgba(255, 102, 0, 0.35);
+    }
+    .nav-app-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-brand-orange);
+      box-shadow: 0 0 8px var(--color-brand-glow);
+      display: none;
+    }
+    .nav-app-option.is-selected .nav-app-badge {
+      display: block;
+    }
+    .nav-modal-note {
+      margin: 16px 0 0 !important;
+      font-size: 12px !important;
+      color: var(--color-muted);
     }
 
     /* Acordeón */
@@ -497,6 +649,7 @@
     .rw-nav-btn {
       --border-width: clamp(1px, 0.0625em, 4px);
       all: unset;
+      display: inline-block;
       cursor: pointer;
       position: relative;
       -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
@@ -534,7 +687,7 @@
       transform: scale(0.95);
     }
 
-    .rw-nav-btn span {
+    .rw-nav-btn > span:not(.welding-spark) {
       position: relative;
       display: flex;
       align-items: center;
@@ -551,12 +704,12 @@
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
     }
 
-    .rw-nav-btn:hover span {
+    .rw-nav-btn:hover > span:not(.welding-spark) {
       color: #ffffff;
       text-shadow: 0 0 15px #ffffff, 0 0 24px var(--color-brand-orange);
     }
 
-    .rw-nav-btn span::after {
+    .rw-nav-btn > span:not(.welding-spark)::after {
       content: "";
       display: block;
       position: absolute;
@@ -579,7 +732,7 @@
         --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
     }
 
-    .rw-nav-btn:hover span::after {
+    .rw-nav-btn:hover > span:not(.welding-spark)::after {
       background-position: 25% 50%;
     }
 
@@ -885,7 +1038,7 @@
       <section class="cta-container" aria-label="Contacto principal">
         <div class="spark-field-wrapper">
           <div class="sparks-emitter" id="mainSparksEmitter"></div>
-          <a class="spark-button" id="btnWhatsappCta" href="https://wa.me/50689246722?text=Hola%20Eddie,%20me%20interesa%20cotizar%20un%20proyecto%20con%20Mobiliario%20Rivera." onclick="handleSparkAction(event, this.href, '_blank')">
+          <a class="spark-button" id="btnWhatsappCta" href="https://wa.me/50689246722?text=Hola%20Eddie%2C%20tengo%20inter%C3%A9s%20en%20cotizar%20este%20proyecto%3A%20" onclick="handleSparkAction(event, this.href, '_blank')">
             <img src="../svgicons/whatsapp.svg" alt="" aria-hidden="true">
             <span>
               <span class="lang-es">Cotizar por WhatsApp</span>
@@ -895,7 +1048,7 @@
         </div>
       </section>
 
-      <!-- Redes Sociales: Estilo cuadrado moderno con iconos ampliados -->
+      <!-- Redes Sociales + Ubicación del Taller -->
       <div class="social-row">
         <a class="social-app-btn iaid-app-btn" href="https://www.facebook.com/SoldaduraRivera" target="_blank" rel="noopener noreferrer" aria-label="Facebook" onclick="handleSparkAction(event, this.href, '_blank')">
           <img src="../svgicons/facebook.svg" alt="Facebook">
@@ -903,6 +1056,23 @@
         <a class="social-app-btn iaid-app-btn" href="https://www.instagram.com/riverwelds" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onclick="handleSparkAction(event, this.href, '_blank')">
           <img src="../svgicons/instagram.svg" alt="Instagram">
         </a>
+        <button class="social-app-btn iaid-app-btn" type="button" id="btnWorkshopLocation" title="Ubicación del taller" aria-label="Ubicación del taller" onclick="handleLocationClick(event)">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ff6600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Indicador persistente para cambiar app de navegación -->
+      <div id="navPrefBar" class="nav-pref-bar" hidden>
+        <img id="navPrefIcon" class="nav-pref-mini-icon" src="" alt="" aria-hidden="true">
+        <span class="lang-es">Ruta con <strong id="navPrefNameEs"></strong></span>
+        <span class="lang-en">Route via <strong id="navPrefNameEn"></strong></span>
+        <button type="button" class="nav-pref-change-btn" onclick="openNavModal()">
+          <span class="lang-es">Cambiar</span>
+          <span class="lang-en">Change</span>
+        </button>
       </div>
 
       <!-- Acordeones de Servicios -->
@@ -982,7 +1152,7 @@
         </div>
       </section>
 
-      <!-- Botones de Utilidad Debajo del Acordeón con chispas -->
+      <!-- Botones de Utilidad Debajo del Carrusel con chispas -->
       <section class="iaid-icon-bar" aria-label="Herramientas de tarjeta">
         <!-- 1. VCF Contacto -->
         <a class="iaid-app-btn" href="./Mobiliario_Rivera.vcf" download="Mobiliario_Rivera.vcf" title="Agrégueme a sus contactos" aria-label="Agrégueme a sus contactos" onclick="handleSparkAction(event, this.href, '_self')">
@@ -1026,13 +1196,48 @@
     </ol>
   </div>
 
+  <!-- Modal Selector de App de Navegación -->
+  <div id="navModalBackdrop" class="nav-modal-backdrop" hidden onclick="closeNavModal()"></div>
+  <div id="navModal" class="nav-modal" role="dialog" aria-modal="true" aria-labelledby="navModalTitle" hidden>
+    <button class="nav-modal-close" type="button" aria-label="Cerrar" onclick="closeNavModal()">×</button>
+    <h2 id="navModalTitle">
+      <span class="lang-es">Cómo llegar al taller</span>
+      <span class="lang-en">Directions to Workshop</span>
+    </h2>
+    <p>
+      <span class="lang-es">Toque su aplicación preferida. Guardaremos su elección para abrirla directo la próxima vez.</span>
+      <span class="lang-en">Tap your preferred app. We will save your choice to open it directly next time.</span>
+    </p>
+    <div class="nav-app-options">
+      <button type="button" class="nav-app-option" data-nav-app="waze" onclick="selectNavApp('waze')">
+        <span class="nav-app-badge" aria-hidden="true"></span>
+        <img src="../svgicons/waze.svg" alt="Waze">
+        <span>Waze</span>
+      </button>
+      <button type="button" class="nav-app-option" data-nav-app="google" onclick="selectNavApp('google')">
+        <span class="nav-app-badge" aria-hidden="true"></span>
+        <img src="../svgicons/google-maps.svg" alt="Google Maps">
+        <span>Google Maps</span>
+      </button>
+      <button type="button" class="nav-app-option" data-nav-app="apple" onclick="selectNavApp('apple')">
+        <span class="nav-app-badge" aria-hidden="true"></span>
+        <img src="../svgicons/apple-maps.svg" alt="Apple Maps">
+        <span>Apple Maps</span>
+      </button>
+    </div>
+    <p class="nav-modal-note">
+      <span class="lang-es">Puede cambiar esta opción en cualquier momento.</span>
+      <span class="lang-en">You can change this option anytime.</span>
+    </p>
+  </div>
+
   <!-- Swiper.js Script -->
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 
   <script src="./js/scriptlanguage.js"></script>
   <script src="./js/script.js" defer></script>
 
-<!-- GESTOR DEL MODAL DE AUDIO Y REPRODUCCIÓN EN SCROLL (CON MEMORIA DE SESIÓN) -->
+  <!-- GESTOR DEL MODAL DE AUDIO Y REPRODUCCIÓN EN SCROLL (CON MEMORIA DE SESIÓN) -->
   <script>
     (function () {
       "use strict";
@@ -1058,7 +1263,6 @@
       const savedPref = sessionStorage.getItem(STORAGE_AUDIO_KEY);
 
       if (savedPref !== null) {
-        // Si ya eligió antes, ocultamos el modal de inmediato
         if (audioModal) {
           audioModal.classList.add("is-hidden");
         }
@@ -1081,7 +1285,7 @@
             const p = bgVideo.play();
             if (p !== undefined) {
               p.then(() => {
-                bgVideo.pause(); // Queda listo para el scroll
+                bgVideo.pause();
               }).catch(() => {});
             }
           }
@@ -1198,8 +1402,8 @@
         });
       }
 
-      // 2. Chispas para los botones de la barra inferior, redes sociales y carrusel
-      document.querySelectorAll(".iaid-app-btn, .spark-nav-btn").forEach((btn) => {
+      // 2. Chispas para los botones de la barra inferior y redes sociales
+      document.querySelectorAll(".iaid-app-btn").forEach((btn) => {
         btn.addEventListener("mouseenter", () => {
           emitSparkBurst(btn, 6, false);
         });
@@ -1207,8 +1411,20 @@
           emitSparkBurst(btn, 18, true);
         });
       });
+
+      // 3. Chispas para los botones del carrusel (emitidas en .button-wrap para no alterar el botón)
+      document.querySelectorAll(".spark-nav-btn").forEach((btn) => {
+        const sparkHost = btn.parentElement || btn;
+        btn.addEventListener("mouseenter", () => {
+          emitSparkBurst(sparkHost, 6, false);
+        });
+        btn.addEventListener("click", () => {
+          emitSparkBurst(sparkHost, 18, true);
+        });
+      });
     })();
   </script>
+
   <!-- CARRUSEL MULTIMEDIA BILINGÜE (SWIPER COVERFLOW) -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -1369,6 +1585,128 @@
 
       updateMediaAndCaptions();
     });
+  </script>
+
+  <!-- GESTOR DE UBICACIÓN Y APP DE NAVEGACIÓN PERSISTENTE -->
+  <script>
+    (function () {
+      "use strict";
+
+      const NAV_STORAGE_KEY = "mobiliarioRiveraNavApp";
+      const WORKSHOP_LAT = "9.900849";
+      const WORKSHOP_LNG = "-84.063327";
+
+      const DEFAULT_PIN_SVG =
+        '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ff6600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+
+      const NAV_APPS = {
+        waze: {
+          label: "Waze",
+          icon: "../svgicons/waze.svg",
+          url: "https://waze.com/ul/hd1u0r46uw"
+        },
+        google: {
+          label: "Google Maps",
+          icon: "../svgicons/google-maps.svg",
+          url: `https://www.google.com/maps/dir/?api=1&destination=${WORKSHOP_LAT},${WORKSHOP_LNG}`
+        },
+        apple: {
+          label: "Apple Maps",
+          icon: "../svgicons/apple-maps.svg",
+          url: `https://maps.apple.com/?daddr=${WORKSHOP_LAT},${WORKSHOP_LNG}&dirflg=d`
+        }
+      };
+
+      function getSavedNavApp() {
+        try {
+          const saved = localStorage.getItem(NAV_STORAGE_KEY);
+          return saved && NAV_APPS[saved] ? saved : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function updateNavPrefUI() {
+        const savedKey = getSavedNavApp();
+        const bar = document.getElementById("navPrefBar");
+        const iconEl = document.getElementById("navPrefIcon");
+        const nameEs = document.getElementById("navPrefNameEs");
+        const nameEn = document.getElementById("navPrefNameEn");
+        const mainBtn = document.getElementById("btnWorkshopLocation");
+
+        // Resaltar la tarjeta activa dentro del modal
+        document.querySelectorAll(".nav-app-option[data-nav-app]").forEach((opt) => {
+          opt.classList.toggle("is-selected", opt.dataset.navApp === savedKey);
+        });
+
+        if (savedKey) {
+          const app = NAV_APPS[savedKey];
+          if (iconEl) iconEl.src = app.icon;
+          if (nameEs) nameEs.textContent = app.label;
+          if (nameEn) nameEn.textContent = app.label;
+          if (bar) bar.hidden = false;
+          if (mainBtn) {
+            mainBtn.innerHTML = `<img src="${app.icon}" alt="${app.label}">`;
+            mainBtn.title = app.label;
+            mainBtn.setAttribute("aria-label", app.label);
+          }
+        } else {
+          if (bar) bar.hidden = true;
+          if (mainBtn) {
+            mainBtn.innerHTML = DEFAULT_PIN_SVG;
+          }
+        }
+      }
+
+      window.openNavModal = function openNavModal() {
+        updateNavPrefUI();
+        const backdrop = document.getElementById("navModalBackdrop");
+        const modal = document.getElementById("navModal");
+        if (backdrop) backdrop.hidden = false;
+        if (modal) modal.hidden = false;
+      };
+
+      window.closeNavModal = function closeNavModal() {
+        const backdrop = document.getElementById("navModalBackdrop");
+        const modal = document.getElementById("navModal");
+        if (backdrop) backdrop.hidden = true;
+        if (modal) modal.hidden = true;
+      };
+
+      window.selectNavApp = function selectNavApp(appKey) {
+        if (!NAV_APPS[appKey]) return;
+        try {
+          localStorage.setItem(NAV_STORAGE_KEY, appKey);
+        } catch (e) {}
+        updateNavPrefUI();
+        window.closeNavModal();
+        window.open(NAV_APPS[appKey].url, "_blank", "noopener,noreferrer");
+      };
+
+      window.handleLocationClick = function handleLocationClick(event) {
+        const savedKey = getSavedNavApp();
+        if (savedKey) {
+          window.handleSparkAction(event, NAV_APPS[savedKey].url, "_blank");
+        } else {
+          event.preventDefault();
+          const btn = event.currentTarget;
+          btn.classList.add("is-sparking");
+          setTimeout(() => {
+            btn.classList.remove("is-sparking");
+            window.openNavModal();
+          }, 350);
+        }
+      };
+
+      document.addEventListener("keydown", function (e) {
+        const modal = document.getElementById("navModal");
+        if (e.key === "Escape" && modal && !modal.hidden) {
+          window.closeNavModal();
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", updateNavPrefUI);
+    })();
   </script>
 </body>
 </html>

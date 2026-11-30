@@ -22,9 +22,9 @@
   <link rel="icon" type="image/png" href="./Grupo-Tsunami-icon-50x50.png" />
   <link rel="apple-touch-icon" href="../icons/Grupo-Tsunami-icon-192x192.png" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --black: #000000;
@@ -37,7 +37,6 @@
       --soft-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --glide-ease: cubic-bezier(0.4, 0, 0.2, 1);
       --carousel-step: 76px;
-      /* Single source of truth so .content NEVER starts under the curtain */
       --curtain-solid-h: clamp(170px, calc(32vh - 50px), 250px);
       --curtain-fade-h: 60px;
       --curtain-total-h: calc(var(--curtain-solid-h) + var(--curtain-fade-h));
@@ -84,7 +83,7 @@
       font-size: clamp(19px, 3.8vw, 28px);
       line-height: 1.25;
       margin: 0;
-	  text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     p {
@@ -122,7 +121,6 @@
       opacity: 1;
     }
 
-    /* Subtle dark veil so foreground cards remain crisp over bright photos */
     #bg01::after {
       content: "";
       position: absolute;
@@ -134,7 +132,6 @@
 
     /* ======================
        FIXED WOW HEADER STAGE
-       (Adjusted Black Faded Curtain + Gliding Main Logo + Top-Right 3D Carousel)
     ====================== */
 
     .header-stage {
@@ -144,8 +141,6 @@
       pointer-events: none;
     }
 
-    /* Black Faded Curtain:
-       Initial state driven by CSS vars (-50px solid black total, 60px crisp fade) */
     .header-stage::after {
       content: "";
       position: fixed;
@@ -166,7 +161,6 @@
       transition: height 900ms var(--glide-ease);
     }
 
-    /* Scrolled state: compact curtain with 50px fade */
     body.is-scrolled .header-stage::after {
       height: clamp(180px, calc(38vh - 80px), 300px);
       background: linear-gradient(
@@ -179,7 +173,6 @@
       );
     }
 
-    /* Prominent Grupo Tsunami Hero Logo (+15% hero size -> glides to lowered/inset top-left) */
     .main-logo-wrap {
       position: fixed;
       top: 26px;
@@ -237,7 +230,6 @@
       opacity: 0;
       transform: translateY(-12px) scale(0.95);
       pointer-events: none;
-      /* Smooth immediate fade-out when scrolling back to top */
       transition:
         opacity 380ms var(--glide-ease) 0ms,
         transform 380ms var(--glide-ease) 0ms;
@@ -247,7 +239,6 @@
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
-      /* 900ms logo glide + 500ms pause = 1400ms delay before appearing smoothly */
       transition:
         opacity 700ms var(--glide-ease) 1400ms,
         transform 700ms var(--glide-ease) 1400ms;
@@ -376,14 +367,12 @@
       margin: 0 auto;
     }
 
-    /* Mathematically locked to start strictly BELOW the entire curtain (+10px breathing room) */
     .under-logo-space {
       width: 100%;
       height: calc(var(--curtain-total-h) + 10px);
       flex-shrink: 0;
     }
 
-    /* Exact .content container style from Kenneth Bolaños */
     .content {
       display: flex;
       flex-wrap: wrap;
@@ -625,14 +614,14 @@
       font-size: 15px;
       font-weight: 900;
       color: #ffffff;
-	  text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     .brand-acc-tag {
       font-size: 12px;
       color: rgba(255, 255, 255, 0.68);
       margin-top: 2px;
-	  text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     .brand-acc-plus {
@@ -669,7 +658,7 @@
     }
 
     .brand-accordion.is-open .brand-acc-panel {
-      max-height: 420px;
+      max-height: 520px;
     }
 
     .brand-acc-body {
@@ -682,7 +671,7 @@
       font-size: 13.5px;
       color: rgba(255, 255, 255, 0.84);
       line-height: 1.6;
-	  text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 1px 1px 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     .brand-acc-actions {
@@ -695,6 +684,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 7px;
       padding: 9px 14px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -702,15 +692,30 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
+      cursor: pointer;
       transition: all 240ms ease;
     }
 
-    .brand-mini-btn.primary {
+    .brand-btn-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+	.brand-mini-btn.primary {
+      padding: 7px 15px;
       border-color: rgba(252, 246, 186, 0.65);
       background: var(--gold-metallic);
       color: #1a1204;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
       box-shadow: var(--gold-shadow);
+    }
+
+    .brand-mini-btn.primary .brand-btn-icon {
+      width: auto;
+      height: 24px;
+      filter: brightness(0);
     }
 
     .brand-mini-btn.primary:hover {
@@ -719,6 +724,31 @@
 
     .brand-mini-btn:hover {
       transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .nav-pref-bar {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .nav-pref-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 220ms ease, border-color 220ms ease;
+    }
+
+    .nav-pref-reset-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
       border-color: var(--gold);
     }
 
@@ -756,10 +786,10 @@
 
     .connect-icons {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       width: 100%;
-      max-width: 720px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -898,7 +928,7 @@
     }
 
     /* ======================
-       IOS A2HS MODAL MODULE
+       SHARED MODALS (iOS A2HS & NAVIGATION APP PICKER)
     ====================== */
 
     .ios-a2hs-backdrop {
@@ -986,6 +1016,69 @@
       cursor: pointer;
     }
 
+    .nav-app-options {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 8px;
+    }
+
+.nav-app-choice {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 220ms var(--soft-ease), border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+    }
+
+    .nav-app-choice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-app-choice-icon {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .nav-app-choice:hover,
+    .nav-app-choice:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.2);
+      outline: none;
+    }
+
+    .nav-app-choice.is-selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.22);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .nav-app-choice small {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .nav-pref-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
     /* ======================
        RESPONSIVE TUNING
     ====================== */
@@ -1060,7 +1153,7 @@
     <div id="bgSlideB" class="bg-slide"></div>
   </section>
 
-  <!-- Fixed WOW Header Stage (Adjusted Black Faded Curtain + Gliding Main Logo + 3D Vertical Carousel) -->
+  <!-- Fixed WOW Header Stage -->
   <header class="header-stage" aria-label="Grupo Tsunami y sus marcas">
     <button
       id="mainLogoBtn"
@@ -1112,7 +1205,7 @@
       <div class="container">
         <div class="under-logo-space" aria-hidden="true"></div>
 
-        <!-- Main Contact Container (Kenneth Bolaños .content Style) -->
+        <!-- Main Contact Container -->
         <main class="content">
           <div class="contact-info">
             <div class="language-buttons" aria-label="Selector de idioma">
@@ -1197,14 +1290,18 @@
                     <span class="lang-en">Premium Brazilian open-fire cuts, gourmet salad bar, and an unforgettable hospitality experience.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_FOGO_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web / Reservas</span>
-                      <span class="lang-en">Website / Reservations</span>
+                    <a class="brand-mini-btn primary" href="https://www.opentable.com/r/fogo-rodizio-escazu?corrid=516eb1d8-ad28-4355-86dc-32899a12ddfc&avt=eyJ2IjozLCJtIjoxLCJwIjowLCJzIjoxLCJuIjowfQ&p=2&sd=2026-11-26T19%3A00%3A00" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/restaurant-reservation.svg" alt="" aria-hidden="true" />
+                      <span class="lang-es">Reservaciones</span>
+                      <span class="lang-en">Reservations</span>
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_FOGO_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_FOGO_MAPS_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Ubicación</span>
-                      <span class="lang-en">Location</span>
+                    <a class="brand-mini-btn" href="https://www.facebook.com/FogoRodizio/" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
+                      Facebook
+                    </a>
+                    <a class="brand-mini-btn" href="https://www.instagram.com/fogoresort/" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
                     </a>
                   </div>
                 </div>
@@ -1233,15 +1330,29 @@
                     <span class="lang-en">Est. 2010 — blending contemporary fine dining, curated wines &amp; spirits, art, and vibrant music.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_GRAFFITI_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web / Reservas</span>
-                      <span class="lang-en">Website / Reservations</span>
+                    <a class="brand-mini-btn primary" href="https://www.opentable.com/r/graffiti-wine-bistro-jaco?corrid=6c0bc488-e674-497f-8082-8b245b87f9b2&avt=eyJ2IjozLCJtIjowLCJwIjowLCJzIjowLCJuIjowfQ&p=2&sd=2026-11-26T19%3A00%3A00" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/restaurant-reservation.svg" alt="" aria-hidden="true" />
+                      <span class="lang-es">Reservaciones</span>
+                      <span class="lang-en">Reservations</span>
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_GRAFFITI_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_GRAFFITI_MAPS_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Ubicación</span>
-                      <span class="lang-en">Location</span>
+                    <a class="brand-mini-btn" href="https://www.facebook.com/graffitirestro/" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
+                      Facebook
                     </a>
+					<a class="brand-mini-btn" href="https://www.instagram.com/graffitibistrocr/" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
+                    </a>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="graffiti-santa-ana">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span class="lang-es">Santa Ana</span>
+                      <span class="lang-en">Santa Ana</span>
+                    </button>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="graffiti-jaco">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span class="lang-es">Jacó</span>
+                      <span class="lang-en">Jacó</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1269,15 +1380,19 @@
                     <span class="lang-en">Artisanal pastas, traditional Italian recipes, and classic pairings in a warm, refined setting.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_PONTE_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web / Reservas</span>
-                      <span class="lang-en">Website / Reservations</span>
+                    <a class="brand-mini-btn" href="https://www.facebook.com/pontevecchiocr" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
+                      Facebook
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_PONTE_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_PONTE_MAPS_URL" target="_blank" rel="noopener noreferrer">
+                    <a class="brand-mini-btn" href="https://www.instagram.com/pontevecchiocr" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
+                    </a>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="ponte">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                       <span class="lang-es">Ubicación</span>
                       <span class="lang-en">Location</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1305,15 +1420,19 @@
                     <span class="lang-en">Fresh coastal flavors, tropical cocktails, and the laid-back spirit of Costa Rica's beaches.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_SURFER_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web / Reservas</span>
-                      <span class="lang-en">Website / Reservations</span>
+                    <a class="brand-mini-btn" href="https://www.facebook.com/p/The-Surfer-House-61571004501838" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
+                      Facebook
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_SURFER_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_SURFER_MAPS_URL" target="_blank" rel="noopener noreferrer">
+                    <a class="brand-mini-btn" href="https://www.instagram.com/thesurferhouse" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
+                    </a>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="surfer">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                       <span class="lang-es">Ubicación</span>
                       <span class="lang-en">Location</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1341,15 +1460,34 @@
                     <span class="lang-en">Signature rolls, fresh Pacific ingredients, and Asian craft cocktails across our Costa Rica locations.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_TSUNAMI_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web / Reservas</span>
-                      <span class="lang-en">Website / Reservations</span>
+                    <a class="brand-mini-btn primary" href="https://www.opentable.com/r/tsunami-sushi-jaco-jaco-beach-jaco-puntarenas" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/restaurant-reservation.svg" alt="" aria-hidden="true" />
+                      <span class="lang-es">Reservaciones</span>
+                      <span class="lang-en">Reservations</span>
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_TSUNAMI_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_TSUNAMI_MAPS_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Ubicación</span>
-                      <span class="lang-en">Location</span>
+                    <a class="brand-mini-btn" href="https://www.facebook.com/pages/Tsunami-Sushi/202211519801564" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
+                      Facebook
                     </a>
+                    <a class="brand-mini-btn" href="https://www.instagram.com/tsunamisushicr/" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
+                    </a>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="tsunami-escazu">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span class="lang-es">Escazú</span>
+                      <span class="lang-en">Escazú</span>
+                    </button>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="tsunami-dent">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span class="lang-es">Barrio Dent</span>
+                      <span class="lang-en">Barrio Dent</span>
+                    </button>
+                    <button type="button" class="brand-mini-btn nav-location-btn" data-nav-key="tsunami-heredia">
+                      <svg class="brand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span class="lang-es">Paseo de las Flores</span>
+                      <span class="lang-en">Paseo de las Flores</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1377,15 +1515,22 @@
                     <span class="lang-en">Strategic partnerships, private dining, corporate events, and elevated culinary management.</span>
                   </p>
                   <div class="brand-acc-actions">
-                    <a class="brand-mini-btn primary" href="REEMPLAZAR_TRIUM_WEB_URL" target="_blank" rel="noopener noreferrer">
-                      <span class="lang-es">Sitio Web</span>
-                      <span class="lang-en">Website</span>
+                    <a class="brand-mini-btn" href="https://www.instagram.com/trium_cr" target="_blank" rel="noopener noreferrer">
+                      <img class="brand-btn-icon" src="../svgicons/instagram.svg" alt="" aria-hidden="true" />
+                      Instagram
                     </a>
-                    <a class="brand-mini-btn" href="REEMPLAZAR_TRIUM_IG_URL" target="_blank" rel="noopener noreferrer">Instagram</a>
                   </div>
                 </div>
               </div>
             </article>
+          </div>
+
+		  <div id="navPrefBar" class="nav-pref-bar" hidden>
+            <button id="changeNavAppBtn" type="button" class="nav-pref-reset-btn" onclick="openNavAppModal(null)">
+              <img id="navPrefIcon" class="nav-pref-icon" src="" alt="" aria-hidden="true" hidden />
+              <span class="lang-es">Cambiar app (<strong id="navPrefNameEs"></strong>)</span>
+              <span class="lang-en">Change app (<strong id="navPrefNameEn"></strong>)</span>
+            </button>
           </div>
         </section>
 
@@ -1397,31 +1542,14 @@
           </h2>
 
           <p>
-            <span class="lang-es">Sigue nuestras novedades, eventos especiales o inicia una conversación directa con Juan Ignacio.</span>
-            <span class="lang-en">Follow our latest news, special events, or start a direct conversation with Juan Ignacio.</span>
+            <span class="lang-es">Sigue nuestras novedades, eventos especiales o inicia una conversación directa con nosotros.</span>
+            <span class="lang-en">Follow our latest news, special events, or start a direct conversation with us.</span>
           </p>
 
           <div class="connect-icons" aria-label="Redes sociales y contacto de Grupo Tsunami">
             <a
               class="connect-button"
-              href="https://www.facebook.com/GrupoTsunamiCR"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir Facebook de Grupo Tsunami"
-            >
-              <img src="../svgicons/facebook.svg" alt="" aria-hidden="true" />
-              <span>
-                <span class="connect-label">Facebook</span>
-                <span class="connect-helper">
-                  <span class="lang-es">Danos un "Like"</span>
-                  <span class="lang-en">Like us!</span>
-                </span>
-              </span>
-            </a>
-
-            <a
-              class="connect-button"
-              href="REEMPLAZAR_GRUPO_TSUNAMI_INSTAGRAM_URL"
+              href="https://www.instagram.com/trium_cr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir Instagram de Grupo Tsunami"
@@ -1439,10 +1567,10 @@
             <a
               id="connectWhatsappButton"
               class="connect-button"
-              href="https://wa.me/50684294196"
+              href="https://wa.me/50685007008"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Iniciar chat de WhatsApp con Juan Ignacio Castro"
+              aria-label="Iniciar chat de WhatsApp con Grupo Tsunami"
             >
               <img src="../svgicons/whatsapp.svg" alt="" aria-hidden="true" />
               <span>
@@ -1485,6 +1613,55 @@
       </div>
     </div>
   </section>
+
+  <!-- Navigation App Preference Modal -->
+  <div id="nav-app-backdrop" class="ios-a2hs-backdrop" hidden onclick="closeNavAppModal()"></div>
+
+  <div
+    id="nav-app-modal"
+    class="ios-a2hs-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="nav-app-title"
+    aria-describedby="nav-app-desc"
+    hidden
+  >
+    <button class="ios-a2hs-close" type="button" aria-label="Close" onclick="closeNavAppModal()">×</button>
+
+    <h2 id="nav-app-title" class="ios-a2hs-title">
+      <span class="lang-es">Elige tu app de navegación</span>
+      <span class="lang-en">Choose your navigation app</span>
+    </h2>
+
+    <p id="nav-app-desc" class="ios-a2hs-desc">
+      <span class="lang-es">Tu preferencia quedará guardada para abrir futuras ubicaciones automáticamente.</span>
+      <span class="lang-en">Your preference will be saved to open future locations automatically.</span>
+    </p>
+
+<div class="nav-app-options">
+      <button type="button" class="nav-app-choice" data-app="waze" onclick="selectNavigationApp('waze')">
+        <span class="nav-app-choice-left">
+          <img class="nav-app-choice-icon" src="../svgicons/waze.svg" alt="" aria-hidden="true" />
+          <span>Waze</span>
+        </span>
+        <small>iOS / Android</small>
+      </button>
+      <button type="button" class="nav-app-choice" data-app="google" onclick="selectNavigationApp('google')">
+        <span class="nav-app-choice-left">
+          <img class="nav-app-choice-icon" src="../svgicons/google-maps.svg" alt="" aria-hidden="true" />
+          <span>Google Maps</span>
+        </span>
+        <small>iOS / Android / Web</small>
+      </button>
+      <button type="button" class="nav-app-choice" data-app="apple" onclick="selectNavigationApp('apple')">
+        <span class="nav-app-choice-left">
+          <img class="nav-app-choice-icon" src="../svgicons/apple-maps.svg" alt="" aria-hidden="true" />
+          <span>Apple Maps</span>
+        </span>
+        <small>iPhone / iPad</small>
+      </button>
+    </div>
+  </div>
 
   <!-- iOS Add-to-Home-Screen Modal -->
   <div id="ios-a2hs-backdrop" class="ios-a2hs-backdrop" hidden></div>
@@ -1558,7 +1735,6 @@
       const layerB = document.getElementById("bgSlideB");
       if (!layerA || !layerB || !slideImages.length) return;
 
-      // Preload all WebP slides silently in background
       slideImages.forEach((src) => {
         const img = new Image();
         img.src = src;
@@ -1567,7 +1743,6 @@
       let currentIndex = 0;
       let showingA = true;
 
-      // Show first image immediately
       layerA.style.backgroundImage = `url('${slideImages[0]}')`;
       requestAnimationFrame(() => {
         layerA.classList.add("is-visible");
@@ -1840,11 +2015,17 @@
 
       const CLIENT_LANG_KEY = "grupoTsunamiLanguage";
       const OWNER_PHONE = "50684294196";
+      const CONNECT_PHONE = "50685007008";
       const OWNER_EMAIL = "juanignacio@grupotsunami.com";
 
       const whatsappMessages = {
         es: "Hola Juan Ignacio (Grupo Tsunami). Deseo más información.\nMi nombre es: \nMi correo es: \nMi teléfono es: ",
         en: "Hello Juan Ignacio (Grupo Tsunami). I would like more information.\nMy name is: \nMy email is: \nMy phone is: "
+      };
+
+      const connectWhatsappMessages = {
+        es: "Hola Grupo Tsunami. Deseo más información.\nMi nombre es: \nMi correo es: \nMi teléfono es: ",
+        en: "Hello Grupo Tsunami. I would like more information.\nMy name is: \nMy email is: \nMy phone is: "
       };
 
       const emailSubjects = {
@@ -1854,7 +2035,7 @@
 
       const emailBodies = {
         es: "Saludos Juan Ignacio,\n\nDeseo más información acerca de Grupo Tsunami y sus restaurantes.\n\nMi nombre es:\nMi correo es:\nMi teléfono es:",
-        en: "Hello Juan Ignacio,\n\nI would like more information about Grupo Tsunami and its restaurants.\n\nMy name is:\nMi correo es:\nMy phone is:"
+        en: "Hello Juan Ignacio,\n\nI would like more information about Grupo Tsunami and its restaurants.\n\nMy name is:\nMy email is:\nMy phone is:"
       };
 
       function getCurrentLanguage() {
@@ -1867,15 +2048,16 @@
 
       function updateTranslatedActionLinks() {
         const lang = getCurrentLanguage();
-        const waHref = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(whatsappMessages[lang])}`;
+        const ownerWaHref = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(whatsappMessages[lang])}`;
+        const connectWaHref = `https://wa.me/${CONNECT_PHONE}?text=${encodeURIComponent(connectWhatsappMessages[lang])}`;
         const mailHref = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(emailSubjects[lang])}&body=${encodeURIComponent(emailBodies[lang])}`;
 
         const mainWa = document.getElementById("mainWhatsappButton");
         const connectWa = document.getElementById("connectWhatsappButton");
         const mainMail = document.getElementById("mainEmailButton");
 
-        if (mainWa) mainWa.href = waHref;
-        if (connectWa) connectWa.href = waHref;
+        if (mainWa) mainWa.href = ownerWaHref;
+        if (connectWa) connectWa.href = connectWaHref;
         if (mainMail) mainMail.href = mailHref;
       }
 
@@ -1884,7 +2066,182 @@
     })();
   </script>
 
-  <!-- 5. iOS Add-to-Home-Screen Modal & Service Worker -->
+  <!-- 5. Persistent Navigation App Selector (Waze / Google Maps / Apple Maps) -->
+  <script>
+    (function () {
+      "use strict";
+
+      const NAV_PREF_KEY = "grupoTsunamiNavApp";
+	  const APP_LABELS = {
+        waze: "Waze",
+        google: "Google Maps",
+        apple: "Apple Maps"
+      };
+
+      const APP_ICONS = {
+        waze: "../svgicons/waze.svg",
+        google: "../svgicons/google-maps.svg",
+        apple: "../svgicons/apple-maps.svg"
+      };
+
+const LOCATIONS = {
+        "graffiti-santa-ana": {
+          query: "Graffiti Wine Bistro, Trade Center, Ruta 27, Piedades, Santa Ana, San José, Costa Rica",
+          google: "https://www.google.com/maps/dir//Trade+Center,+Ruta+27,+San+Jos%C3%A9,+Piedades,+10905/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8fa0ffa7ec7f33b3:0x2336b26aa2fd4813?entry=s&ved=1t:269504&ictx=111"
+        },
+        "graffiti-jaco": {
+          query: "Graffiti Wine Bistro, Jaco Walk Open Air Shopping Center, Av. Pastor Díaz, Jacó, Puntarenas, Costa Rica",
+          google: "https://www.google.com/maps/dir//Jaco+Walk+Open+Air+Shopping+Center,+Av.+Pastor+D%C3%ADaz,+Provincia+de+Puntarenas,+Jac%C3%B3,+61101/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8fa1c7405878d677:0x919825b79d17224d?entry=s&ved=1t:269504&ictx=111"
+        },
+        ponte: {
+          query: "Ponte Vecchio Ristorante, San Antonio de Escazú, San José, Costa Rica",
+          google: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent("Ponte Vecchio Ristorante, VVW6+3X San Antonio, San José Province, Costa Rica")
+        },
+        surfer: {
+          query: "The Surfer House, Av. Pastor Díaz, Jacó, Puntarenas, Costa Rica",
+          google: "https://maps.app.goo.gl/Ft1brVidXryTcdXo8"
+        },
+        "tsunami-escazu": {
+          query: "Tsunami Sushi Escazú, Plaza Real, San Rafael de Escazú, San José, Costa Rica",
+          google: "https://www.google.com/maps/dir//Sushi+Tsunami+%E2%80%A2+Escaz%C3%BA,+contiguo+a+Mc+Donald%C2%B4s,+Centro+Comercial+Plaza+Real,+San+Jos%C3%A9+Province,+San+Rafael+de+Escaz%C3%BA,+Guachipelin/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8fa0fc79a7d790e1:0x73c5d71ceeb6c92?sa=X&ved=1t:57443&ictx=111"
+        },
+        "tsunami-dent": {
+          query: "Sushi Tsunami Barrio Dent, Edificio Sigma, Boulevard Dent, San José, Costa Rica",
+          google: "https://www.google.com/maps/dir//Sushi+Tsunami+%E2%80%A2+Dent,+WWMR%2BPRR+Edificio+Sigma+Boulevard+Dent+San+Jos%C3%A9,+San+Jos%C3%A9,+Dent,+11501/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8fa0e381ea15d7b5:0xfcd185ae64c1af11?sa=X&ved=1t:57443&ictx=111"
+        },
+        "tsunami-heredia": {
+          query: "Tsunami Sushi, Paseo de las Flores, Heredia, Costa Rica",
+          google: "https://www.google.com/maps/dir//XVPQ%2B4GF+Tsunami+Sushi,+Paseo+de+las+Flores,+Heredia/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8fa0fb002df33b4f:0xd7566e8cfde55f70?sa=X&ved=1t:57443&ictx=111"
+        }
+      };
+
+      let pendingLocationKey = null;
+
+      function getSavedNavApp() {
+        try {
+          const val = localStorage.getItem(NAV_PREF_KEY);
+          return APP_LABELS[val] ? val : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+	  function updateNavPrefUI() {
+        const saved = getSavedNavApp();
+        const bar = document.getElementById("navPrefBar");
+        const iconEl = document.getElementById("navPrefIcon");
+        const nameEs = document.getElementById("navPrefNameEs");
+        const nameEn = document.getElementById("navPrefNameEn");
+
+        document.querySelectorAll(".nav-app-choice").forEach((btn) => {
+          btn.classList.toggle("is-selected", btn.dataset.app === saved);
+        });
+
+        if (saved && APP_ICONS[saved]) {
+          if (iconEl) {
+            iconEl.src = APP_ICONS[saved];
+            iconEl.hidden = false;
+          }
+          if (nameEs) nameEs.textContent = APP_LABELS[saved];
+          if (nameEn) nameEn.textContent = APP_LABELS[saved];
+          if (bar) bar.hidden = false;
+
+          document.querySelectorAll(".nav-location-btn").forEach((btn) => {
+            const currentIcon = btn.querySelector(".brand-btn-icon");
+            if (currentIcon && currentIcon.tagName.toLowerCase() === "img") {
+              currentIcon.src = APP_ICONS[saved];
+            } else if (currentIcon) {
+              const img = document.createElement("img");
+              img.className = "brand-btn-icon";
+              img.src = APP_ICONS[saved];
+              img.alt = "";
+              img.setAttribute("aria-hidden", "true");
+              currentIcon.replaceWith(img);
+            }
+          });
+        } else {
+          if (iconEl) iconEl.hidden = true;
+          if (bar) bar.hidden = true;
+        }
+      }
+
+      function buildNavigationUrl(app, locationKey) {
+        const loc = LOCATIONS[locationKey];
+        if (!loc) return null;
+
+        if (app === "waze") {
+          return `https://waze.com/ul?q=${encodeURIComponent(loc.query)}&navigate=yes`;
+        }
+        if (app === "apple") {
+          return `https://maps.apple.com/?daddr=${encodeURIComponent(loc.query)}&dirflg=d`;
+        }
+        return loc.google;
+      }
+
+      function launchNavigation(app, locationKey) {
+        const url = buildNavigationUrl(app, locationKey);
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+
+      window.openNavAppModal = function openNavAppModal(locationKey) {
+        pendingLocationKey = locationKey || null;
+        const backdrop = document.getElementById("nav-app-backdrop");
+        const modal = document.getElementById("nav-app-modal");
+        if (backdrop) backdrop.hidden = false;
+        if (modal) modal.hidden = false;
+      };
+
+      window.closeNavAppModal = function closeNavAppModal() {
+        pendingLocationKey = null;
+        const backdrop = document.getElementById("nav-app-backdrop");
+        const modal = document.getElementById("nav-app-modal");
+        if (backdrop) backdrop.hidden = true;
+        if (modal) modal.hidden = true;
+      };
+
+      window.selectNavigationApp = function selectNavigationApp(app) {
+        if (!APP_LABELS[app]) return;
+        try {
+          localStorage.setItem(NAV_PREF_KEY, app);
+        } catch (e) {}
+
+        const targetKey = pendingLocationKey;
+        closeNavAppModal();
+        updateNavPrefUI();
+
+        if (targetKey) {
+          launchNavigation(app, targetKey);
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        updateNavPrefUI();
+
+        document.querySelectorAll(".nav-location-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.navKey;
+            const savedApp = getSavedNavApp();
+            if (savedApp) {
+              launchNavigation(savedApp, key);
+            } else {
+              openNavAppModal(key);
+            }
+          });
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            const modal = document.getElementById("nav-app-modal");
+            if (modal && !modal.hidden) closeNavAppModal();
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- 6. iOS Add-to-Home-Screen Modal & Service Worker -->
   <script>
     (function () {
       "use strict";
