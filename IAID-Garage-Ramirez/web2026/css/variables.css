@@ -1,0 +1,96 @@
+/* ==========================================================================
+   GARAGE RAMÍREZ — SISTEMA DE DISEÑO OFICIAL (LIBRO DE MARCA)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Paleta Oficial (Proporción 45% Grafito / 30% Blanco / 15% Rojo / 5% Arena / 5% Carbón) */
+  --color-grafito: #383E46;
+  --color-blanco: #FFFFFF;
+  --color-rojo: #EC1E24;
+  --color-rojo-hover: #C8161B;
+  --color-arena: #D8CFC0;
+  --color-arena-claro: #EFECE6;
+  --color-carbon: #171A1E;
+  
+  /* Textos y Contrastes Accesibles (WCAG AA) */
+  --texto-principal: #383E46;
+  --texto-secundario: #525963;
+  --texto-sobre-oscuro: #FFFFFF;
+  --texto-muted-oscuro: #E5E7EB;
+
+  /* Tipografías (Barlow Condensed Bold Italic emula Univers LT Std 67 Condensed Oblique) */
+  --font-titular: 'Barlow Condensed', sans-serif;
+  --font-cuerpo: 'Montserrat', sans-serif;
+
+  /* Escala Tipográfica Mobile-First */
+  --fs-h1: clamp(2rem, 5.5vw, 3.25rem);
+  --fs-h2: clamp(1.65rem, 4vw, 2.4rem);
+  --fs-h3: clamp(1.15rem, 2.5vw, 1.4rem);
+  --fs-cuerpo: 0.95rem;
+  --fs-pequeno: 0.82rem;
+
+  /* Espaciados y Estructura */
+  --container-max: 1200px;
+  --radio-borde: 6px;
+  --sombra-suave: 0 8px 24px rgba(23, 26, 30, 0.08);
+  --transicion: all 0.25s ease;
+}
+
+/* Reset y Prevención de Cortes de Palabras en Móvil */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-cuerpo);
+  line-height: 1.55;
+  color: var(--texto-principal);
+  background-color: var(--color-blanco);
+  padding-bottom: 64px; /* Espacio para la barra fija inferior en móvil */
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1, h2, h3, .titulo-marca {
+  font-family: var(--font-titular);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  hyphens: manual;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}

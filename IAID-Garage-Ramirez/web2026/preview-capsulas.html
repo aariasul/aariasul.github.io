@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista Previa de Cápsulas | Garage Ramírez</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+    .demo-bloque { padding: 3.5rem 1.5rem; }
+    .demo-oscuro { background-color: #171A1E; color: #FFFFFF; }
+    .demo-claro { background-color: #F4F2EE; color: #171A1E; }
+    .demo-titulo { max-width: 860px; margin: 0 auto 2rem auto; }
+    .demo-titulo span { color: #EC1E24; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .demo-titulo h2 { margin: 0.35rem 0 0 0; font-size: 1.75rem; }
+
+    /* ================= CONTENEDOR COMÚN ================= */
+    .capsulas-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ================= 1. ESTILO FONDO OSCURO ================= */
+    .capsula-oscura {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr 78px;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .capsula-oscura::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 55%; height: 100%;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 65%);
+      pointer-events: none;
+    }
+
+    .capsula-oscura:hover {
+      transform: translateY(-2px);
+      border-color: rgba(236, 30, 36, 0.75);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 22px rgba(236, 30, 36, 0.28);
+    }
+
+    .capsula-oscura .capsula-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+    }
+
+    .capsula-oscura h3 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .capsula-oscura p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .capsula-oscura .capsula-icono {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding-left: 1.25rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      color: #EC1E24;
+    }
+
+    /* ================= 2. ESTILO FONDO CLARO ================= */
+    .capsula-clara {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr 78px;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F9F8F6 100%);
+      border: 1px solid rgba(56, 62, 70, 0.16);
+      box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 8px 20px rgba(23, 26, 30, 0.07);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .capsula-clara::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 55%; height: 100%;
+      background: linear-gradient(115deg, rgba(56, 62, 70, 0.04) 0%, rgba(56, 62, 70, 0) 65%);
+      pointer-events: none;
+    }
+
+    .capsula-clara:hover {
+      transform: translateY(-2px);
+      border-color: rgba(236, 30, 36, 0.65);
+      box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 10px 24px rgba(236, 30, 36, 0.12);
+    }
+
+    .capsula-clara .capsula-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #EC1E24;
+      text-align: center;
+    }
+
+    .capsula-clara h3 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #171A1E;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .capsula-clara p {
+      font-size: 0.92rem;
+      color: #4A515B;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .capsula-clara .capsula-icono {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding-left: 1.25rem;
+      border-left: 1px solid rgba(56, 62, 70, 0.14);
+      color: #383E46;
+      transition: color 0.2s ease;
+    }
+
+    .capsula-clara:hover .capsula-icono {
+      color: #EC1E24;
+    }
+
+    @media (max-width: 640px) {
+      .capsula-oscura, .capsula-clara { grid-template-columns: 54px 1fr; padding: 1.1rem; gap: 0.85rem; }
+      .capsula-oscura .capsula-num, .capsula-clara .capsula-num { font-size: 2rem; }
+      .capsula-icono { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EJEMPLO 1: FONDO OSCURO -->
+  <section class="demo-bloque demo-oscuro">
+    <div class="demo-titulo">
+      <span>Opción A · Fondo Carbón</span>
+      <h2>Cápsulas Cristal Metálico (Ideal para Accidente o ADAS)</h2>
+    </div>
+
+    <div class="capsulas-lista">
+      <article class="capsula-oscura">
+        <span class="capsula-num">01</span>
+        <div>
+          <h3>Reporte al 911 y Seguro</h3>
+          <p>Llame a su aseguradora y reporte el accidente al 911 en el sitio antes de mover los vehículos.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+      </article>
+
+      <article class="capsula-oscura">
+        <span class="capsula-num">02</span>
+        <div>
+          <h3>Envíe Fotografías por WhatsApp</h3>
+          <p>Compártanos fotos generales y de detalle del daño para asesorarle de inmediato.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </article>
+
+      <article class="capsula-oscura">
+        <span class="capsula-num">03</span>
+        <div>
+          <h3>Gestión Integral de Avalúo</h3>
+          <p>Manejamos el papeleo, repuestos y facturación directamente con su aseguradora.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EJEMPLO 2: FONDO CLARO -->
+  <section class="demo-bloque demo-claro">
+    <div class="demo-titulo">
+      <span>Opción B · Fondo Claro</span>
+      <h2>Cápsulas Placa Metálica Clara (Ideal para Servicios)</h2>
+    </div>
+
+    <div class="capsulas-lista">
+      <article class="capsula-clara">
+        <span class="capsula-num">01</span>
+        <div>
+          <h3>Enderezado en Banco de Medición</h3>
+          <p>Medimos, alineamos y corregimos hasta el último milímetro para mantener la geometría de fábrica.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+      </article>
+
+      <article class="capsula-clara">
+        <span class="capsula-num">02</span>
+        <div>
+          <h3>Pintura en Horno Presurizado</h3>
+          <p>Preparación exacta de color por computadora y aplicación libre de impurezas con recicladora de thinner.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+      </article>
+
+      <article class="capsula-clara">
+        <span class="capsula-num">03</span>
+        <div>
+          <h3>Diagnóstico y Calibración ADAS</h3>
+          <p>Escaneo electrónico previo y posterior para calibrar cámaras y radares en vehículos modernos e híbridos.</p>
+        </div>
+        <div class="capsula-icono">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</body>
+</html>

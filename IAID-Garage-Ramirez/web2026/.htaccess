@@ -1,0 +1,64 @@
+# ==========================================================================
+# GARAGE RAMÍREZ — CONFIGURACIÓN DE SERVIDOR (.htaccess)
+# Redirecciones 301 desde WordPress, HTTPS, Caché y Seguridad
+# ==========================================================================
+
+Options -Indexes
+RewriteEngine On
+
+# 1. Forzar HTTPS y dominio limpio sin www (https://garageramirez.co.cr/)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.garageramirez\.co\.cr$ [NC]
+RewriteRule ^(.*)$ https://garageramirez.co.cr/$1 [L,R=301]
+
+# 2. Redirecciones 301 de las URLs antiguas de WordPress a las nuevas HTML
+Redirect 301 /acerca-de/ https://garageramirez.co.cr/nosotros.html
+Redirect 301 /acerca-de https://garageramirez.co.cr/nosotros.html
+
+Redirect 301 /en-caso-de-accidente/ https://garageramirez.co.cr/accidentes.html
+Redirect 301 /en-caso-de-accidente https://garageramirez.co.cr/accidentes.html
+
+Redirect 301 /contactenos/ https://garageramirez.co.cr/#ubicacion
+Redirect 301 /contactenos https://garageramirez.co.cr/#ubicacion
+
+Redirect 301 /galeria/ https://garageramirez.co.cr/#resultados
+Redirect 301 /galeria https://garageramirez.co.cr/#resultados
+
+# 3. Página de error personalizada (si alguien entra a una ruta inexistente, va al inicio)
+ErrorDocument 404 /index.html
+
+# 4. Tipos MIME modernos (WebP y archivos de IA)
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType text/plain .txt
+</IfModule>
+
+# 5. Compresión GZIP / Deflate para velocidad máxima
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# 6. Caché del navegador (Compatible con el Service Worker sw.js)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+</IfModule>
+
+# Evitar caché agresivo en sw.js para que detecte actualizaciones al instante
+<FilesMatch "sw\.js$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+# 7. Cabeceras básicas de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
