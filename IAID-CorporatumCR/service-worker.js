@@ -1,4 +1,4 @@
-const CACHE_NAME = "corporatum-cr-v1";
+const CACHE_NAME = "corporatum-cr-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const CORE_ASSETS = [
   "./js/install.js",
   "./js/language.js",
   "./js/share.js",
-  "./assets/documents/Eliecer-Cordero.vcf",
+  "./assets/documents/CorporatumCR.vcf",
   "./assets/images/bg01.svg",
   "./assets/images/CorporatumCR-icon-50x50.png",
   "./assets/images/CorporatumCR-icon-512x512.svg",
