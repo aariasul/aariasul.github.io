@@ -10,7 +10,7 @@
 
       const copy = {
         es: {
-          documentTitle: "Compartir tarjeta | Eliecer Cordero",
+          documentTitle: "Compartir tarjeta | Corporatum CR",
           namePlaceholder: "Nombre de la persona",
           phonePlaceholder: "Número local (sin código de país)",
           countryPlaceholder: "Buscar país o código...",
@@ -37,7 +37,7 @@
             return `${count} contactos guardados`;
           },
           iaidMessage: function (name, url) {
-            return `Hola ${name}. Te comparto mi tarjeta interactiva de negocios de Eliecer Cordero de Corporatum CR: ${url}`;
+            return `Hola ${name}. Te comparto mi tarjeta interactiva de negocios de Corporatum CR: ${url}`;
           },
           notifyMessage: function (listText) {
             return `Lista de contactos de Corporatum CR:\n\n${listText}`;
@@ -45,7 +45,7 @@
         },
 
         en: {
-          documentTitle: "Share card | Eliecer Cordero",
+          documentTitle: "Share card | Corporatum CR",
           namePlaceholder: "Person's name",
           phonePlaceholder: "Local number (without country code)",
           countryPlaceholder: "Search country or code...",
@@ -72,7 +72,7 @@
             return `${count} saved contacts`;
           },
           iaidMessage: function (name, url) {
-            return `Hi ${name}. I am sharing my Eliecer Cordero’s Corporatum CR interactive business card with you: ${url}`;
+            return `Hi ${name}. I am sharing  Corporatum CR's interactive business card with you: ${url}`;
           },
           notifyMessage: function (listText) {
             return `Corporatum CR contact list:\n\n${listText}`;

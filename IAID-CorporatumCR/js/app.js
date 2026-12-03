@@ -8,16 +8,16 @@
     const messages = {
         es: {
             whatsappMain: "Hola Corporatum CR, deseo información sobre:\nMi nombre completo es:\nMi correo es:\nMi celular es:",
-            whatsappLegal: "Hola Eliecer, deseo más información acerca de Asesoría Legal y Servicios Jurídicos Empresariales.\nMi nombre es: ",
-            whatsappFinancial: "Hola Eliecer, deseo más información acerca de Gestión Financiera, Contabilidad y Asesoría Tributaria.\nMi nombre es: ",
-            emailSubject: "Eliecer, por favor contácteme.",
+            whatsappLegal: "Hola Corporatum CR, deseo más información acerca de Asesoría Legal y Servicios Jurídicos Empresariales.\nMi nombre es: ",
+            whatsappFinancial: "Hola Corporatum CR, deseo más información acerca de Gestión Financiera, Contabilidad y Asesoría Tributaria.\nMi nombre es: ",
+            emailSubject: "Corporatum CR, por favor contácteme.",
             emailBody: "Mi nombre es:\nMi teléfono es:\nAsunto:"
         },
         en: {
             whatsappMain: "Hello Corporatum CR, I would like information about:\nMy full name is:\nMy email is:\nMy phone number is:",
-            whatsappLegal: "Hello Eliecer, I would like more information about Legal Consulting and Corporate Legal Services.",
-            whatsappFinancial: "Hello Eliecer, I would like more information about financial management, accounting, and tax advisory services.",
-            emailSubject: "Eliecer, please contact me.",
+            whatsappLegal: "Hello Corporatum CR, I would like more information about Legal Consulting and Corporate Legal Services.",
+            whatsappFinancial: "Hello Corporatum CR, I would like more information about financial management, accounting, and tax advisory services.",
+            emailSubject: "Corporatum CR, please contact me.",
             emailBody: "My name is:\nMy phone number is:\nSubject:"
         }
     };
