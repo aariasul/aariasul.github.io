@@ -105,9 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-// 4. Guantera Digital Bimodo (Guardar Perfil vs. Orden de Valoración)
+  // 4. Guantera Digital Multi-Vehículo (Botón Flotante Animado + Orden de Valoración)
   const STORAGE_KEY = 'gr_perfil_vehiculo_v1';
-  const DISMISSED_KEY = 'gr_banner_omitido_v1';
 
   const modal = document.getElementById('modalValoracion');
   const btnsAbrirValoracion = document.querySelectorAll('[data-abrir-modal]');
@@ -127,48 +126,243 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectSeguro = document.getElementById('tipoSeguro');
   const inputDetalle = document.getElementById('detalleDano');
 
-  const bannerGuantera = document.getElementById('bannerPerfilRapido');
-  const btnConfigurarGuantera = document.getElementById('btnConfigurarGuantera');
-  const btnOmitirGuantera = document.getElementById('btnOmitirGuantera');
+  // Ocultar el banner estático antiguo si aún existe en algún HTML
+  const bannerAntiguo = document.getElementById('bannerPerfilRapido');
+  if (bannerAntiguo) {
+    bannerAntiguo.hidden = true;
+    bannerAntiguo.style.display = 'none';
+  }
 
   let modoActual = 'valoracion'; // 'valoracion' | 'guantera'
+  let indiceVehiculoActivo = 0;  // Índice en vehiculos[] o -1 si está agregando uno nuevo
 
+  // Lee y migra automáticamente perfiles antiguos de 1 solo vehículo al nuevo formato multi-auto
   const obtenerPerfilGuardado = () => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data) return null;
+
+      if (Array.isArray(data.vehiculos)) {
+        return {
+          nombre: data.nombre || '',
+          vehiculos: data.vehiculos,
+          ultimoIndice: typeof data.ultimoIndice === 'number' ? data.ultimoIndice : 0
+        };
+      }
+
+      // Migración transparente desde el formato anterior de 1 solo auto
+      if (data.vehiculo || data.placa || data.nombre) {
+        const migrado = {
+          nombre: data.nombre || '',
+          vehiculos: (data.vehiculo || data.placa) ? [{
+            vehiculo: data.vehiculo || '',
+            placa: data.placa || '',
+            seguro: data.seguro || ''
+          }] : [],
+          ultimoIndice: 0
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrado));
+        return migrado;
+      }
+
+      return null;
     } catch {
       return null;
     }
   };
 
-  if (bannerGuantera && !obtenerPerfilGuardado() && !localStorage.getItem(DISMISSED_KEY)) {
-    setTimeout(() => {
-      bannerGuantera.hidden = false;
-    }, 2500);
-  }
+  const guardarPerfil = (perfil) => {
+    try {
+      if (!perfil || (!perfil.nombre && (!perfil.vehiculos || perfil.vehiculos.length === 0))) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...perfil,
+          actualizado: new Date().toISOString()
+        }));
+      }
+      actualizarEstadoBotonFlotante();
+    } catch (err) {
+      console.warn('No se pudo guardar en localStorage:', err);
+    }
+  };
 
-  if (btnOmitirGuantera && bannerGuantera) {
-    btnOmitirGuantera.addEventListener('click', () => {
-      bannerGuantera.hidden = true;
-      localStorage.setItem(DISMISSED_KEY, '1');
-    });
-  }
-
-  const abrirModal = (modo = 'valoracion') => {
-    if (!modal || typeof modal.showModal !== 'function') return;
-    modoActual = modo;
+  // Sincroniza el texto y punto verde del botón flotante según cantidad de vehículos
+  const actualizarEstadoBotonFlotante = () => {
+    const btnFlotante = document.getElementById('btn-guantera-flotante');
+    const textoFlotante = document.getElementById('texto-guantera-flotante');
+    if (!btnFlotante || !textoFlotante) return;
 
     const perfil = obtenerPerfilGuardado();
-    let avisoExistente = document.getElementById('avisoVerificacionModal');
+    const totalAutos = perfil && Array.isArray(perfil.vehiculos) ? perfil.vehiculos.length : 0;
+    const tieneDatos = totalAutos > 0 || (perfil && perfil.nombre);
 
-    // Configurar textos y visibilidad según el modo
-    if (modo === 'guantera') {
+    if (tieneDatos) {
+      btnFlotante.classList.add('datos-guardados');
+      textoFlotante.textContent = totalAutos > 1 ? `Mis Vehículos (${totalAutos})` : 'Mis Datos';
+    } else {
+      btnFlotante.classList.remove('datos-guardados');
+      textoFlotante.textContent = 'Mi Guantera';
+    }
+  };
+
+  // Crea e inyecta el botón flotante con el ícono animado en todas las páginas
+  const crearBotonGuanteraFlotante = () => {
+    if (!modal || document.getElementById('btn-guantera-flotante')) return;
+
+    const btnFlotante = document.createElement('button');
+    btnFlotante.type = 'button';
+    btnFlotante.id = 'btn-guantera-flotante';
+    btnFlotante.className = 'guantera-flotante';
+    btnFlotante.setAttribute('aria-label', 'Abrir Mi Guantera Digital para guardar datos de sus vehículos y aseguradoras');
+
+    btnFlotante.innerHTML = `
+      <span class="guantera-icono-wrap" aria-hidden="true">
+        <svg class="icono-carro-gr" width="30" height="22" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line class="linea-vel" x1="1" y1="8" x2="7" y2="8" stroke="#EC1E24" stroke-width="2" stroke-linecap="round"/>
+          <line class="linea-vel" x1="0" y1="12" x2="5" y2="12" stroke="#EC1E24" stroke-width="2" stroke-linecap="round"/>
+          <line class="linea-vel" x1="2" y1="16" x2="6" y2="16" stroke="#EC1E24" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9 15.5H7.5C6.67 15.5 6 14.83 6 14V12.2C6 11.45 6.45 10.78 7.14 10.5L10.5 9.1L13.6 5.8C14.17 5.2 14.96 4.85 15.79 4.85H22.8C23.75 4.85 24.64 5.3 25.21 6.06L27.8 9.5L31.4 10.3C32.33 10.5 33 11.33 33 12.28V14C33 14.83 32.33 15.5 31.5 15.5H30" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="15.5" y1="15.5" x2="23.5" y2="15.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="12.2" cy="16.2" r="2.6" stroke="#FFFFFF" stroke-width="1.9"/>
+          <circle cx="26.8" cy="16.2" r="2.6" stroke="#FFFFFF" stroke-width="1.9"/>
+        </svg>
+      </span>
+      <span class="guantera-etiqueta" id="texto-guantera-flotante">Mi Guantera</span>
+    `;
+
+    btnFlotante.addEventListener('click', () => abrirModal('guantera'));
+    document.body.appendChild(btnFlotante);
+    actualizarEstadoBotonFlotante();
+  };
+
+  const rellenarCamposVehiculo = (perfil, idx) => {
+    if (inputNombre) inputNombre.value = (perfil && perfil.nombre) || '';
+
+    const lista = (perfil && Array.isArray(perfil.vehiculos)) ? perfil.vehiculos : [];
+    if (idx >= 0 && lista[idx]) {
+      const auto = lista[idx];
+      if (inputVehiculo) inputVehiculo.value = auto.vehiculo || '';
+      if (inputPlaca) inputPlaca.value = auto.placa || '';
+      if (selectSeguro && auto.seguro) selectSeguro.value = auto.seguro;
+    } else {
+      if (inputVehiculo) inputVehiculo.value = '';
+      if (inputPlaca) inputPlaca.value = '';
+      if (selectSeguro) selectSeguro.selectedIndex = 0;
+    }
+  };
+
+  const renderizarBarraVehiculos = () => {
+    if (!formValoracion) return;
+
+    let avisoExistente = document.getElementById('avisoVerificacionModal');
+    const perfil = obtenerPerfilGuardado();
+    const lista = (perfil && Array.isArray(perfil.vehiculos)) ? perfil.vehiculos : [];
+
+    if (!perfil || lista.length === 0) {
+      if (avisoExistente) avisoExistente.remove();
+      return;
+    }
+
+    if (!avisoExistente) {
+      avisoExistente = document.createElement('div');
+      avisoExistente.id = 'avisoVerificacionModal';
+      avisoExistente.className = 'aviso-verificacion-datos';
+      avisoExistente.setAttribute('role', 'status');
+      avisoExistente.setAttribute('aria-live', 'polite');
+      formValoracion.prepend(avisoExistente);
+    }
+
+    const pillsHTML = lista.map((auto, i) => {
+      const etiqueta = [auto.vehiculo, auto.placa].filter(Boolean).join(' · ') || `Vehículo ${i + 1}`;
+      const claseActiva = i === indiceVehiculoActivo ? ' activo' : '';
+      return `<button type="button" class="vehiculo-pill${claseActiva}" data-vehiculo-idx="${i}">${etiqueta}</button>`;
+    }).join('');
+
+    const claseNuevoActiva = indiceVehiculoActivo === -1 ? ' activo' : '';
+    const botonEliminarHTML = indiceVehiculoActivo >= 0
+      ? `<button type="button" class="btn-limpiar-perfil" id="btnEliminarVehiculo">Eliminar vehículo</button>`
+      : '';
+
+    avisoExistente.innerHTML = `
+      <div class="aviso-verificacion-header">
+        <strong>${lista.length > 1 ? 'Sus vehículos guardados' : 'Guantera Digital activa'}</strong>
+        ${botonEliminarHTML}
+      </div>
+      <span>Seleccione un vehículo para autocompletar o agregue otro a su guantera:</span>
+      <div class="guantera-vehiculos-bar">
+        ${pillsHTML}
+        <button type="button" class="vehiculo-pill pill-nuevo${claseNuevoActiva}" data-vehiculo-idx="-1">+ Agregar otro vehículo</button>
+      </div>
+    `;
+
+    // Eventos al cambiar entre vehículos o tocar "+ Agregar otro vehículo"
+    avisoExistente.querySelectorAll('[data-vehiculo-idx]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const nuevoIdx = parseInt(pill.dataset.vehiculoIdx, 10);
+        indiceVehiculoActivo = nuevoIdx;
+
+        if (nuevoIdx >= 0) {
+          const pActual = obtenerPerfilGuardado();
+          if (pActual) {
+            pActual.ultimoIndice = nuevoIdx;
+            guardarPerfil(pActual);
+          }
+        }
+
+        rellenarCamposVehiculo(obtenerPerfilGuardado(), nuevoIdx);
+        renderizarBarraVehiculos();
+        actualizarTextosModal();
+
+        if (nuevoIdx === -1 && inputVehiculo) {
+          inputVehiculo.focus();
+        }
+      });
+    });
+
+    // Eliminar vehículo seleccionado
+    const btnEliminar = document.getElementById('btnEliminarVehiculo');
+    if (btnEliminar) {
+      btnEliminar.addEventListener('click', () => {
+        const pActual = obtenerPerfilGuardado();
+        if (!pActual || !Array.isArray(pActual.vehiculos)) return;
+
+        pActual.vehiculos.splice(indiceVehiculoActivo, 1);
+        pActual.ultimoIndice = 0;
+        guardarPerfil(pActual);
+
+        indiceVehiculoActivo = pActual.vehiculos.length > 0 ? 0 : -1;
+        rellenarCamposVehiculo(obtenerPerfilGuardado(), indiceVehiculoActivo);
+        renderizarBarraVehiculos();
+        actualizarTextosModal();
+      });
+    }
+  };
+
+  const actualizarTextosModal = () => {
+    const perfil = obtenerPerfilGuardado();
+    const tieneAutos = perfil && Array.isArray(perfil.vehiculos) && perfil.vehiculos.length > 0;
+
+    if (modoActual === 'guantera') {
       if (modalSubtitulo) modalSubtitulo.textContent = 'GUANTERA DIGITAL';
-      if (modalTitulo) modalTitulo.textContent = perfil ? 'Datos de su vehículo guardados' : 'Guarde los datos de su vehículo';
+      if (modalTitulo) {
+        if (indiceVehiculoActivo === -1 && tieneAutos) {
+          modalTitulo.textContent = 'Agregar otro vehículo';
+        } else {
+          modalTitulo.textContent = tieneAutos ? 'Datos de sus vehículos guardados' : 'Guarde los datos de su vehículo';
+        }
+      }
       if (grupoDetalleDano) grupoDetalleDano.hidden = true;
-      if (notaModal) notaModal.textContent = 'Al presionar el botón, sus datos quedarán guardados en este dispositivo para agilizar cualquier gestión futura.';
-      if (btnSubmitModal) btnSubmitModal.textContent = perfil ? 'Actualizar datos guardados' : 'Guardar datos en este dispositivo';
+      if (notaModal) notaModal.textContent = 'Guarde su placa y aseguradora para agilizar la valoración del vehículo en caso de choque.';
+      if (btnSubmitModal) {
+        if (indiceVehiculoActivo === -1 && tieneAutos) {
+          btnSubmitModal.textContent = 'Guardar nuevo vehículo';
+        } else {
+          btnSubmitModal.textContent = tieneAutos ? 'Actualizar datos guardados' : 'Guardar datos en este dispositivo';
+        }
+      }
     } else {
       if (modalSubtitulo) modalSubtitulo.textContent = 'ORDEN DE VALORACIÓN';
       if (modalTitulo) modalTitulo.textContent = 'Agende la valoración de su vehículo';
@@ -176,53 +370,32 @@ document.addEventListener('DOMContentLoaded', () => {
       if (notaModal) notaModal.textContent = 'Al presionar el botón, sus datos quedarán guardados en este dispositivo y se abrirá WhatsApp para adjuntar fotografías.';
       if (btnSubmitModal) btnSubmitModal.textContent = 'Continuar a WhatsApp para enviar fotos';
     }
+  };
 
-    // Cargar datos si ya existen en localStorage
-    if (perfil) {
-      if (inputNombre) inputNombre.value = perfil.nombre || '';
-      if (inputVehiculo) inputVehiculo.value = perfil.vehiculo || '';
-      if (inputPlaca) inputPlaca.value = perfil.placa || '';
-      if (selectSeguro && perfil.seguro) selectSeguro.value = perfil.seguro;
+  const abrirModal = (modo = 'valoracion') => {
+    if (!modal || typeof modal.showModal !== 'function') return;
+    modoActual = modo;
 
-      if (!avisoExistente && formValoracion) {
-        avisoExistente = document.createElement('div');
-        avisoExistente.id = 'avisoVerificacionModal';
-        avisoExistente.className = 'aviso-verificacion-datos';
-        avisoExistente.setAttribute('role', 'status');
-        avisoExistente.setAttribute('aria-live', 'polite');
-        avisoExistente.innerHTML = `
-          <div class="aviso-verificacion-header">
-            <strong>Datos cargados de su Guantera Digital</strong>
-            <button type="button" class="btn-limpiar-perfil" id="btnLimpiarPerfil">Cambiar vehículo</button>
-          </div>
-          <span>Verifique que su nombre, vehículo, placa y aseguradora sigan vigentes o actualícelos aquí.</span>
-        `;
-        formValoracion.prepend(avisoExistente);
+    const perfil = obtenerPerfilGuardado();
+    const lista = (perfil && Array.isArray(perfil.vehiculos)) ? perfil.vehiculos : [];
 
-        document.getElementById('btnLimpiarPerfil').addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEY);
-          if (inputNombre) inputNombre.value = '';
-          if (inputVehiculo) inputVehiculo.value = '';
-          if (inputPlaca) inputPlaca.value = '';
-          if (selectSeguro) selectSeguro.selectedIndex = 0;
-          avisoExistente.remove();
-          if (modoActual === 'guantera' && modalTitulo) {
-            modalTitulo.textContent = 'Guarde los datos de su vehículo';
-          }
-          if (inputNombre) inputNombre.focus();
-        });
-      }
-    } else if (avisoExistente) {
-      avisoExistente.remove();
+    if (lista.length > 0) {
+      const idxGuardado = (typeof perfil.ultimoIndice === 'number' && lista[perfil.ultimoIndice])
+        ? perfil.ultimoIndice
+        : 0;
+      indiceVehiculoActivo = idxGuardado;
+    } else {
+      indiceVehiculoActivo = -1;
     }
 
-    if (bannerGuantera) bannerGuantera.hidden = true;
+    rellenarCamposVehiculo(perfil, indiceVehiculoActivo);
+    renderizarBarraVehiculos();
+    actualizarTextosModal();
+
     modal.showModal();
   };
 
-  if (btnConfigurarGuantera) {
-    btnConfigurarGuantera.addEventListener('click', () => abrirModal('guantera'));
-  }
+  crearBotonGuanteraFlotante();
 
   btnsAbrirGuantera.forEach(btn => {
     btn.addEventListener('click', () => abrirModal('guantera'));
@@ -248,25 +421,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const seguro = selectSeguro ? selectSeguro.value : '';
       const detalle = inputDetalle ? inputDetalle.value.trim() : '';
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          nombre,
-          vehiculo,
-          placa,
-          seguro,
-          actualizado: new Date().toISOString()
-        }));
-      } catch (err) {
-        console.warn('No se pudo guardar en localStorage:', err);
+      // Guardar o actualizar el vehículo en la lista multi-auto
+      const perfilActual = obtenerPerfilGuardado() || { nombre: '', vehiculos: [], ultimoIndice: 0 };
+      perfilActual.nombre = nombre;
+
+      if (vehiculo || placa) {
+        const nuevoRegistro = { vehiculo, placa, seguro };
+        // Evitar duplicados si coincide la misma placa
+        const idxPorPlaca = placa
+          ? perfilActual.vehiculos.findIndex(v => v.placa && v.placa.toUpperCase() === placa)
+          : -1;
+
+        if (indiceVehiculoActivo >= 0 && perfilActual.vehiculos[indiceVehiculoActivo]) {
+          perfilActual.vehiculos[indiceVehiculoActivo] = nuevoRegistro;
+          perfilActual.ultimoIndice = indiceVehiculoActivo;
+        } else if (idxPorPlaca >= 0) {
+          perfilActual.vehiculos[idxPorPlaca] = nuevoRegistro;
+          perfilActual.ultimoIndice = idxPorPlaca;
+        } else {
+          perfilActual.vehiculos.push(nuevoRegistro);
+          perfilActual.ultimoIndice = perfilActual.vehiculos.length - 1;
+        }
       }
+
+      guardarPerfil(perfilActual);
 
       // Si solo estaba guardando en la Guantera Digital, confirmar y cerrar sin abrir WhatsApp
       if (modoActual === 'guantera') {
         if (btnSubmitModal) {
-          const textoOriginal = btnSubmitModal.textContent;
-          btnSubmitModal.textContent = '✓ Datos guardados en este dispositivo';
+          btnSubmitModal.textContent = '✓ Vehículo guardado en su Guantera';
           setTimeout(() => {
-            btnSubmitModal.textContent = textoOriginal;
             modal.close();
           }, 900);
         } else {
@@ -276,117 +460,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Si está en modo Valoración, abrir WhatsApp
-      const mensaje = `Hola Garage Ramírez, deseo agendar la valoración de mi vehículo:%0A%0A` +
-                      `*Nombre:* ${encodeURIComponent(nombre)}%0A` +
-                      `*Vehículo:* ${encodeURIComponent(vehiculo)}%0A` +
-                      `*Placa:* ${encodeURIComponent(placa)}%0A` +
-                      `*Aseguradora:* ${encodeURIComponent(seguro)}%0A` +
-                      (detalle ? `*Detalle:* ${encodeURIComponent(detalle)}%0A%0A` : `%0A`) +
-                      `Adjunto las fotografías a continuación:`;
-
-      const urlWhatsApp = `https://wa.me/50688999398?text=${mensaje}`;
-      window.open(urlWhatsApp, '_blank', 'noopener');
-      modal.close();
-    });
-  }
-
-  // Mostrar banner discreto en la primera visita si no hay perfil guardado
-  if (bannerGuantera && !obtenerPerfilGuardado() && !localStorage.getItem(DISMISSED_KEY)) {
-    setTimeout(() => {
-      bannerGuantera.hidden = false;
-    }, 2500);
-  }
-
-  if (btnOmitirGuantera && bannerGuantera) {
-    btnOmitirGuantera.addEventListener('click', () => {
-      bannerGuantera.hidden = true;
-      localStorage.setItem(DISMISSED_KEY, '1');
-    });
-  }
-
-  // Abrir modal e inyectar datos guardados + aviso accesible de verificación
-  const abrirModalConVerificacion = () => {
-    if (!modal || typeof modal.showModal !== 'function') return;
-
-    const perfil = obtenerPerfilGuardado();
-    let avisoExistente = document.getElementById('avisoVerificacionModal');
-
-    if (perfil) {
-      if (inputNombre) inputNombre.value = perfil.nombre || '';
-      if (inputVehiculo) inputVehiculo.value = perfil.vehiculo || '';
-      if (inputPlaca) inputPlaca.value = perfil.placa || '';
-      if (selectSeguro && perfil.seguro) selectSeguro.value = perfil.seguro;
-
-      if (!avisoExistente && formValoracion) {
-        avisoExistente = document.createElement('div');
-        avisoExistente.id = 'avisoVerificacionModal';
-        avisoExistente.className = 'aviso-verificacion-datos';
-        avisoExistente.setAttribute('role', 'status');
-        avisoExistente.setAttribute('aria-live', 'polite');
-        avisoExistente.innerHTML = `
-          <div class="aviso-verificacion-header">
-            <strong>Datos cargados de su Guantera Digital</strong>
-            <button type="button" class="btn-limpiar-perfil" id="btnLimpiarPerfil">Cambiar vehículo</button>
-          </div>
-          <span>Por favor verifique que su nombre, vehículo, placa y aseguradora sigan vigentes o actualícelos antes de continuar.</span>
-        `;
-        formValoracion.prepend(avisoExistente);
-
-        document.getElementById('btnLimpiarPerfil').addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEY);
-          if (inputNombre) inputNombre.value = '';
-          if (inputVehiculo) inputVehiculo.value = '';
-          if (inputPlaca) inputPlaca.value = '';
-          if (selectSeguro) selectSeguro.selectedIndex = 0;
-          avisoExistente.remove();
-          if (inputNombre) inputNombre.focus();
-        });
-      }
-    } else if (avisoExistente) {
-      avisoExistente.remove();
-    }
-
-    if (bannerGuantera) bannerGuantera.hidden = true;
-    modal.showModal();
-  };
-
-  if (btnConfigurarGuantera) {
-    btnConfigurarGuantera.addEventListener('click', abrirModalConVerificacion);
-  }
-
-  btnsAbrir.forEach(btn => {
-    btn.addEventListener('click', abrirModalConVerificacion);
-  });
-
-  if (btnCerrar && modal) {
-    btnCerrar.addEventListener('click', () => modal.close());
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close();
-    });
-  }
-
-  if (formValoracion) {
-    formValoracion.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = inputNombre ? inputNombre.value.trim() : '';
-      const vehiculo = inputVehiculo ? inputVehiculo.value.trim() : '';
-      const placa = inputPlaca ? inputPlaca.value.trim().toUpperCase() : '';
-      const seguro = selectSeguro ? selectSeguro.value : '';
-      const detalle = inputDetalle ? inputDetalle.value.trim() : '';
-
-      // Guardar o actualizar automáticamente en localStorage
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          nombre,
-          vehiculo,
-          placa,
-          seguro,
-          actualizado: new Date().toISOString()
-        }));
-      } catch (err) {
-        console.warn('No se pudo guardar en localStorage:', err);
-      }
-
       const mensaje = `Hola Garage Ramírez, deseo agendar la valoración de mi vehículo:%0A%0A` +
                       `*Nombre:* ${encodeURIComponent(nombre)}%0A` +
                       `*Vehículo:* ${encodeURIComponent(vehiculo)}%0A` +

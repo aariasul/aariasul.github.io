@@ -60,7 +60,7 @@
   border-radius: var(--radio-borde);
   border: 2px solid transparent;
   cursor: pointer;
-  transition: var(--transicion);
+  transition: var(--transicion), text-shadow 0.2s ease;
   text-align: center;
 }
 
@@ -81,6 +81,7 @@
 .btn-rojo:hover {
   background-color: var(--color-rojo-hover);
   transform: translateY(-1px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 1);
 }
 
 .btn-borde-blanco {
@@ -92,6 +93,7 @@
 .btn-borde-blanco:hover {
   background-color: var(--color-blanco);
   color: var(--color-carbon);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 .btn-grafito {
@@ -101,6 +103,7 @@
 
 .btn-grafito:hover {
   background-color: var(--color-carbon);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 .btn-borde-grafito {
@@ -111,6 +114,7 @@
 .btn-borde-grafito:hover {
   background-color: var(--color-grafito);
   color: var(--color-blanco);
+  text-shadow: 0 1px 3px rgba(236, 30, 36, 0.22);
 }
 
 /* ==========================================================================
@@ -401,9 +405,16 @@
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding-bottom: 0.5rem;
   margin-bottom: 1.75rem;
   border-bottom: 2px solid var(--color-arena-claro);
+}
+
+.tabs-controles::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
@@ -723,26 +734,6 @@
   }
 }
 
-/* Cajas destacadas con 3 franjas rojas progresivas (2px, 4px, 6px) estilo logotipo GR */
-.caja-resenas {
-  position: relative;
-  background-color: var(--color-arena-claro);
-  border-radius: var(--radio-borde);
-  border-left: none !important;
-  padding: 1.75rem 1.75rem 1.75rem 2.25rem;
-  overflow: hidden;
-}
-
-/* Cajas destacadas con acento de velocidad inclinado estilo logotipo GR */
-.caja-resenas {
-  position: relative;
-  background-color: var(--color-arena-claro);
-  border-radius: var(--radio-borde);
-  border-left: none !important;
-  padding: 2.25rem 1.75rem 1.75rem 1.75rem;
-  overflow: hidden;
-}
-
 /* Cajas destacadas con 4 franjas verticales progresivas finas (1px, 2px, 4px, 7px) */
 .caja-resenas {
   position: relative;
@@ -971,136 +962,88 @@
 }
 
 /* ==========================================================================
-   ACORDEONES DE PREGUNTAS FRECUENTES (FAQ - SEO & GEO)
+   GUANTERA DIGITAL: BOTÓN FLOTANTE CON ÍCONO ANIMADO + AVISOS EN MODAL
    ========================================================================== */
-.faq-acordeon-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.faq-item {
-  background-color: var(--color-blanco);
-  border: 1px solid rgba(56, 62, 70, 0.16);
-  border-radius: var(--radio-borde);
-  overflow: hidden;
-  transition: var(--transicion);
-}
-
-.faq-item[open] {
-  border-color: var(--color-rojo);
-  box-shadow: var(--sombra-suave);
-}
-
-.faq-pregunta {
-  list-style: none;
-  padding: 1rem 1.25rem;
-  font-weight: 700;
-  font-size: 0.94rem;
-  color: var(--color-grafito);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-
-.faq-pregunta::-webkit-details-marker {
-  display: none;
-}
-
-.faq-pregunta::after {
-  content: "+";
-  font-family: var(--font-titular);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--color-rojo);
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.faq-item[open] .faq-pregunta::after {
-  content: "−";
-}
-
-.faq-respuesta {
-  padding: 0 1.25rem 1.15rem;
-  font-size: 0.9rem;
-  color: var(--texto-secundario);
-  border-top: 1px solid var(--color-arena-claro);
-  padding-top: 0.85rem;
-}
-
-
-/* ==========================================================================
-   GUANTERA DIGITAL (PERSISTENCIA EN LOCALSTORAGE Y AVISO DE VERIFICACIÓN)
-   ========================================================================== */
-.banner-guantera {
+.guantera-flotante {
   position: fixed;
-  bottom: 72px; /* Encima de la barra móvil en teléfonos */
-  left: 1rem;
-  right: 1rem;
-  max-width: 540px;
-  margin: 0 auto;
-  background-color: var(--color-carbon);
-  color: var(--color-blanco);
-  border-left: 4px solid var(--color-rojo);
-  border-radius: var(--radio-borde);
-  padding: 1rem 1.15rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  bottom: 74px; /* Encima de la barra móvil (60px) */
+  right: 16px;
   z-index: 9500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem 0.65rem 0.85rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #23272E 0%, #14171B 100%);
+  border: 1px solid rgba(236, 30, 36, 0.55);
+  color: var(--color-blanco);
+  font-family: var(--font-cuerpo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 @media (min-width: 768px) {
-  .banner-guantera {
-    bottom: 1.5rem;
-    left: auto;
-    right: 1.5rem;
+  .guantera-flotante {
+    bottom: 24px;
+    right: 24px;
+    padding: 0.75rem 1.2rem 0.75rem 0.95rem;
+    font-size: 0.86rem;
   }
 }
 
-.guantera-contenido {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.guantera-flotante:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-rojo);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 28px rgba(236, 30, 36, 0.35);
 }
 
-.guantera-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+.guantera-flotante.datos-guardados {
+  border-color: rgba(37, 211, 102, 0.65);
 }
 
-.guantera-texto strong {
-  font-family: var(--font-titular);
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--color-arena);
-  text-transform: uppercase;
+.guantera-flotante.datos-guardados::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #25D366;
+  box-shadow: 0 0 8px #25D366;
 }
 
-.guantera-texto span {
-  font-size: 0.8rem;
-  color: var(--texto-muted-oscuro);
-  line-height: 1.4;
+@keyframes impulsoCarro {
+  0%   { transform: translateX(-6px); opacity: 0.4; }
+  60%  { transform: translateX(2px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
 }
 
-.guantera-acciones {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+@keyframes destelloLineas {
+  0%, 100% { opacity: 0.35; transform: translateX(0); }
+  50%      { opacity: 1; transform: translateX(-2px); }
 }
 
-.btn-cerrar-guantera {
-  background: transparent;
-  border: none;
-  color: var(--color-arena);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.25rem;
+.icono-carro-gr {
+  animation: impulsoCarro 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.icono-carro-gr .linea-vel {
+  animation: destelloLineas 0.8s ease-in-out 0.5s 2;
+}
+
+.guantera-flotante:hover .icono-carro-gr {
+  transform: translateX(2px);
+  transition: transform 0.2s ease;
+}
+
+.guantera-flotante:hover .linea-vel {
+  animation: destelloLineas 0.6s ease-in-out infinite;
 }
 
 /* Aviso de Verificación dentro del Modal cuando hay datos guardados */
@@ -1174,7 +1117,6 @@
   outline: 3px solid var(--color-blanco);
 }
 
-/* Indicador de foco visible para navegación con teclado (Tab) */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -1185,7 +1127,6 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Respetar preferencia de reducción de movimiento del sistema */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1405,7 +1346,6 @@ summary:focus-visible {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Brillo diagonal superior tipo cristal metálico */
 .faq-item::before {
   content: "";
   position: absolute;
@@ -1425,7 +1365,6 @@ summary:focus-visible {
     0 8px 20px rgba(236, 30, 36, 0.1);
 }
 
-/* Estado cuando la pregunta está abierta */
 .faq-item[open] {
   border-color: rgba(236, 30, 36, 0.75);
   box-shadow:
@@ -1452,7 +1391,6 @@ summary:focus-visible {
   display: none;
 }
 
-/* Indicador derecho tipo cápsula con separador vertical */
 .faq-pregunta::after {
   content: "+";
   flex-shrink: 0;
@@ -1488,7 +1426,6 @@ summary:focus-visible {
   line-height: 1.55;
 }
 
-/* Ajuste móvil */
 @media (max-width: 640px) {
   .faq-pregunta {
     padding: 1rem 1.1rem;
@@ -1512,7 +1449,6 @@ summary:focus-visible {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-/* Reflejo diagonal cristalino sutil (mismo lenguaje que las cápsulas) */
 .btn::before {
   content: "";
   position: absolute;
@@ -1532,7 +1468,6 @@ summary:focus-visible {
   transform: translateY(0);
 }
 
-/* 1. Botón Principal Rojo (Llamada a la acción) */
 .btn-rojo {
   background: linear-gradient(135deg, #F5282E 0%, #C8141A 100%);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -1548,7 +1483,6 @@ summary:focus-visible {
     0 10px 26px rgba(236, 30, 36, 0.5);
 }
 
-/* Botón del encabezado más compacto y sutil para no competir con el Hero */
 .header-acciones .btn-rojo.btn-sm {
   border-radius: 10px;
   box-shadow:
@@ -1556,7 +1490,6 @@ summary:focus-visible {
     0 4px 12px rgba(236, 30, 36, 0.22);
 }
 
-/* 2. Botón Secundario sobre Fondo Oscuro (WhatsApp / Borde Blanco Cristalino) */
 .btn-borde-blanco {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -1576,7 +1509,6 @@ summary:focus-visible {
     0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
-/* 3. Botón Grafito (Waze / Acciones sobre fondo claro) */
 .btn-grafito {
   background: linear-gradient(135deg, #434A54 0%, #262A30 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1585,7 +1517,6 @@ summary:focus-visible {
     0 6px 16px rgba(23, 26, 30, 0.18);
 }
 
-/* 4. Botón Borde Grafito (Google Maps / Placa Metálica Clara) */
 .btn-borde-grafito {
   background: linear-gradient(135deg, #FFFFFF 0%, var(--color-arena-claro) 100%);
   border: 1px solid rgba(56, 62, 70, 0.25);
@@ -1600,18 +1531,6 @@ summary:focus-visible {
   box-shadow:
     inset 0 1px 0 #FFFFFF,
     0 8px 18px rgba(236, 30, 36, 0.12);
-}
-
-/* Eliminar flechas verticales de scroll en las pestañas de escritorio */
-.tabs-controles {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.tabs-controles::-webkit-scrollbar {
-  display: none;
 }
 
 /* ==========================================================================
@@ -1693,4 +1612,52 @@ summary:focus-visible {
     top: 50%;
     transform: translateY(-50%);
   }
+}
+
+/* ==========================================================================
+   SELECTOR MULTI-VEHÍCULO EN MODAL (GUANTERA DIGITAL)
+   ========================================================================== */
+.guantera-vehiculos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.vehiculo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  font-family: var(--font-cuerpo);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid rgba(120, 53, 15, 0.35);
+  background-color: #FFFFFF;
+  color: #78350F;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.vehiculo-pill:hover {
+  background-color: #FDE68A;
+}
+
+.vehiculo-pill.activo {
+  background-color: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-blanco);
+}
+
+.vehiculo-pill.pill-nuevo {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.vehiculo-pill.pill-nuevo.activo {
+  border-style: solid;
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  color: var(--color-blanco);
 }
