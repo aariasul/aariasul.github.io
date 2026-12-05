@@ -1,20 +1,21 @@
 {
-  "name": "Garage Ramírez | Santa Ana, Costa Rica.",
+  "name": "Garage Ramírez | Santa Ana, Costa Rica",
   "short_name": "Garage Ramírez",
-  "description": "Garage Ramírez | Santa Ana, Costa Rica.",
+  "description": "Enderezado y pintura, enfocados en la reparación de cualquier tipo de vehículo automotor en Santa Ana, Costa Rica.",
   "icons": [
     {
-	  "src": "/icons/GR-icon-192x192.png",
+      "src": "../icons/GR-icon-192x192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/icons/GR-icon-512x512.png",
+      "src": "../icons/GR-icon-512x512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
   ],
-  "start_url": "/IAID-Garage-Ramirez/index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#CB887D",

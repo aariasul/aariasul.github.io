@@ -1,174 +1,812 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   GARAGE RAMÍREZ — SISTEMA DE DISEÑO OFICIAL (TARJETA INTERACTIVA IAID)
+   ========================================================================== */
+
 :root {
-    --primary-color: #3a4052;
+  /* Paleta Oficial */
+  --color-grafito: #383E46;
+  --color-blanco: #FFFFFF;
+  --color-rojo: #EC1E24;
+  --color-rojo-hover: #C8161B;
+  --color-arena: #D8CFC0;
+  --color-arena-claro: #EFECE6;
+  --color-carbon: #171A1E;
+
+  /* Textos y Contrastes Accesibles (WCAG AA) */
+  --texto-principal: #383E46;
+  --texto-secundario: #525963;
+  --texto-sobre-oscuro: #FFFFFF;
+  --texto-muted-oscuro: #E5E7EB;
+
+  /* Tipografías */
+  --font-titular: 'Barlow Condensed', sans-serif;
+  --font-cuerpo: 'Montserrat', sans-serif;
+
+  /* Escala Tipográfica y Estructura */
+  --fs-h1: clamp(2rem, 5.5vw, 3.25rem);
+  --fs-h2: clamp(1.65rem, 4vw, 2.4rem);
+  --fs-h3: clamp(1.15rem, 2.5vw, 1.4rem);
+  --fs-cuerpo: 0.95rem;
+  --fs-pequeno: 0.82rem;
+
+  --radio-borde: 6px;
+  --sombra-suave: 0 8px 24px rgba(23, 26, 30, 0.08);
+  --transicion: all 0.25s ease;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* Reset Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-    font-family: 'Racing Sans One', sans-serif;
-    line-height: 1.5;
-	color: #000;
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-cuerpo);
+  line-height: 1.55;
+  color: var(--texto-principal);
+  background-color: var(--color-carbon);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .titulo-marca {
+  font-family: var(--font-titular);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  hyphens: manual;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
 }
 
 a {
-    text-decoration: none;
-    color: var(--primary-color);
+  text-decoration: none;
+  color: inherit;
 }
 
-h1 {
-    font-weight: 300;
-    font-size: 60px;
-    line-height: 1.2;
-    margin-bottom: 15px;
+[hidden] {
+  display: none !important;
 }
 
-
-
-
-
-.showcase {
-    position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 20px;
-}
-
-.video-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--primary-color) url('../background01.jpg') no-repeat center center/cover;
-}
-
-.video-container video {
-    min-width: 100%;
-    min-height: 100%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    object-fit: cover;
-}
-
-.video-container:after {
-    content: '';
-    z-index: 1;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    left: 0;
-    background: rgba(0, 0, 0, 0.0);
-    position: absolute;
-    object-fit: cover;
-}
-
-.content {
-    z-index: 2;
-    border: 0px solid red;
-    width: 90%;
-    height: 100%;
+/* ==========================================================================
+   UTILIDADES Y SISTEMA DE BOTONES (ACABADO CRISTAL METÁLICO)
+   ========================================================================== */
+.subtitulo-rojo {
+  display: inline-block;
+  font-family: var(--font-cuerpo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-rojo);
+  margin-bottom: 0.35rem;
 }
 
 .btn {
-    display: inline-block;
-    padding: 10px 30px;
-    background-color: black;
-    cursor: pointer;
-    color: #fff;
-    border-radius: 5px;
-    border: solid #fff 1px;
-    margin-top: 25px;
-    opacity: 1;
-    transition: 0.3s;
-    text-decoration: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-cuerpo);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1.4rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, text-shadow 0.2s ease, color 0.2s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%);
+  pointer-events: none;
 }
 
 .btn:hover {
-    transform: scale(1.10);
-    background-color: yellow;
-    color: White;
-    box-shadow: 4px 4px 6px 0px rgba(0,0,0,0.75);
-    /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#fceabb+0,fccd4d+50,f8b500+51,fbdf93+100;Orange+3D+%235 */
-    background: linear-gradient(to bottom,  #B52843 0%,#CE6459 50%,#CE6459 51%,#EC4438 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+  transform: translateY(-2px);
 }
 
-
-
-        .logo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 60%;
-            height: auto;
-            margin: 0 auto;
-            margin-bottom: 0px;
-            border: solid #fff 0px;
-            box-sizing: border-box;
-            filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 1));
-			
-        }
-
-
-#about {
-    padding: 40px;
-    text-align: center;
+.btn:active {
+  transform: translateY(0);
 }
 
-#about p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    margin: auto;
+.btn-sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.78rem;
 }
 
-#about h2 {
-    margin: 30px 0;
-    color: var(--primary-color);
+.btn-bloque {
+  width: 100%;
 }
 
-.social a {
-    margin: 0 5px;
+.btn-rojo {
+  background: linear-gradient(135deg, #F5282E 0%, #C8141A 100%);
+  color: var(--color-blanco);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px rgba(236, 30, 36, 0.32);
 }
 
-.format {
-    padding: 10px;
-    text-align: center;
-    margin-bottom: 20px;
-    background: var(--primary-color) url('../background01.jpg') no-repeat center
+.btn-rojo:hover {
+  background: linear-gradient(135deg, #FF3339 0%, #D9161C 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 26px rgba(236, 30, 36, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 1);
 }
 
-.con {
-    flex-basis: 100%;
-    padding: 10px;
+.btn-grafito {
+  background: linear-gradient(135deg, #434A54 0%, #262A30 100%);
+  color: var(--color-blanco);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(23, 26, 30, 0.18);
 }
 
-.con2 {
-    flex-basis: 50%;
-    padding: 10px;
+.btn-grafito:hover {
+  background: linear-gradient(135deg, #383E46 0%, #171A1E 100%);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
-.icon-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
-    gap: 15px;
-    padding: 15px;
-    justify-items: center;
+.btn-borde-grafito {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-arena-claro) 100%);
+  color: var(--color-grafito);
+  border: 1px solid rgba(56, 62, 70, 0.25);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px rgba(23, 26, 30, 0.06);
 }
 
-.icon-item {
-    padding: 15px;
+.btn-borde-grafito:hover {
+  border-color: var(--color-rojo);
+  color: var(--color-rojo);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 8px 18px rgba(236, 30, 36, 0.12);
+  text-shadow: 0 1px 3px rgba(236, 30, 36, 0.22);
 }
 
-.icon-item img {
-    max-width: 100%;
-    height: auto;
+/* Botones de IAID-share.html: estilo "Agende la valoración de su vehículo"
+   con sombra en hover igual a "Agrégueme a sus contactos" */
+.share-card .btn,
+.share-card .btn.secondary,
+.share-card .btn.danger,
+.nav-buttons .btn,
+.nav-buttons .btn.secondary,
+a.btn.secondary {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-arena-claro) 100%);
+  color: var(--color-grafito);
+  border: 1px solid rgba(56, 62, 70, 0.25);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px rgba(23, 26, 30, 0.08);
+}
+
+.share-card .btn:hover,
+.share-card .btn.secondary:hover,
+.share-card .btn.danger:hover,
+.nav-buttons .btn:hover,
+.nav-buttons .btn.secondary:hover,
+a.btn.secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-rojo);
+  color: var(--color-rojo);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 8px 18px rgba(236, 30, 36, 0.14);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   TARJETA INTERACTIVA DE NEGOCIOS (FONDO DE VÍDEO Y CONTENEDOR TRANSLÚCIDO)
+   ========================================================================== */
+body.iaid-video-page {
+  background-color: var(--color-carbon);
+  color: var(--texto-principal);
+  min-height: 100dvh;
+  padding-bottom: 2.5rem;
+}
+
+.video-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 0;
+  background-color: var(--color-carbon);
+}
+
+.video-container video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Capa del vídeo 99% transparente */
+.video-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 26, 30, 0.01);
+  pointer-events: none;
+}
+
+.iaid-showcase {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.iaid-shell {
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.iaid-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+/* Selector de idioma compartido entre index.html e IAID-share.html */
+.lang-switch-bar,
+.share-card .language-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(23, 26, 30, 0.85);
+  border: 1px solid rgba(216, 207, 192, 0.28);
+  border-radius: 999px;
+  padding: 0.2rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lang-pill-btn,
+.share-card .lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--texto-muted-oscuro);
+  font-family: var(--font-cuerpo);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.lang-pill-btn:hover:not(.selected-lang),
+.share-card .lang-btn:hover:not(.selected-lang) {
+  color: var(--color-blanco);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lang-pill-btn.selected-lang,
+.share-card .lang-btn.selected-lang {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+}
+
+.iaid-logo-wrap {
+  width: min(82%, 380px);
+  margin: 0 auto 1.35rem;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.65));
+}
+
+.iaid-logo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tarjeta principal 60% transparente (40% opacidad) con desenfoque */
+.iaid-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, rgba(239, 236, 230, 0.40) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  overflow: hidden;
+}
+
+.iaid-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-rojo) 0%, var(--color-grafito) 100%);
+}
+
+.iaid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-cuerpo);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-rojo);
+  margin-bottom: 0.4rem;
+}
+
+.iaid-card h1 {
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  color: var(--color-carbon);
+  margin-bottom: 0.5rem;
+}
+
+.iaid-desc {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  max-width: 540px;
+  margin: 0 auto 1.25rem;
+}
+
+.iaid-cta-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Cuadrícula de íconos inferiores y sombras reforzadas */
+.iaid-icons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 1.35rem;
+  margin-top: 1.75rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.iaid-icon-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  padding: 0.45rem 0.35rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-arena-claro);
+  cursor: pointer;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.iaid-icon-link:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: transparent;
+  color: var(--color-blanco);
+}
+
+.iaid-icon-link img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+  transition: filter 0.22s ease;
+}
+
+.iaid-icon-link:hover img {
+  filter: drop-shadow(0 6px 14px rgba(236, 30, 36, 0.65));
+}
+
+.iaid-icon-label {
+  font-family: var(--font-cuerpo);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: #FFFFFF;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 1),
+    0 2px 6px rgba(0, 0, 0, 0.98),
+    0 4px 14px rgba(0, 0, 0, 0.92),
+    0 0 20px rgba(0, 0, 0, 0.85);
+}
+
+.iaid-footer-note {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 1),
+    0 2px 6px rgba(0, 0, 0, 0.98),
+    0 4px 14px rgba(0, 0, 0, 0.92),
+    0 0 20px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   MODAL NATIVO (<DIALOG>) Y GUANTERA DIGITAL MULTI-VEHÍCULO
+   ========================================================================== */
+.modal-valoracion {
+  border: none;
+  border-radius: var(--radio-borde);
+  padding: 0;
+  max-width: 480px;
+  width: calc(100% - 2rem);
+  margin: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  background-color: var(--color-blanco);
+  color: var(--color-grafito);
+}
+
+.modal-valoracion::backdrop {
+  background: rgba(23, 26, 30, 0.78);
+  backdrop-filter: blur(2px);
+}
+
+.modal-caja {
+  padding: 1.5rem;
+}
+
+.modal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-arena-claro);
+}
+
+.modal-cabecera h3 {
+  font-size: 1.45rem;
+}
+
+.btn-cerrar-modal {
+  background: transparent;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--texto-secundario);
+  cursor: pointer;
+}
+
+.campo-grupo {
+  margin-bottom: 0.95rem;
+}
+
+.campo-grupo label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radio-borde);
+  font-family: var(--font-cuerpo);
+  font-size: 0.9rem;
+  color: var(--color-grafito);
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  outline: none;
+  border-color: var(--color-rojo);
+}
+
+.campo-fila-doble {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .campo-fila-doble {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.nota-fotos {
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  margin-bottom: 1rem;
+  background-color: var(--color-arena-claro);
+  padding: 0.65rem;
+  border-radius: 4px;
+}
+
+/* Botón flotante de Guantera Digital */
+.guantera-flotante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.2rem 0.75rem 0.95rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #23272E 0%, #14171B 100%);
+  border: 1px solid rgba(236, 30, 36, 0.55);
+  color: var(--color-blanco);
+  font-family: var(--font-cuerpo);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (max-width: 767px) {
+  .guantera-flotante {
+    bottom: 18px;
+    right: 16px;
+    padding: 0.65rem 1rem 0.65rem 0.85rem;
+    font-size: 0.82rem;
+  }
+}
+
+.guantera-flotante:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-rojo);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 28px rgba(236, 30, 36, 0.35);
+}
+
+.guantera-flotante.datos-guardados {
+  border-color: rgba(37, 211, 102, 0.65);
+}
+
+.guantera-flotante.datos-guardados::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #25D366;
+  box-shadow: 0 0 8px #25D366;
+}
+
+@keyframes impulsoCarro {
+  0%   { transform: translateX(-6px); opacity: 0.4; }
+  60%  { transform: translateX(2px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes destelloLineas {
+  0%, 100% { opacity: 0.35; transform: translateX(0); }
+  50%      { opacity: 1; transform: translateX(-2px); }
+}
+
+.icono-carro-gr {
+  animation: impulsoCarro 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.icono-carro-gr .linea-vel {
+  animation: destelloLineas 0.8s ease-in-out 0.5s 2;
+}
+
+.guantera-flotante:hover .icono-carro-gr {
+  transform: translateX(2px);
+  transition: transform 0.2s ease;
+}
+
+.guantera-flotante:hover .linea-vel {
+  animation: destelloLineas 0.6s ease-in-out infinite;
+}
+
+/* Aviso y selector multi-vehículo dentro del modal */
+.aviso-verificacion-datos {
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #78350F;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aviso-verificacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-limpiar-perfil {
+  background: transparent;
+  border: 1px solid #B45309;
+  color: #78350F;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-limpiar-perfil:hover {
+  background-color: #FDE68A;
+}
+
+.guantera-vehiculos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.vehiculo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  font-family: var(--font-cuerpo);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid rgba(120, 53, 15, 0.35);
+  background-color: #FFFFFF;
+  color: #78350F;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.vehiculo-pill:hover {
+  background-color: #FDE68A;
+}
+
+.vehiculo-pill.activo {
+  background-color: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-blanco);
+}
+
+.vehiculo-pill.pill-nuevo {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.vehiculo-pill.pill-nuevo.activo {
+  border-style: solid;
+  background-color: var(--color-rojo);
+  border-color: var(--color-rojo);
+  color: var(--color-blanco);
+}
+
+/* ==========================================================================
+   MODAL IOS ADD TO HOME SCREEN
+   ========================================================================== */
+.ios-a2hs-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 26, 30, 0.78);
+  backdrop-filter: blur(3px);
+  z-index: 9998;
+}
+
+.ios-a2hs-modal {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 460px);
+  background: var(--color-blanco);
+  color: var(--color-grafito);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  text-align: left;
+}
+
+.ios-a2hs-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 62, 70, 0.2);
+  background: var(--color-arena-claro);
+  color: var(--color-grafito);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ios-a2hs-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+  padding-right: 32px;
+}
+
+.ios-a2hs-desc,
+.ios-a2hs-steps {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+  margin-bottom: 0.9rem;
+}
+
+.ios-a2hs-steps {
+  margin-left: 1.25rem;
+}
+
+.ios-a2hs-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD WEB (WCAG 2.1 AA)
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-rojo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

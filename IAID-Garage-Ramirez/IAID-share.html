@@ -1,283 +1,1346 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garage Ramírez | Santa Ana, Costa Rica.</title>
-	<link rel="stylesheet" href="./css/css.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compartir tarjeta | Garage Ramírez</title>
+  <meta name="description" content="Comparta la tarjeta interactiva de Garage Ramírez en Santa Ana, Costa Rica.">
+  <meta name="theme-color" content="#171A1E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./GR-icon-50x50.png">
+  <link rel="apple-touch-icon" href="../icons/GR-icon-192x192.png">
+  <link rel="stylesheet" href="./css/css.css" />
+  <style>
+    body {
+      background-color: var(--color-carbon);
+      position: relative;
+      z-index: 2;
+      color: var(--texto-principal);
+      padding-bottom: 4rem;
+    }
+    .share-page-shell {
+      position: relative;
+      z-index: 2;
+      width: min(760px, calc(100% - 2rem));
+      margin: 2rem auto 0;
+    }
+    .share-brand-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .share-brand-top img {
+      max-width: 280px;
+      height: auto;
+    }
+    .share-card {
+      background-color: var(--color-blanco);
+      border-radius: 12px;
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .share-top-controls {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .share-card h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+      color: var(--color-grafito);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .intro {
+      text-align: center;
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-grid, .field-group {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .form-grid {
+      gap: 1rem;
+    }
+    .field-group label, .saved-list-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-grafito);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radio-borde);
+      font-family: var(--font-cuerpo);
+      font-size: 0.92rem;
+      color: var(--color-grafito);
+      background-color: var(--color-blanco);
+    }
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+    .country-field-row, .phone-field-row, .message-field-header, .message-header-actions, .edit-toggle-row, .saved-list-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .country-combo {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .country-options {
+      position: absolute;
+      z-index: 50;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      list-style: none;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radio-borde);
+      padding: 0.35rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+    .country-options[hidden] { display: none; }
+    .country-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .country-option:hover { background-color: var(--color-arena-claro); }
+    .country-option .dial { margin-left: auto; font-weight: 700; color: var(--texto-secundario); }
+    .country-empty { padding: 0.65rem; text-align: center; color: var(--texto-secundario); font-size: 0.84rem; }
+    .lock-btn {
+      flex: 0 0 42px;
+      height: 42px;
+      border-radius: var(--radio-borde);
+      border: 1px solid #CBD5E1;
+      background: var(--color-arena-claro);
+      color: var(--color-grafito);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lock-btn.is-locked {
+      background: var(--color-grafito);
+      color: var(--color-blanco);
+      border-color: var(--color-grafito);
+    }
+    .phone-flag-badge {
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border-radius: var(--radio-borde);
+      border: 1px solid #CBD5E1;
+      background: var(--color-arena-claro);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    .message-field-header { justify-content: space-between; }
+    .message-header-actions .lock-btn { width: 32px; height: 32px; flex: 0 0 32px; }
+    .reset-message-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-rojo);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .button-stack {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .hidden-btn { display: none; }
+    .visible-btn { display: inline-flex; }
+    .status-message {
+      min-height: 20px;
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .status-message.success { color: #15803D; }
+    .status-message.error { color: var(--color-rojo); }
+    .saved-list-panel {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-arena);
+    }
+    .saved-list-header { justify-content: space-between; margin-bottom: 0.5rem; }
+    .saved-count { font-size: 0.8rem; font-weight: 700; color: var(--texto-secundario); }
+    .edit-toggle-row { margin-top: 0.65rem; font-size: 0.82rem; color: var(--texto-secundario); }
+    .edit-toggle-row .lock-btn { width: 34px; height: 34px; flex: 0 0 34px; }
+    .edit-warning { margin-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--color-rojo); }
+    .helper-text { margin-top: 0.75rem; font-size: 0.78rem; color: var(--texto-secundario); text-align: center; }
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .modal-backdrop, .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(23, 26, 30, 0.75);
+    }
+    .confirm-modal, .qr-modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9600;
+      width: min(92vw, 420px);
+      background: var(--color-blanco);
+      color: var(--color-grafito);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .confirm-modal h2, .qr-modal h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .confirm-modal p, .qr-modal p { font-size: 0.88rem; color: var(--texto-secundario); margin-bottom: 1rem; }
+    .modal-actions { display: grid; gap: 0.5rem; }
+    .qr-modal img { display: block; width: min(220px, 100%); margin: 0 auto 1rem; }
+    .qr-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      z-index: 9400;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--color-rojo);
+      color: var(--color-blanco);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    @media (min-width: 768px) {
+      .qr-fab { bottom: 24px; }
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .nav-buttons { grid-template-columns: 1fr; }
+    }
+  
+    .nav-buttons .btn.secondary,
+    a.btn.secondary {
+      background: rgba(255, 255, 255, 0.94);
+      color: #171A1E;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .nav-buttons .btn.secondary:hover,
+    a.btn.secondary:hover {
+      background: #FFFFFF;
+      color: #EC1E24;
+    }
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Courier New:wght@400;900&display=swap');
-
-        body, html {
-			margin: 0;
-			padding: 0;
-			width: 100%;
-			height: 100%;
-			overflow-x: hidden;
-			font-family: 'Courier New', Courier, monospace;
-			background-image: url('./background01.jpg');
-			background-size: cover;
-
-        }
-
-        h1 {
-            font-weight: 300;
-            font-size: 40px;
-        }
-
-        #contact-info {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow-y: scroll;
-            z-index: 1;
-        }
-
-        .content-parent {
-            padding: 20px;
-        }
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-
-
-        .content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            width: 100%;
-            padding: 10px 20px;
-            border: solid #fff 1px;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 65%, rgba(255, 255, 255, 0) 100%);
-            box-sizing: border-box;
-        }
-
-        .photo, .contact-info {
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-            margin-bottom: 0px;
-            border: solid red 0px;
-            box-sizing: border-box;
-        }
-
-        .photo img {
-            border-radius: 10px;
-        }
-
-        .icons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            width: 100%;
-            border: solid #fff 0px;
-            margin: 20px;
-            padding: 10px 0;
-            box-sizing: border-box;
-        }
-
-        .icon {
-            width: 80px;
-            height: 80px;
-            margin: 30px;
-        }
-
-        .contact-info div {
-            margin: 10px 0;
-            padding: 10px 20px;
-            border: solid #fff 1px;
-            box-sizing: border-box;
-            text-align: center;
-        }
-
-        .button-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 10px 10px;
-            margin: 10px 0;
-            text-align: center;
-            border-radius: 5px;
-            cursor: pointer;
-            background-color: black;
-            color: #fff;
-            border: solid #fff 1px;
-            margin-top: 1px;
-            opacity: 1;
-            transition: 0.5s;
-            text-decoration: none;
-        }
-
-        .button:hover {
-            transform: scale(1.10);
-            background-color: yellow;
-            color: black;
-            box-shadow: 4px 4px 6px 0px rgba(0,0,0,0.75);
-            background: linear-gradient(to bottom,  #fceabb 0%,#fccd4d 50%,#f8b500 51%,#fbdf93 100%);
-        }
-
-        @media (min-width: 768px) {
-            .content {
-                flex-direction: row;
-                background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 35%, rgba(255, 255, 255, 0) 50%);
-            }
-
-            .photo, .contact-info {
-                text-align: left;
-                margin: 0 20px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .photo img {
-                width: 80%;
-                height: auto;
-                border: solid #000 0px;
-            }
-
-            .logo {
-                width: 100%;
-            }
-
-            .logo img {
-                width: 100%;
-                height: auto;
-            }
-        }
-		
-		
-		
-		
-		
-		
-.btn {
-    display: inline-block;
-    padding: 10px 30px;
-    background-color: black;
-    cursor: pointer;
-    color: #fff;
-    border-radius: 5px;
-    border: solid #fff 1px;
-    margin-top: 25px;
-    opacity: 1;
-    transition: 0.3s;
-    text-decoration: none;
-}
-
-.btn:hover {
-    transform: scale(0.90);
-    background-color: yellow;
-    color: white;
-    box-shadow: 4px 4px 6px 0px rgba(0,0,0,0.75);
-    text-shadow: 1px 1px 1px black;
-/* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#969696+1,fcf9ea+17,5b5b5b+33,5b5b5b+100 */
-    background: linear-gradient(to bottom, #969696 1%, #fcf9ea 17%, #5b5b5b 33%, #5b5b5b 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-}
-
-
-
-/* wtp */
-
-.wtp {
-    text-align: center;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-input {
-    padding: 10px;
-    width: 80%;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button {
-    padding: 10px 20px;
-    background-color: #25D366;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #128C7E;
-}
-
-a {
-    text-decoration: none;
-    color: var(--primary-color);
-}
-
-a.hidden-btn {
-    display: none;
-}
-
-a.visible-btn {
-    display: inline-block;
-}
-
-/* end wtp */		
-
-    </style>
+  </style>
 </head>
+
 <body>
+  <div class="video-container">
+    <video src="./video01.mp4" autoplay muted loop playsinline></video>
+  </div>
 
-    <section id="contact-info">
-        <div class="content-parent">
-            <div class="container">
-                <div class="logo">
-                    <img src="./Garage-Ramirez-logo.svg" alt="Logo">
-                </div>
 
-                <div class="content-parent">
-					<div class="contact-info">
-						<div class="content">
-						<h1>Comparta su Inter-ActiveID</h1>
-						<input type="text" id="personName" placeholder="Enter person's name">
-						<input type="text" id="phoneNumber" placeholder="Enter phone number">
-						<button class="btn" onclick="generateLinks()">Generate Links</button>
-						<a id="userWhatsappLink" class="hidden-btn btn" href="#" target="_blank">Enviar enlace IAID</a>
-						<a id="fixedWhatsappLink" class="hidden-btn btn" href="#" target="_blank">Enviar PDF</a>
-						<a id="fixedURLLink" class="hidden-btn btn" href="#" target="_blank">Enviar nombre y teléfono a mi celular</a>
-					</div>
-    </div>
-    <script src="./css/script.js"></script>
-	
-	
-	<div class="container">
-	<div>
-	<button class="btn"  onClick="window.location.reload();" >Refrescar / Refresh</button>
-	</div>
-	<div>
-	<a href="./index.html" class="btn" role="button">Volver / Go Back</a>
-	</div>
+  <main class="share-page-shell"><div class="share-brand-top"><img src="./Garage-Ramirez-logo-black.svg" alt="Garage Ramírez"></div>
 
-	</div>
-                    </div>
-                </div>
+    <section class="share-card">
+      <div class="language-buttons" aria-label="Language selector">
+        <button id="btn-es" class="lang-pill-btn selected-lang" type="button" onclick="setLanguage('es')">ES</button>
+        <button id="btn-en" class="lang-pill-btn" type="button" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <h1>
+        <span class="lang-es">Comparta Garage Ramírez</span>
+        <span class="lang-en">Share Garage Ramírez</span>
+      </h1>
+
+      <p class="intro">
+        <span class="lang-es">
+          Ingrese un nombre y un teléfono. Al enviar el IAID por WhatsApp, ese contacto quedará guardado automáticamente en la lista.
+        </span>
+        <span class="lang-en">
+          Enter a name and phone number. When you send the IAID via WhatsApp, that contact will be automatically saved to the list.
+        </span>
+      </p>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="personName">
+            <span class="lang-es">Nombre</span>
+            <span class="lang-en">Name</span>
+          </label>
+          <input type="text" id="personName" placeholder="Nombre de la persona" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="countryInput">
+            <span class="lang-es">País</span>
+            <span class="lang-en">Country</span>
+          </label>
+          <div class="country-field-row">
+            <div class="country-combo">
+              <input
+                type="text"
+                id="countryInput"
+                autocomplete="off"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="countryOptions"
+                placeholder="Buscar país o código..."
+              />
+              <ul id="countryOptions" class="country-options" role="listbox" hidden></ul>
             </div>
+            <button id="countryLockBtn" type="button" class="lock-btn" aria-pressed="false" onclick="toggleCountryLock()"></button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="phoneNumber">
+            <span class="lang-es">Teléfono</span>
+            <span class="lang-en">Phone</span>
+          </label>
+          <div class="phone-field-row">
+            <div id="phoneFlagBadge" class="phone-flag-badge" aria-hidden="true">
+              <span id="phoneFlagEmoji">🇨🇷</span>
+              <span id="phoneDialCode">+506</span>
+            </div>
+            <input type="tel" id="phoneNumber" placeholder="Número local (sin código de país)" autocomplete="tel-national" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="message-field-header">
+            <label for="iaidMessageText">
+              <span class="lang-es">Mensaje a enviar</span>
+              <span class="lang-en">Message to send</span>
+            </label>
+            <div class="message-header-actions">
+              <button type="button" class="reset-message-btn" onclick="resetIaidMessageToDefault()">
+                <span class="lang-es">Restablecer</span>
+                <span class="lang-en">Reset</span>
+              </button>
+              <button id="messageLockBtn" type="button" class="lock-btn" aria-pressed="false" onclick="toggleMessageLock()"></button>
+            </div>
+          </div>
+          <textarea id="iaidMessageText" rows="4" placeholder="El mensaje se generará automáticamente. Puede editarlo antes de enviar."></textarea>
+        </div>
+      </div>
+
+      <div class="button-stack">
+        <button id="sendAndSaveContactBtn" class="btn" type="button" onclick="sendIAIDAndSaveContact()">
+          <span class="lang-es">Enviar IAID y guardar contacto</span>
+          <span class="lang-en">Send IAID and save contact</span>
+        </button>
+        <button id="shareOtherAppsBtn" class="btn secondary" type="button" onclick="shareIAIDViaOtherApps()" hidden>
+          <span class="lang-es">Compartir por otra app</span>
+          <span class="lang-en">Share via other app</span>
+        </button>
+      </div>
+
+      <p id="statusMessage" class="status-message" aria-live="polite"></p>
+
+      <div class="saved-list-panel">
+        <div class="saved-list-header">
+          <div class="saved-list-title">
+            <span class="lang-es">Nombres y teléfonos guardados</span>
+            <span class="lang-en">Saved names and phone numbers</span>
+          </div>
+          <div id="savedCount" class="saved-count">0 contactos guardados</div>
+        </div>
+
+        <textarea id="savedContactsText" readonly placeholder="Aquí aparecerán los nombres y teléfonos guardados."></textarea>
+
+        <div class="edit-toggle-row">
+          <button id="editLockBtn" type="button" class="lock-btn" aria-pressed="false" onclick="toggleEditLock()"></button>
+          <span id="editToggleText">
+            <span class="lang-es">Bloqueado. Toque el candado para editar los nombres y teléfonos.</span>
+            <span class="lang-en">Locked. Tap the lock to edit the names and phone numbers.</span>
+          </span>
+        </div>
+
+        <p id="editWarning" class="edit-warning" hidden>
+          <span class="lang-es">Modo edición activado. Los cambios se guardan automáticamente.</span>
+          <span class="lang-en">Edit mode is active. Changes are saved automatically.</span>
+        </p>
+
+        <div class="button-stack">
+          <button id="sendSavedListBtn" class="btn hidden-btn" type="button" onclick="sendSavedContactsList()">
+            <span class="lang-es">Enviar lista a mi celular</span>
+            <span class="lang-en">Send list to my phone</span>
+          </button>
+          <button id="clearSavedListBtn" class="btn danger hidden-btn" type="button" onclick="clearSavedContactsList()">
+            <span class="lang-es">Limpiar nombres y teléfonos</span>
+            <span class="lang-en">Clear names and phone numbers</span>
+          </button>
+        </div>
+
+        <p class="helper-text">
+          <span class="lang-es">La lista se guarda en este dispositivo aunque cierre o refresque la página.</span>
+          <span class="lang-en">The list stays saved on this device even if you close or refresh the page.</span>
+        </p>
+      </div>
     </section>
 
+    <div class="nav-buttons">
+      <button class="btn secondary" type="button" onclick="window.location.reload();">
+        <span class="lang-es">Refrescar</span>
+        <span class="lang-en">Refresh</span>
+      </button>
+      <a href="./index.html" class="btn secondary" role="button">
+        <span class="lang-es">Volver</span>
+        <span class="lang-en">Go Back</span>
+      </a>
+    </div>
+  </main>
+
+  <div id="editConfirmBackdrop" class="modal-backdrop" hidden></div>
+  <section id="editConfirmModal" class="confirm-modal" role="dialog" aria-modal="true" hidden>
+    <h2>
+      <span class="lang-es">Confirmar edición</span>
+      <span class="lang-en">Confirm editing</span>
+    </h2>
+    <p>
+      <span class="lang-es">Usted está a punto de editar los nombres y teléfonos guardados. ¿Desea continuar?</span>
+      <span class="lang-en">You are about to edit the saved names and phone numbers. Do you want to continue?</span>
+    </p>
+    <div class="modal-actions">
+      <button id="confirmEditYesBtn" class="btn" type="button">
+        <span class="lang-es">Sí, continuar</span>
+        <span class="lang-en">Yes, continue</span>
+      </button>
+      <button id="confirmEditNoBtn" class="btn secondary" type="button">
+        <span class="lang-es">No, cancelar</span>
+        <span class="lang-en">No, cancel</span>
+      </button>
+    </div>
+  </section>
+
+  <button id="qrFabBtn" type="button" class="qr-fab" aria-label="Mostrar código QR" onclick="openQrModal()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0v-3Zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5ZM.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5Zm15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5ZM4 4h1v1H4V4Z"/>
+      <path d="M7 2H2v5h5V2ZM3 3h3v3H3V3Zm2 8H4v1h1v-1Z"/>
+      <path d="M7 9H2v5h5V9Zm-4 1h3v3H3v-3Zm8-6h1v1h-1V4Z"/>
+      <path d="M9 2h5v5H9V2Zm1 1v3h3V3h-3ZM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8H8Zm2 2H9V9h1v1Zm4 2h-1v1h-2v1h3v-2Zm-4 2v-1H8v1h2Z"/>
+      <path d="M12 9h2V8h-2v1Z"/>
+    </svg>
+  </button>
+
+  <div id="qrModalBackdrop" class="qr-modal-backdrop" hidden onclick="closeQrModal()"></div>
+  <section id="qrModal" class="qr-modal" role="dialog" aria-modal="true" hidden>
+    <h2>
+      <span class="lang-es">Código QR</span>
+      <span class="lang-en">QR Code</span>
+    </h2>
+    <p>
+      <span class="lang-es">Escanee este código para abrir la tarjeta interactiva de Garage Ramírez.</span>
+      <span class="lang-en">Scan this code to open Garage Ramírez's interactive card.</span>
+    </p>
+    <img src="./QR_code.svg" alt="QR code" />
+    <button class="btn secondary qr-modal-close" type="button" onclick="closeQrModal()">
+      <span class="lang-es">Cerrar</span>
+      <span class="lang-en">Close</span>
+    </button>
+  </section>
+
+  <script src="./js/scriptlanguage.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEYS = {
+        CONTACTS: "grSavedContactsText",
+        COUNTRY_ISO2: "grCountryIso2",
+        COUNTRY_LOCKED: "grCountryLocked",
+        MSG_MANUAL_TEXT: "grMessageManualText",
+        MSG_MANUALLY_EDITED: "grMessageManuallyEdited",
+        MSG_LOCKED: "grMessageLocked",
+        MSG_BAKED_PHONE: "grMessageBakedPhone",
+        LANGUAGE: "grLanguage"
+      };
+
+      const FIXED_NOTIFY_PHONE = "50688999398";
+      const NAME_MARK = "\u200B";
+
+      const copy = {
+        es: {
+          documentTitle: "Compartir tarjeta | Garage Ramírez",
+          namePlaceholder: "Nombre de la persona",
+          phonePlaceholder: "Número local (sin código de país)",
+          countryPlaceholder: "Buscar país o código...",
+          messagePlaceholder: "El mensaje se generará automáticamente. Puede editarlo antes de enviar.",
+          savedPlaceholder: "Aquí aparecerán los nombres y teléfonos guardados.",
+          missingFields: "Ingrese nombre y teléfono antes de enviar.",
+          missingCountry: "Seleccione un país antes de enviar.",
+          invalidPhone: "Ingrese un número de teléfono válido.",
+          noCountryMatches: "Sin resultados",
+          lockCountryLabel: "Bloquear país",
+          unlockCountryLabel: "Desbloquear país",
+          lockMessageLabel: "Bloquear mensaje",
+          unlockMessageLabel: "Desbloquear mensaje",
+          contactSaved: "Contacto guardado. WhatsApp se abrirá para enviar el IAID.",
+          contactSavedShared: "Contacto guardado. Elija una app para compartir el IAID.",
+          shareCancelled: "Se canceló el envío por otra app.",
+          shareFailed: "No se pudo abrir el panel para compartir.",
+          listEmpty: "No hay nombres ni teléfonos guardados todavía.",
+          listSent: "WhatsApp se abrirá para enviar la lista completa.",
+          listCleared: "Lista limpiada correctamente.",
+          editCancelled: "Edición cancelada.",
+          savedCountSingular: "1 contacto guardado",
+          savedCountPlural: (count) => `${count} contactos guardados`,
+          iaidMessage: (name, url) => `Hola ${name}. Le comparto la tarjeta interactiva de Garage Ramírez (Enderezado y Pintura): ${url}`,
+          notifyMessage: (listText) => `Lista de contactos Garage Ramírez:\n\n${listText}`
+        },
+        en: {
+          documentTitle: "Share card | Garage Ramírez",
+          namePlaceholder: "Person's name",
+          phonePlaceholder: "Local number (without country code)",
+          countryPlaceholder: "Search country or code...",
+          messagePlaceholder: "The message will be generated automatically. You may edit it before sending.",
+          savedPlaceholder: "Saved names and phone numbers will appear here.",
+          missingFields: "Enter name and phone number before sending.",
+          missingCountry: "Select a country before sending.",
+          invalidPhone: "Enter a valid phone number.",
+          noCountryMatches: "No matches",
+          lockCountryLabel: "Lock country",
+          unlockCountryLabel: "Unlock country",
+          lockMessageLabel: "Lock message",
+          unlockMessageLabel: "Unlock message",
+          contactSaved: "Contact saved. WhatsApp will open to send the IAID.",
+          contactSavedShared: "Contact saved. Choose an app to share the IAID.",
+          shareCancelled: "Sharing via other app was cancelled.",
+          shareFailed: "Could not open the share panel.",
+          listEmpty: "There are no saved names or phone numbers yet.",
+          listSent: "WhatsApp will open to send the full list.",
+          listCleared: "List cleared successfully.",
+          editCancelled: "Editing cancelled.",
+          savedCountSingular: "1 saved contact",
+          savedCountPlural: (count) => `${count} saved contacts`,
+          iaidMessage: (name, url) => `Hello ${name}. I am sharing Garage Ramírez's interactive business card (Bodywork & Paint): ${url}`,
+          notifyMessage: (listText) => `Garage Ramírez contact list:\n\n${listText}`
+        }
+      };
+
+      const COUNTRIES = [
+  { iso2:"AF", en:"Afghanistan", es:"Afganistán", code:"93" },
+  { iso2:"AL", en:"Albania", es:"Albania", code:"355" },
+  { iso2:"DZ", en:"Algeria", es:"Argelia", code:"213" },
+  { iso2:"AS", en:"American Samoa", es:"Samoa Americana", code:"1684" },
+  { iso2:"AD", en:"Andorra", es:"Andorra", code:"376" },
+  { iso2:"AO", en:"Angola", es:"Angola", code:"244" },
+  { iso2:"AI", en:"Anguilla", es:"Anguila", code:"1264" },
+  { iso2:"AG", en:"Antigua and Barbuda", es:"Antigua y Barbuda", code:"1268" },
+  { iso2:"AR", en:"Argentina", es:"Argentina", code:"54" },
+  { iso2:"AM", en:"Armenia", es:"Armenia", code:"374" },
+  { iso2:"AW", en:"Aruba", es:"Aruba", code:"297" },
+  { iso2:"AU", en:"Australia", es:"Australia", code:"61" },
+  { iso2:"AT", en:"Austria", es:"Austria", code:"43" },
+  { iso2:"AZ", en:"Azerbaijan", es:"Azerbaiyán", code:"994" },
+  { iso2:"BS", en:"Bahamas", es:"Bahamas", code:"1242" },
+  { iso2:"BH", en:"Bahrain", es:"Baréin", code:"973" },
+  { iso2:"BD", en:"Bangladesh", es:"Bangladés", code:"880" },
+  { iso2:"BB", en:"Barbados", es:"Barbados", code:"1246" },
+  { iso2:"BY", en:"Belarus", es:"Bielorrusia", code:"375" },
+  { iso2:"BE", en:"Belgium", es:"Bélgica", code:"32" },
+  { iso2:"BZ", en:"Belize", es:"Belice", code:"501" },
+  { iso2:"BJ", en:"Benin", es:"Benín", code:"229" },
+  { iso2:"BM", en:"Bermuda", es:"Bermudas", code:"1441" },
+  { iso2:"BT", en:"Bhutan", es:"Bután", code:"975" },
+  { iso2:"BO", en:"Bolivia", es:"Bolivia", code:"591" },
+  { iso2:"BA", en:"Bosnia and Herzegovina", es:"Bosnia y Herzegovina", code:"387" },
+  { iso2:"BW", en:"Botswana", es:"Botsuana", code:"267" },
+  { iso2:"BR", en:"Brazil", es:"Brasil", code:"55" },
+  { iso2:"BN", en:"Brunei", es:"Brunéi", code:"673" },
+  { iso2:"BG", en:"Bulgaria", es:"Bulgaria", code:"359" },
+  { iso2:"BF", en:"Burkina Faso", es:"Burkina Faso", code:"226" },
+  { iso2:"BI", en:"Burundi", es:"Burundi", code:"257" },
+  { iso2:"KH", en:"Cambodia", es:"Camboya", code:"855" },
+  { iso2:"CM", en:"Cameroon", es:"Camerún", code:"237" },
+  { iso2:"CA", en:"Canada", es:"Canadá", code:"1" },
+  { iso2:"CV", en:"Cabo Verde", es:"Cabo Verde", code:"238" },
+  { iso2:"KY", en:"Cayman Islands", es:"Islas Caimán", code:"1345" },
+  { iso2:"CF", en:"Central African Republic", es:"República Centroafricana", code:"236" },
+  { iso2:"TD", en:"Chad", es:"Chad", code:"235" },
+  { iso2:"CL", en:"Chile", es:"Chile", code:"56" },
+  { iso2:"CN", en:"China", es:"China", code:"86" },
+  { iso2:"CO", en:"Colombia", es:"Colombia", code:"57" },
+  { iso2:"KM", en:"Comoros", es:"Comoras", code:"269" },
+  { iso2:"CG", en:"Congo", es:"Congo", code:"242" },
+  { iso2:"CD", en:"DR Congo", es:"Rep. Dem. del Congo", code:"243" },
+  { iso2:"CK", en:"Cook Islands", es:"Islas Cook", code:"682" },
+  { iso2:"CR", en:"Costa Rica", es:"Costa Rica", code:"506" },
+  { iso2:"CI", en:"Ivory Coast", es:"Costa de Marfil", code:"225" },
+  { iso2:"HR", en:"Croatia", es:"Croacia", code:"385" },
+  { iso2:"CU", en:"Cuba", es:"Cuba", code:"53" },
+  { iso2:"CW", en:"Curaçao", es:"Curazao", code:"599" },
+  { iso2:"CY", en:"Cyprus", es:"Chipre", code:"357" },
+  { iso2:"CZ", en:"Czech Republic", es:"República Checa", code:"420" },
+  { iso2:"DK", en:"Denmark", es:"Dinamarca", code:"45" },
+  { iso2:"DJ", en:"Djibouti", es:"Yibuti", code:"253" },
+  { iso2:"DM", en:"Dominica", es:"Dominica", code:"1767" },
+  { iso2:"DO", en:"Dominican Republic", es:"República Dominicana", code:"1809" },
+  { iso2:"EC", en:"Ecuador", es:"Ecuador", code:"593" },
+  { iso2:"EG", en:"Egypt", es:"Egipto", code:"20" },
+  { iso2:"SV", en:"El Salvador", es:"El Salvador", code:"503" },
+  { iso2:"GQ", en:"Equatorial Guinea", es:"Guinea Ecuatorial", code:"240" },
+  { iso2:"ER", en:"Eritrea", es:"Eritrea", code:"291" },
+  { iso2:"EE", en:"Estonia", es:"Estonia", code:"372" },
+  { iso2:"SZ", en:"Eswatini", es:"Esuatini", code:"268" },
+  { iso2:"ET", en:"Ethiopia", es:"Etiopía", code:"251" },
+  { iso2:"FK", en:"Falkland Islands", es:"Islas Malvinas", code:"500" },
+  { iso2:"FO", en:"Faroe Islands", es:"Islas Feroe", code:"298" },
+  { iso2:"FJ", en:"Fiji", es:"Fiyi", code:"679" },
+  { iso2:"FI", en:"Finland", es:"Finlandia", code:"358" },
+  { iso2:"FR", en:"France", es:"Francia", code:"33" },
+  { iso2:"PF", en:"French Polynesia", es:"Polinesia Francesa", code:"689" },
+  { iso2:"GA", en:"Gabon", es:"Gabón", code:"241" },
+  { iso2:"GM", en:"Gambia", es:"Gambia", code:"220" },
+  { iso2:"GE", en:"Georgia", es:"Georgia", code:"995" },
+  { iso2:"DE", en:"Germany", es:"Alemania", code:"49" },
+  { iso2:"GH", en:"Ghana", es:"Ghana", code:"233" },
+  { iso2:"GI", en:"Gibraltar", es:"Gibraltar", code:"350" },
+  { iso2:"GR", en:"Greece", es:"Grecia", code:"30" },
+  { iso2:"GL", en:"Greenland", es:"Groenlandia", code:"299" },
+  { iso2:"GD", en:"Grenada", es:"Granada", code:"1473" },
+  { iso2:"GU", en:"Guam", es:"Guam", code:"1671" },
+  { iso2:"GT", en:"Guatemala", es:"Guatemala", code:"502" },
+  { iso2:"GN", en:"Guinea", es:"Guinea", code:"224" },
+  { iso2:"GW", en:"Guinea-Bissau", es:"Guinea-Bisáu", code:"245" },
+  { iso2:"GY", en:"Guyana", es:"Guyana", code:"592" },
+  { iso2:"HT", en:"Haiti", es:"Haití", code:"509" },
+  { iso2:"HN", en:"Honduras", es:"Honduras", code:"504" },
+  { iso2:"HK", en:"Hong Kong", es:"Hong Kong", code:"852" },
+  { iso2:"HU", en:"Hungary", es:"Hungría", code:"36" },
+  { iso2:"IS", en:"Iceland", es:"Islandia", code:"354" },
+  { iso2:"IN", en:"India", es:"India", code:"91" },
+  { iso2:"ID", en:"Indonesia", es:"Indonesia", code:"62" },
+  { iso2:"IR", en:"Iran", es:"Irán", code:"98" },
+  { iso2:"IQ", en:"Iraq", es:"Irak", code:"964" },
+  { iso2:"IE", en:"Ireland", es:"Irlanda", code:"353" },
+  { iso2:"IL", en:"Israel", es:"Israel", code:"972" },
+  { iso2:"IT", en:"Italy", es:"Italia", code:"39" },
+  { iso2:"JM", en:"Jamaica", es:"Jamaica", code:"1876" },
+  { iso2:"JP", en:"Japan", es:"Japón", code:"81" },
+  { iso2:"JO", en:"Jordan", es:"Jordania", code:"962" },
+  { iso2:"KZ", en:"Kazakhstan", es:"Kazajistán", code:"7" },
+  { iso2:"KE", en:"Kenya", es:"Kenia", code:"254" },
+  { iso2:"KI", en:"Kiribati", es:"Kiribati", code:"686" },
+  { iso2:"KP", en:"North Korea", es:"Corea del Norte", code:"850" },
+  { iso2:"KR", en:"South Korea", es:"Corea del Sur", code:"82" },
+  { iso2:"KW", en:"Kuwait", es:"Kuwait", code:"965" },
+  { iso2:"KG", en:"Kyrgyzstan", es:"Kirguistán", code:"996" },
+  { iso2:"LA", en:"Laos", es:"Laos", code:"856" },
+  { iso2:"LV", en:"Latvia", es:"Letonia", code:"371" },
+  { iso2:"LB", en:"Lebanon", es:"Líbano", code:"961" },
+  { iso2:"LS", en:"Lesotho", es:"Lesoto", code:"266" },
+  { iso2:"LR", en:"Liberia", es:"Liberia", code:"231" },
+  { iso2:"LY", en:"Libya", es:"Libia", code:"218" },
+  { iso2:"LI", en:"Liechtenstein", es:"Liechtenstein", code:"423" },
+  { iso2:"LT", en:"Lithuania", es:"Lituania", code:"370" },
+  { iso2:"LU", en:"Luxembourg", es:"Luxemburgo", code:"352" },
+  { iso2:"MO", en:"Macau", es:"Macao", code:"853" },
+  { iso2:"MK", en:"North Macedonia", es:"Macedonia del Norte", code:"389" },
+  { iso2:"MG", en:"Madagascar", es:"Madagascar", code:"261" },
+  { iso2:"MW", en:"Malawi", es:"Malaui", code:"265" },
+  { iso2:"MY", en:"Malaysia", es:"Malasia", code:"60" },
+  { iso2:"MV", en:"Maldives", es:"Maldivas", code:"960" },
+  { iso2:"ML", en:"Mali", es:"Malí", code:"223" },
+  { iso2:"MT", en:"Malta", es:"Malta", code:"356" },
+  { iso2:"MH", en:"Marshall Islands", es:"Islas Marshall", code:"692" },
+  { iso2:"MQ", en:"Martinique", es:"Martinica", code:"596" },
+  { iso2:"MR", en:"Mauritania", es:"Mauritania", code:"222" },
+  { iso2:"MU", en:"Mauritius", es:"Mauricio", code:"230" },
+  { iso2:"MX", en:"Mexico", es:"México", code:"52" },
+  { iso2:"FM", en:"Micronesia", es:"Micronesia", code:"691" },
+  { iso2:"MD", en:"Moldova", es:"Moldavia", code:"373" },
+  { iso2:"MC", en:"Monaco", es:"Mónaco", code:"377" },
+  { iso2:"MN", en:"Mongolia", es:"Mongolia", code:"976" },
+  { iso2:"ME", en:"Montenegro", es:"Montenegro", code:"382" },
+  { iso2:"MS", en:"Montserrat", es:"Montserrat", code:"1664" },
+  { iso2:"MA", en:"Morocco", es:"Marruecos", code:"212" },
+  { iso2:"MZ", en:"Mozambique", es:"Mozambique", code:"258" },
+  { iso2:"MM", en:"Myanmar", es:"Myanmar", code:"95" },
+  { iso2:"NA", en:"Namibia", es:"Namibia", code:"264" },
+  { iso2:"NR", en:"Nauru", es:"Nauru", code:"674" },
+  { iso2:"NP", en:"Nepal", es:"Nepal", code:"977" },
+  { iso2:"NL", en:"Netherlands", es:"Países Bajos", code:"31" },
+  { iso2:"NC", en:"New Caledonia", es:"Nueva Caledonia", code:"687" },
+  { iso2:"NZ", en:"New Zealand", es:"Nueva Zelanda", code:"64" },
+  { iso2:"NI", en:"Nicaragua", es:"Nicaragua", code:"505" },
+  { iso2:"NE", en:"Niger", es:"Níger", code:"227" },
+  { iso2:"NG", en:"Nigeria", es:"Nigeria", code:"234" },
+  { iso2:"NU", en:"Niue", es:"Niue", code:"683" },
+  { iso2:"NO", en:"Norway", es:"Noruega", code:"47" },
+  { iso2:"OM", en:"Oman", es:"Omán", code:"968" },
+  { iso2:"PK", en:"Pakistan", es:"Pakistán", code:"92" },
+  { iso2:"PW", en:"Palau", es:"Palaos", code:"680" },
+  { iso2:"PS", en:"Palestine", es:"Palestina", code:"970" },
+  { iso2:"PA", en:"Panama", es:"Panamá", code:"507" },
+  { iso2:"PG", en:"Papua New Guinea", es:"Papúa Nueva Guinea", code:"675" },
+  { iso2:"PY", en:"Paraguay", es:"Paraguay", code:"595" },
+  { iso2:"PE", en:"Peru", es:"Perú", code:"51" },
+  { iso2:"PH", en:"Philippines", es:"Filipinas", code:"63" },
+  { iso2:"PL", en:"Poland", es:"Polonia", code:"48" },
+  { iso2:"PT", en:"Portugal", es:"Portugal", code:"351" },
+  { iso2:"PR", en:"Puerto Rico", es:"Puerto Rico", code:"1787" },
+  { iso2:"QA", en:"Qatar", es:"Catar", code:"974" },
+  { iso2:"RE", en:"Réunion", es:"Reunión", code:"262" },
+  { iso2:"RO", en:"Romania", es:"Rumanía", code:"40" },
+  { iso2:"RU", en:"Russia", es:"Rusia", code:"7" },
+  { iso2:"RW", en:"Rwanda", es:"Ruanda", code:"250" },
+  { iso2:"KN", en:"Saint Kitts and Nevis", es:"San Cristóbal y Nieves", code:"1869" },
+  { iso2:"LC", en:"Saint Lucia", es:"Santa Lucía", code:"1758" },
+  { iso2:"VC", en:"Saint Vincent and the Grenadines", es:"San Vicente y las Granadinas", code:"1784" },
+  { iso2:"WS", en:"Samoa", es:"Samoa", code:"685" },
+  { iso2:"SM", en:"San Marino", es:"San Marino", code:"378" },
+  { iso2:"ST", en:"São Tomé and Príncipe", es:"Santo Tomé y Príncipe", code:"239" },
+  { iso2:"SA", en:"Saudi Arabia", es:"Arabia Saudita", code:"966" },
+  { iso2:"SN", en:"Senegal", es:"Senegal", code:"221" },
+  { iso2:"RS", en:"Serbia", es:"Serbia", code:"381" },
+  { iso2:"SC", en:"Seychelles", es:"Seychelles", code:"248" },
+  { iso2:"SL", en:"Sierra Leone", es:"Sierra Leona", code:"232" },
+  { iso2:"SG", en:"Singapore", es:"Singapur", code:"65" },
+  { iso2:"SK", en:"Slovakia", es:"Eslovaquia", code:"421" },
+  { iso2:"SI", en:"Slovenia", es:"Eslovenia", code:"386" },
+  { iso2:"SB", en:"Solomon Islands", es:"Islas Salomón", code:"677" },
+  { iso2:"SO", en:"Somalia", es:"Somalia", code:"252" },
+  { iso2:"ZA", en:"South Africa", es:"Sudáfrica", code:"27" },
+  { iso2:"SS", en:"South Sudan", es:"Sudán del Sur", code:"211" },
+  { iso2:"ES", en:"Spain", es:"España", code:"34" },
+  { iso2:"LK", en:"Sri Lanka", es:"Sri Lanka", code:"94" },
+  { iso2:"SD", en:"Sudan", es:"Sudán", code:"249" },
+  { iso2:"SR", en:"Suriname", es:"Surinam", code:"597" },
+  { iso2:"SE", en:"Sweden", es:"Suecia", code:"46" },
+  { iso2:"CH", en:"Switzerland", es:"Suiza", code:"41" },
+  { iso2:"SY", en:"Syria", es:"Siria", code:"963" },
+  { iso2:"TW", en:"Taiwan", es:"Taiwán", code:"886" },
+  { iso2:"TJ", en:"Tajikistan", es:"Tayikistán", code:"992" },
+  { iso2:"TZ", en:"Tanzania", es:"Tanzania", code:"255" },
+  { iso2:"TH", en:"Thailand", es:"Tailandia", code:"66" },
+  { iso2:"TL", en:"Timor-Leste", es:"Timor Oriental", code:"670" },
+  { iso2:"TG", en:"Togo", es:"Togo", code:"228" },
+  { iso2:"TO", en:"Tonga", es:"Tonga", code:"676" },
+  { iso2:"TT", en:"Trinidad and Tobago", es:"Trinidad y Tobago", code:"1868" },
+  { iso2:"TN", en:"Tunisia", es:"Túnez", code:"216" },
+  { iso2:"TR", en:"Turkey", es:"Turquía", code:"90" },
+  { iso2:"TM", en:"Turkmenistan", es:"Turkmenistán", code:"993" },
+  { iso2:"TC", en:"Turks and Caicos Islands", es:"Islas Turcas y Caicos", code:"1649" },
+  { iso2:"TV", en:"Tuvalu", es:"Tuvalu", code:"688" },
+  { iso2:"UG", en:"Uganda", es:"Uganda", code:"256" },
+  { iso2:"UA", en:"Ukraine", es:"Ucrania", code:"380" },
+  { iso2:"AE", en:"United Arab Emirates", es:"Emiratos Árabes Unidos", code:"971" },
+  { iso2:"GB", en:"United Kingdom", es:"Reino Unido", code:"44" },
+  { iso2:"US", en:"United States", es:"Estados Unidos", code:"1" },
+  { iso2:"UY", en:"Uruguay", es:"Uruguay", code:"598" },
+  { iso2:"UZ", en:"Uzbekistan", es:"Uzbekistán", code:"998" },
+  { iso2:"VU", en:"Vanuatu", es:"Vanuatu", code:"678" },
+  { iso2:"VA", en:"Vatican City", es:"Ciudad del Vaticano", code:"379" },
+  { iso2:"VE", en:"Venezuela", es:"Venezuela", code:"58" },
+  { iso2:"VN", en:"Vietnam", es:"Vietnam", code:"84" },
+  { iso2:"VG", en:"British Virgin Islands", es:"Islas Vírgenes Británicas", code:"1284" },
+  { iso2:"VI", en:"U.S. Virgin Islands", es:"Islas Vírgenes de EE. UU.", code:"1340" },
+  { iso2:"YE", en:"Yemen", es:"Yemen", code:"967" },
+  { iso2:"ZM", en:"Zambia", es:"Zambia", code:"260" },
+  { iso2:"ZW", en:"Zimbabwe", es:"Zimbabue", code:"263" }
+];
+
+      let selectedCountry = null;
+      let countryLocked = false;
+      let editUnlocked = false;
+      let messageManuallyEdited = false;
+      let messageLocked = false;
+      let bakedPhone = "";
+
+      function getElement(id) {
+        return document.getElementById(id);
+      }
+
+      function getLanguage() {
+        try {
+          return localStorage.getItem(STORAGE_KEYS.LANGUAGE) === "en" ? "en" : "es";
+        } catch (e) {
+          return "es";
+        }
+      }
+
+      function getCopy() {
+        return copy[getLanguage()];
+      }
+
+      function flagEmoji(iso2) {
+        if (!iso2 || iso2.length !== 2) return "🏳️";
+        return String.fromCodePoint(...iso2.toUpperCase().split("").map((c) => 127397 + c.charCodeAt(0)));
+      }
+
+      function countryDisplayName(country) {
+        return getLanguage() === "en" ? country.en : country.es;
+      }
+
+      function countryLabel(country) {
+        return `${flagEmoji(country.iso2)} ${countryDisplayName(country)}  +${country.code}`;
+      }
+
+      function closeCountryOptions() {
+        const list = getElement("countryOptions");
+        const input = getElement("countryInput");
+        if (list) { list.hidden = true; list.innerHTML = ""; }
+        if (input) input.setAttribute("aria-expanded", "false");
+      }
+
+      function renderCountryOptions(query) {
+        const list = getElement("countryOptions");
+        const input = getElement("countryInput");
+        if (!list || countryLocked) return;
+
+        const q = (query || "").trim().toLowerCase().replace(/^\+/, "");
+        const matches = !q
+          ? COUNTRIES
+          : COUNTRIES.filter((c) =>
+              c.en.toLowerCase().includes(q) ||
+              c.es.toLowerCase().includes(q) ||
+              c.iso2.toLowerCase() === q ||
+              c.code.includes(q)
+            );
+
+        if (!matches.length) {
+          list.innerHTML = `<li class="country-empty">${getCopy().noCountryMatches}</li>`;
+        } else {
+          list.innerHTML = matches.map((c) => `
+            <li class="country-option" data-iso2="${c.iso2}" role="option">
+              <span>${flagEmoji(c.iso2)}</span>
+              <span>${countryDisplayName(c)}</span>
+              <span class="dial">+${c.code}</span>
+            </li>
+          `).join("");
+        }
+        list.hidden = false;
+        if (input) input.setAttribute("aria-expanded", "true");
+      }
+
+      function updatePhoneBadge() {
+        const flagEl = getElement("phoneFlagEmoji");
+        const dialEl = getElement("phoneDialCode");
+        if (selectedCountry) {
+          if (flagEl) flagEl.textContent = flagEmoji(selectedCountry.iso2);
+          if (dialEl) dialEl.textContent = `+${selectedCountry.code}`;
+        } else {
+          if (flagEl) flagEl.textContent = "🏳️";
+          if (dialEl) dialEl.textContent = "+--";
+        }
+      }
+
+      function selectCountryByIso2(iso2, options) {
+        const country = COUNTRIES.find((c) => c.iso2 === iso2);
+        if (!country) return;
+        selectedCountry = country;
+        const input = getElement("countryInput");
+        if (input) input.value = countryLabel(country);
+        closeCountryOptions();
+        updatePhoneBadge();
+        if (!options || options.persist !== false) {
+          try { localStorage.setItem(STORAGE_KEYS.COUNTRY_ISO2, country.iso2); } catch (e) {}
+        }
+      }
+
+      const LOCK_CLOSED = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+      const LOCK_OPEN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.75-1.4"></path></svg>';
+
+      function setLockIcon(btn, locked) {
+        if (btn) btn.innerHTML = locked ? LOCK_CLOSED : LOCK_OPEN;
+      }
+
+      function applyCountryLockUI() {
+        const btn = getElement("countryLockBtn");
+        const input = getElement("countryInput");
+        const activeCopy = getCopy();
+        if (btn) {
+          setLockIcon(btn, countryLocked);
+          btn.classList.toggle("is-locked", countryLocked);
+          btn.setAttribute("aria-pressed", countryLocked ? "true" : "false");
+          btn.setAttribute("aria-label", countryLocked ? activeCopy.unlockCountryLabel : activeCopy.lockCountryLabel);
+        }
+        if (input) input.disabled = countryLocked;
+        if (countryLocked) closeCountryOptions();
+      }
+
+      window.toggleCountryLock = function toggleCountryLock() {
+        countryLocked = !countryLocked;
+        try { localStorage.setItem(STORAGE_KEYS.COUNTRY_LOCKED, countryLocked ? "1" : "0"); } catch (e) {}
+        applyCountryLockUI();
+      };
+
+      async function detectCountryViaIP() {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+          clearTimeout(tid);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && data.success !== false && data.country_code) {
+            return String(data.country_code).toUpperCase();
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function detectCountryViaLocale() {
+        try {
+          const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+          for (const l of langs) {
+            const parts = (l || "").split("-");
+            if (parts.length > 1) {
+              const region = parts[1].toUpperCase();
+              if (COUNTRIES.some((c) => c.iso2 === region)) return region;
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async function initCountryPicker() {
+        let savedIso2 = null;
+        try {
+          countryLocked = localStorage.getItem(STORAGE_KEYS.COUNTRY_LOCKED) === "1";
+          savedIso2 = localStorage.getItem(STORAGE_KEYS.COUNTRY_ISO2);
+        } catch (e) {}
+
+        if (countryLocked && savedIso2) {
+          selectCountryByIso2(savedIso2, { persist: false });
+          applyCountryLockUI();
+          return;
+        }
+
+        const iso2 = (await detectCountryViaIP()) || detectCountryViaLocale() || savedIso2 || "CR";
+        selectCountryByIso2(iso2);
+        applyCountryLockUI();
+      }
+
+      function initCountryComboEvents() {
+        const input = getElement("countryInput");
+        const list = getElement("countryOptions");
+        if (!input || !list) return;
+
+        input.addEventListener("focus", () => {
+          if (countryLocked) return;
+          input.select();
+          renderCountryOptions("");
+        });
+
+        input.addEventListener("input", () => {
+          if (countryLocked) return;
+          renderCountryOptions(input.value);
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (countryLocked) return;
+          if (e.key === "Escape") {
+            closeCountryOptions();
+            if (selectedCountry) input.value = countryLabel(selectedCountry);
+            input.blur();
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            const first = list.querySelector(".country-option[data-iso2]");
+            if (first) selectCountryByIso2(first.dataset.iso2);
+          }
+        });
+
+        input.addEventListener("blur", () => {
+          setTimeout(() => {
+            closeCountryOptions();
+            if (selectedCountry) input.value = countryLabel(selectedCountry);
+          }, 150);
+        });
+
+        list.addEventListener("mousedown", (e) => e.preventDefault());
+        list.addEventListener("click", (e) => {
+          const li = e.target.closest(".country-option[data-iso2]");
+          if (li) selectCountryByIso2(li.dataset.iso2);
+        });
+      }
+
+      function getSavedText() {
+        try { return localStorage.getItem(STORAGE_KEYS.CONTACTS) || ""; } catch (e) { return ""; }
+      }
+
+      function saveText(text) {
+        try { localStorage.setItem(STORAGE_KEYS.CONTACTS, text); } catch (e) {}
+      }
+
+      function getContactCount(text) {
+        return text.split("\n").map((l) => l.trim()).filter(Boolean).length;
+      }
+
+      function normalizePhone(val) {
+        return val.replace(/\D/g, "");
+      }
+
+      function getIAIDUrl() {
+        return new URL("./index.html", window.location.href).href;
+      }
+
+      function buildWhatsappUrl(phone, message) {
+        return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      }
+
+      function setStatus(message, type) {
+        const el = getElement("statusMessage");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove("success", "error");
+        if (type) el.classList.add(type);
+      }
+
+      function updatePlaceholders() {
+        const c = getCopy();
+        document.title = c.documentTitle;
+        document.documentElement.lang = getLanguage();
+        if (getElement("personName")) getElement("personName").placeholder = c.namePlaceholder;
+        if (getElement("phoneNumber")) getElement("phoneNumber").placeholder = c.phonePlaceholder;
+        if (getElement("savedContactsText")) getElement("savedContactsText").placeholder = c.savedPlaceholder;
+        if (getElement("iaidMessageText")) getElement("iaidMessageText").placeholder = c.messagePlaceholder;
+        if (getElement("countryInput")) {
+          getElement("countryInput").placeholder = c.countryPlaceholder;
+          if (selectedCountry) getElement("countryInput").value = countryLabel(selectedCountry);
+        }
+        applyCountryLockUI();
+      }
+
+      function renderSavedList() {
+        const c = getCopy();
+        const savedText = getSavedText();
+        const count = getContactCount(savedText);
+        const ta = getElement("savedContactsText");
+        const countEl = getElement("savedCount");
+        if (ta && ta.value !== savedText) ta.value = savedText;
+        if (countEl) countEl.textContent = count === 1 ? c.savedCountSingular : c.savedCountPlural(count);
+        [getElement("sendSavedListBtn"), getElement("clearSavedListBtn")].forEach((btn) => {
+          if (!btn) return;
+          btn.classList.toggle("hidden-btn", count === 0);
+          btn.classList.toggle("visible-btn", count > 0);
+        });
+      }
+
+      function appendContact(name, displayPhone) {
+        const current = getSavedText().trim();
+        const nextLine = `${getContactCount(current) + 1}. ${name} - ${displayPhone}`;
+        saveText(current ? `${current}\n${nextLine}` : nextLine);
+        renderSavedList();
+      }
+
+      function applyEditLockUI() {
+        const btn = getElement("editLockBtn");
+        if (btn) {
+          setLockIcon(btn, !editUnlocked);
+          btn.classList.toggle("is-locked", !editUnlocked);
+          btn.setAttribute("aria-pressed", editUnlocked ? "true" : "false");
+        }
+      }
+
+      function openEditConfirmModal() {
+        if (getElement("editConfirmBackdrop")) getElement("editConfirmBackdrop").hidden = false;
+        if (getElement("editConfirmModal")) getElement("editConfirmModal").hidden = false;
+      }
+
+      function closeEditConfirmModal() {
+        if (getElement("editConfirmBackdrop")) getElement("editConfirmBackdrop").hidden = true;
+        if (getElement("editConfirmModal")) getElement("editConfirmModal").hidden = true;
+      }
+
+      function enableListEditing() {
+        editUnlocked = true;
+        applyEditLockUI();
+        const ta = getElement("savedContactsText");
+        if (ta) {
+          ta.readOnly = false;
+          ta.focus();
+        }
+        if (getElement("editWarning")) getElement("editWarning").hidden = false;
+      }
+
+      function disableListEditing(options) {
+        const shouldSave = !options || options.saveTextarea !== false;
+        editUnlocked = false;
+        applyEditLockUI();
+        const ta = getElement("savedContactsText");
+        if (ta) {
+          ta.readOnly = true;
+          if (shouldSave) saveText(ta.value.trim());
+        }
+        if (getElement("editWarning")) getElement("editWarning").hidden = true;
+        renderSavedList();
+      }
+
+      window.toggleEditLock = function toggleEditLock() {
+        if (editUnlocked) disableListEditing();
+        else openEditConfirmModal();
+      };
+
+      window.openQrModal = function openQrModal() {
+        if (getElement("qrModalBackdrop")) getElement("qrModalBackdrop").hidden = false;
+        if (getElement("qrModal")) getElement("qrModal").hidden = false;
+      };
+
+      window.closeQrModal = function closeQrModal() {
+        if (getElement("qrModalBackdrop")) getElement("qrModalBackdrop").hidden = true;
+        if (getElement("qrModal")) getElement("qrModal").hidden = true;
+      };
+
+      function currentPersonName() {
+        const el = getElement("personName");
+        return el ? el.value.trim() : "";
+      }
+
+      function currentDisplayPhone() {
+        const el = getElement("phoneNumber");
+        const local = el ? el.value.trim() : "";
+        if (!local) return "";
+        return selectedCountry ? `+${selectedCountry.code} ${local}` : local;
+      }
+
+      function currentDefaultMessage() {
+        return getCopy().iaidMessage(NAME_MARK + currentPersonName() + NAME_MARK, getIAIDUrl());
+      }
+
+      function applyNameToText(text, nameVal) {
+        const s = String(text || "");
+        const start = s.indexOf(NAME_MARK);
+        if (start === -1) return s;
+        const end = s.indexOf(NAME_MARK, start + NAME_MARK.length);
+        if (end === -1) return s;
+        return s.slice(0, start + NAME_MARK.length) + nameVal + s.slice(end);
+      }
+
+      function applyPhoneToText(text, prevPhone, nextPhone) {
+        const s = String(text || "");
+        if (!prevPhone || prevPhone === nextPhone) return s;
+        return s.split(prevPhone).join(nextPhone);
+      }
+
+      function stripNameMarks(text) {
+        return String(text || "").split(NAME_MARK).join("");
+      }
+
+      function persistMessageState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MSG_LOCKED, messageLocked ? "1" : "0");
+          localStorage.setItem(STORAGE_KEYS.MSG_MANUALLY_EDITED, messageManuallyEdited ? "1" : "0");
+          localStorage.setItem(STORAGE_KEYS.MSG_BAKED_PHONE, bakedPhone);
+          const ta = getElement("iaidMessageText");
+          localStorage.setItem(STORAGE_KEYS.MSG_MANUAL_TEXT, ta ? ta.value : "");
+        } catch (e) {}
+      }
+
+      function refreshMessage() {
+        const ta = getElement("iaidMessageText");
+        if (!ta) return;
+        if (!messageManuallyEdited) {
+          ta.value = currentDefaultMessage();
+          bakedPhone = currentDisplayPhone();
+          return;
+        }
+        const nextPhone = currentDisplayPhone();
+        let text = applyNameToText(ta.value, currentPersonName());
+        text = applyPhoneToText(text, bakedPhone, nextPhone);
+        ta.value = text;
+        bakedPhone = nextPhone;
+        persistMessageState();
+      }
+
+      window.resetIaidMessageToDefault = function resetIaidMessageToDefault() {
+        messageManuallyEdited = false;
+        messageLocked = false;
+        bakedPhone = "";
+        try {
+          localStorage.removeItem(STORAGE_KEYS.MSG_MANUAL_TEXT);
+          localStorage.removeItem(STORAGE_KEYS.MSG_MANUALLY_EDITED);
+          localStorage.removeItem(STORAGE_KEYS.MSG_LOCKED);
+          localStorage.removeItem(STORAGE_KEYS.MSG_BAKED_PHONE);
+        } catch (e) {}
+        refreshMessage();
+        applyMessageLockUI();
+      };
+
+      function applyMessageLockUI() {
+        const btn = getElement("messageLockBtn");
+        const ta = getElement("iaidMessageText");
+        if (btn) {
+          setLockIcon(btn, messageLocked);
+          btn.classList.toggle("is-locked", messageLocked);
+          btn.setAttribute("aria-pressed", messageLocked ? "true" : "false");
+        }
+        if (ta) ta.disabled = messageLocked;
+      }
+
+      window.toggleMessageLock = function toggleMessageLock() {
+        if (!messageLocked) {
+          messageManuallyEdited = true;
+          messageLocked = true;
+          bakedPhone = currentDisplayPhone();
+        } else {
+          messageLocked = false;
+        }
+        persistMessageState();
+        applyMessageLockUI();
+      };
+
+      function getIaidMessageToSend() {
+        const ta = getElement("iaidMessageText");
+        const typed = ta ? ta.value.trim() : "";
+        return stripNameMarks(typed) || currentDefaultMessage();
+      }
+
+      function initMessageField() {
+        const nameInput = getElement("personName");
+        const phoneInput = getElement("phoneNumber");
+        const ta = getElement("iaidMessageText");
+        try {
+          messageLocked = localStorage.getItem(STORAGE_KEYS.MSG_LOCKED) === "1";
+          messageManuallyEdited = localStorage.getItem(STORAGE_KEYS.MSG_MANUALLY_EDITED) === "1";
+          bakedPhone = localStorage.getItem(STORAGE_KEYS.MSG_BAKED_PHONE) || "";
+          const manualText = localStorage.getItem(STORAGE_KEYS.MSG_MANUAL_TEXT) || "";
+          if ((messageLocked || messageManuallyEdited) && manualText && ta) {
+            ta.value = manualText;
+          }
+        } catch (e) {}
+        refreshMessage();
+        applyMessageLockUI();
+        nameInput?.addEventListener("input", refreshMessage);
+        phoneInput?.addEventListener("input", refreshMessage);
+        ta?.addEventListener("input", () => {
+          messageManuallyEdited = true;
+          persistMessageState();
+        });
+      }
+
+      window.sendIAIDAndSaveContact = function sendIAIDAndSaveContact() {
+        const c = getCopy();
+        const nameInput = getElement("personName");
+        const phoneInput = getElement("phoneNumber");
+        const nameVal = nameInput ? nameInput.value.trim() : "";
+        const localVal = phoneInput ? phoneInput.value.trim() : "";
+        const digits = normalizePhone(localVal);
+
+        if (!nameVal || !localVal) return setStatus(c.missingFields, "error");
+        if (!selectedCountry) return setStatus(c.missingCountry, "error");
+        if (!digits || digits.length < 4) return setStatus(c.invalidPhone, "error");
+
+        const fullPhone = `${selectedCountry.code}${digits}`;
+        const displayPhone = `+${selectedCountry.code} ${localVal}`;
+        appendContact(nameVal, displayPhone);
+        const waUrl = buildWhatsappUrl(fullPhone, getIaidMessageToSend());
+        if (nameInput) nameInput.value = "";
+        if (phoneInput) phoneInput.value = "";
+        refreshMessage();
+        setStatus(c.contactSaved, "success");
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      };
+
+      window.shareIAIDViaOtherApps = async function shareIAIDViaOtherApps() {
+        const c = getCopy();
+        if (!navigator.share) return setStatus(c.shareFailed, "error");
+        const nameInput = getElement("personName");
+        const phoneInput = getElement("phoneNumber");
+        const nameVal = nameInput ? nameInput.value.trim() : "";
+        const localVal = phoneInput ? phoneInput.value.trim() : "";
+        const digits = normalizePhone(localVal);
+
+        if (!nameVal || !localVal) return setStatus(c.missingFields, "error");
+        if (!selectedCountry) return setStatus(c.missingCountry, "error");
+        if (!digits || digits.length < 4) return setStatus(c.invalidPhone, "error");
+
+        const displayPhone = `+${selectedCountry.code} ${localVal}`;
+        try {
+          await navigator.share({ text: getIaidMessageToSend(), url: getIAIDUrl() });
+          appendContact(nameVal, displayPhone);
+          if (nameInput) nameInput.value = "";
+          if (phoneInput) phoneInput.value = "";
+          refreshMessage();
+          setStatus(c.contactSavedShared, "success");
+        } catch (err) {
+          setStatus(err && err.name === "AbortError" ? c.shareCancelled : c.shareFailed, "error");
+        }
+      };
+
+      window.sendSavedContactsList = function sendSavedContactsList() {
+        const c = getCopy();
+        const saved = getSavedText().trim();
+        if (!saved) return setStatus(c.listEmpty, "error");
+        setStatus(c.listSent, "success");
+        window.open(buildWhatsappUrl(FIXED_NOTIFY_PHONE, c.notifyMessage(saved)), "_blank", "noopener,noreferrer");
+      };
+
+      window.clearSavedContactsList = function clearSavedContactsList() {
+        const c = getCopy();
+        saveText("");
+        if (getElement("savedContactsText")) getElement("savedContactsText").value = "";
+        disableListEditing({ saveTextarea: false });
+        renderSavedList();
+        setStatus(c.listCleared, "success");
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        updatePlaceholders();
+        renderSavedList();
+        applyEditLockUI();
+        initCountryComboEvents();
+        initCountryPicker();
+        initMessageField();
+        if (navigator.share && getElement("shareOtherAppsBtn")) {
+          getElement("shareOtherAppsBtn").hidden = false;
+        }
+        getElement("savedContactsText")?.addEventListener("input", function () {
+          if (!this.readOnly) {
+            saveText(this.value.trim());
+            renderSavedList();
+          }
+        });
+        getElement("confirmEditYesBtn")?.addEventListener("click", () => {
+          closeEditConfirmModal();
+          enableListEditing();
+        });
+        getElement("confirmEditNoBtn")?.addEventListener("click", () => {
+          closeEditConfirmModal();
+          disableListEditing();
+          setStatus(getCopy().editCancelled, "error");
+        });
+        getElement("editConfirmBackdrop")?.addEventListener("click", () => {
+          closeEditConfirmModal();
+          disableListEditing();
+          setStatus(getCopy().editCancelled, "error");
+        });
+      });
+
+      window.addEventListener("app:language-changed", () => {
+        updatePlaceholders();
+        renderSavedList();
+        applyEditLockUI();
+        refreshMessage();
+        applyMessageLockUI();
+      });
+    })();
+  </script>
 </body>
 </html>
