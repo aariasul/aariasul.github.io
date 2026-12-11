@@ -45,8 +45,11 @@
   max-width: 600px;
 }
 
-/* --- Sistema de Botones --- */
+/* ==========================================================================
+   SISTEMA DE BOTONES: ACABADO CRISTAL METÁLICO + ESTADO .btn-pulsado
+   ========================================================================== */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -55,13 +58,34 @@
   font-weight: 700;
   font-size: 0.88rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   padding: 0.85rem 1.4rem;
-  border-radius: var(--radio-borde);
+  border-radius: 12px;
   border: 2px solid transparent;
+  overflow: hidden;
   cursor: pointer;
-  transition: var(--transicion), text-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, text-shadow 0.2s ease;
   text-align: center;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%);
+  pointer-events: none;
+}
+
+.btn:hover,
+.btn.btn-pulsado {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-sm {
@@ -74,47 +98,90 @@
 }
 
 .btn-rojo {
-  background-color: var(--color-rojo);
+  background: linear-gradient(135deg, #F5282E 0%, #C8141A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--color-blanco);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px rgba(236, 30, 36, 0.32);
 }
 
-.btn-rojo:hover {
-  background-color: var(--color-rojo-hover);
-  transform: translateY(-1px);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 1);
+.btn-rojo:hover,
+.btn-rojo.btn-pulsado {
+  background: linear-gradient(135deg, #FF3339 0%, #D9161C 100%);
+  color: var(--color-blanco);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 26px rgba(236, 30, 36, 0.5);
+}
+
+.header-acciones .btn-rojo.btn-sm {
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 12px rgba(236, 30, 36, 0.22);
 }
 
 .btn-borde-blanco {
-  border-color: var(--color-blanco);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--color-blanco);
-  background: rgba(23, 26, 30, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.32);
 }
 
-.btn-borde-blanco:hover {
-  background-color: var(--color-blanco);
-  color: var(--color-carbon);
+.btn-borde-blanco:hover,
+.btn-borde-blanco.btn-pulsado {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: var(--color-blanco);
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 .btn-grafito {
-  background-color: var(--color-grafito);
+  background: linear-gradient(135deg, #434A54 0%, #262A30 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--color-blanco);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(23, 26, 30, 0.18);
 }
 
-.btn-grafito:hover {
-  background-color: var(--color-carbon);
+.btn-grafito:hover,
+.btn-grafito.btn-pulsado {
+  background: linear-gradient(135deg, #2D323A 0%, #171A1E 100%);
+  border-color: rgba(236, 30, 36, 0.55);
+  color: var(--color-blanco);
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 22px rgba(23, 26, 30, 0.32);
 }
 
 .btn-borde-grafito {
-  border-color: var(--color-grafito);
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-arena-claro) 100%);
+  border: 1px solid rgba(56, 62, 70, 0.25);
   color: var(--color-grafito);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 14px rgba(23, 26, 30, 0.06);
 }
 
-.btn-borde-grafito:hover {
-  background-color: var(--color-grafito);
-  color: var(--color-blanco);
-  text-shadow: 0 1px 3px rgba(236, 30, 36, 0.22);
+.btn-borde-grafito:hover,
+.btn-borde-grafito.btn-pulsado {
+  border-color: var(--color-rojo);
+  color: var(--color-rojo);
+  text-shadow: 0 1px 3px rgba(236, 30, 36, 0.18);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 8px 18px rgba(236, 30, 36, 0.14);
 }
 
 /* ==========================================================================
@@ -136,74 +203,16 @@
   height: 68px;
 }
 
-/* Isotipo GR exclusivo para móviles */
-.logo-movil-gr {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-titular);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 2rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.logo-movil-gr .letra-g { color: var(--color-rojo); }
-.logo-movil-gr .letra-r { color: var(--color-grafito); }
-
-.logo-desktop-completo {
-  display: none;
+/* Tamaño del logotipo SVG oficial en móvil y escritorio */
+.logo-oficial-header {
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 @media (min-width: 768px) {
-  .logo-movil-gr { display: none; }
-  .logo-desktop-completo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .logo-desktop-completo .monograma {
-    font-family: var(--font-titular);
-    font-weight: 800;
-    font-style: italic;
-    font-size: 2.35rem;
-    line-height: 1;
-    color: var(--color-grafito);
-  }
-  .logo-desktop-completo .monograma strong {
-    color: var(--color-rojo);
-  }
-  .separador-metalico {
-    width: 2px;
-    height: 36px;
-    background: linear-gradient(180deg, transparent, #8C939D, transparent);
-    transform: skewX(-14deg);
-  }
-  .nombre-bloque {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-  }
-  .nombre-top {
-    font-family: var(--font-titular);
-    font-weight: 800;
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--color-rojo);
-  }
-  .nombre-bottom {
-    font-family: var(--font-titular);
-    font-weight: 800;
-    font-style: italic;
-    font-size: 1.25rem;
-    color: var(--color-grafito);
-  }
-  .descriptor {
-    font-size: 0.56rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--color-grafito);
-    margin-top: 2px;
+  .logo-oficial-header {
+    height: 54px;
   }
 }
 
@@ -403,38 +412,57 @@
    ========================================================================== */
 .tabs-controles {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
   margin-bottom: 1.75rem;
   border-bottom: 2px solid var(--color-arena-claro);
 }
 
-.tabs-controles::-webkit-scrollbar {
-  display: none;
-}
-
 .tab-btn {
-  background: transparent;
-  border: none;
+  background: var(--color-blanco);
+  border: 1px solid rgba(56, 62, 70, 0.16);
+  border-radius: 10px;
   font-family: var(--font-cuerpo);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--texto-secundario);
-  padding: 0.65rem 1.1rem;
+  padding: 0.8rem 1rem;
   cursor: pointer;
-  white-space: nowrap;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -0.62rem;
+  text-align: left;
   transition: var(--transicion);
 }
 
 .tab-btn.activo {
-  color: var(--color-rojo);
-  border-bottom-color: var(--color-rojo);
+  background-color: var(--color-carbon);
+  color: var(--color-blanco);
+  border-color: var(--color-rojo);
+  border-left: 4px solid var(--color-rojo);
+}
+
+@media (min-width: 640px) {
+  .tabs-controles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-bottom: 0.5rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -0.62rem;
+    padding: 0.65rem 1.1rem;
+    white-space: nowrap;
+  }
+
+  .tab-btn.activo {
+    background-color: transparent;
+    color: var(--color-rojo);
+    border-left: none;
+    border-bottom-color: var(--color-rojo);
+  }
 }
 
 .tab-panel[hidden] {
@@ -668,7 +696,7 @@
 }
 
 /* ==========================================================================
-   BLOQUE 4: PROTOCOLO EN CASO DE ACCIDENTE (5 PASOS HORIZONTALES)
+   BLOQUE 4: PROTOCOLO EN CASO DE ACCIDENTE Y BOTÓN CTA CENTRADO
    ========================================================================== */
 .pasos-horizontales {
   display: grid;
@@ -715,6 +743,7 @@
 
 .centro-cta {
   text-align: center;
+  margin-top: 2.25rem;
 }
 
 /* ==========================================================================
@@ -997,7 +1026,8 @@
   }
 }
 
-.guantera-flotante:hover {
+.guantera-flotante:hover,
+.guantera-flotante.btn-pulsado {
   transform: translateY(-3px);
   border-color: var(--color-rojo);
   box-shadow:
@@ -1037,12 +1067,14 @@
   animation: destelloLineas 0.8s ease-in-out 0.5s 2;
 }
 
-.guantera-flotante:hover .icono-carro-gr {
+.guantera-flotante:hover .icono-carro-gr,
+.guantera-flotante.btn-pulsado .icono-carro-gr {
   transform: translateX(2px);
   transition: transform 0.2s ease;
 }
 
-.guantera-flotante:hover .linea-vel {
+.guantera-flotante:hover .linea-vel,
+.guantera-flotante.btn-pulsado .linea-vel {
   animation: destelloLineas 0.6s ease-in-out infinite;
 }
 
@@ -1136,19 +1168,6 @@ summary:focus-visible {
   }
 }
 
-/* Tamaño del logotipo SVG oficial en móvil y escritorio */
-.logo-oficial-header {
-  height: 40px;
-  width: auto;
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .logo-oficial-header {
-    height: 54px;
-  }
-}
-
 /* ==========================================================================
    CÁPSULAS DE PROCESO Y SERVICIOS (FONDO OSCURO Y FONDO CLARO)
    ========================================================================== */
@@ -1175,7 +1194,7 @@ summary:focus-visible {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 10px 24px rgba(0, 0, 0, 0.4);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .capsula-oscura::before {
@@ -1189,7 +1208,8 @@ summary:focus-visible {
   pointer-events: none;
 }
 
-.capsula-oscura:hover {
+.capsula-oscura:hover,
+.capsula-oscura.activa-scroll {
   transform: translateY(-2px);
   border-color: rgba(236, 30, 36, 0.75);
   box-shadow:
@@ -1200,9 +1220,16 @@ summary:focus-visible {
 .capsula-oscura .capsula-num {
   font-size: 2.5rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: rgba(255, 255, 255, 0.88);
   text-align: center;
+  transition: color 0.25s ease;
+}
+
+.capsula-oscura:hover .capsula-num,
+.capsula-oscura.activa-scroll .capsula-num {
+  color: var(--color-blanco);
 }
 
 .capsula-oscura h3 {
@@ -1245,7 +1272,7 @@ summary:focus-visible {
     inset 0 1px 0 #FFFFFF,
     0 8px 20px rgba(23, 26, 30, 0.06);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .capsula-clara::before {
@@ -1259,7 +1286,8 @@ summary:focus-visible {
   pointer-events: none;
 }
 
-.capsula-clara:hover {
+.capsula-clara:hover,
+.capsula-clara.activa-scroll {
   transform: translateY(-2px);
   border-color: rgba(236, 30, 36, 0.65);
   box-shadow:
@@ -1270,6 +1298,7 @@ summary:focus-visible {
 .capsula-clara .capsula-num {
   font-size: 2.5rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--color-rojo);
   text-align: center;
@@ -1298,10 +1327,11 @@ summary:focus-visible {
   padding-left: 1.25rem;
   border-left: 1px solid rgba(56, 62, 70, 0.14);
   color: var(--color-grafito);
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
 }
 
-.capsula-clara:hover .capsula-icono {
+.capsula-clara:hover .capsula-icono,
+.capsula-clara.activa-scroll .capsula-icono {
   color: var(--color-rojo);
 }
 
@@ -1343,7 +1373,7 @@ summary:focus-visible {
     inset 0 1px 0 #FFFFFF,
     0 6px 16px rgba(23, 26, 30, 0.05);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .faq-item::before {
@@ -1357,12 +1387,13 @@ summary:focus-visible {
   pointer-events: none;
 }
 
-.faq-item:hover {
-  transform: translateY(-1px);
-  border-color: rgba(236, 30, 36, 0.55);
+.faq-item:hover,
+.faq-item.activa-scroll {
+  transform: translateY(-2px);
+  border-color: rgba(236, 30, 36, 0.65);
   box-shadow:
     inset 0 1px 0 #FFFFFF,
-    0 8px 20px rgba(236, 30, 36, 0.1);
+    0 8px 20px rgba(236, 30, 36, 0.12);
 }
 
 .faq-item[open] {
@@ -1385,6 +1416,7 @@ summary:focus-visible {
   cursor: pointer;
   list-style: none;
   line-height: 1.4;
+  transition: color 0.2s ease;
 }
 
 .faq-pregunta::-webkit-details-marker {
@@ -1407,6 +1439,8 @@ summary:focus-visible {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
+.faq-item:hover .faq-pregunta,
+.faq-item.activa-scroll .faq-pregunta,
 .faq-item[open] .faq-pregunta {
   color: var(--color-rojo);
 }
@@ -1436,101 +1470,6 @@ summary:focus-visible {
     padding: 0.75rem 0 1.1rem 0;
     margin: 0 1.1rem;
   }
-}
-
-/* ==========================================================================
-   MEJORA DE BOTONES: ACABADO CRISTAL METÁLICO Y JERARQUÍA VISUAL
-   ========================================================================== */
-.btn {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  letter-spacing: 0.05em;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%);
-  pointer-events: none;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn-rojo {
-  background: linear-gradient(135deg, #F5282E 0%, #C8141A 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 20px rgba(236, 30, 36, 0.32);
-}
-
-.btn-rojo:hover {
-  background: linear-gradient(135deg, #FF3339 0%, #D9161C 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 26px rgba(236, 30, 36, 0.5);
-}
-
-.header-acciones .btn-rojo.btn-sm {
-  border-radius: 10px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 12px rgba(236, 30, 36, 0.22);
-}
-
-.btn-borde-blanco {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 8px 20px rgba(0, 0, 0, 0.32);
-}
-
-.btn-borde-blanco:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
-  border-color: rgba(255, 255, 255, 0.75);
-  color: var(--color-blanco);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 24px rgba(0, 0, 0, 0.42);
-}
-
-.btn-grafito {
-  background: linear-gradient(135deg, #434A54 0%, #262A30 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 6px 16px rgba(23, 26, 30, 0.18);
-}
-
-.btn-borde-grafito {
-  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-arena-claro) 100%);
-  border: 1px solid rgba(56, 62, 70, 0.25);
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 6px 14px rgba(23, 26, 30, 0.06);
-}
-
-.btn-borde-grafito:hover {
-  border-color: var(--color-rojo);
-  color: var(--color-rojo);
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 8px 18px rgba(236, 30, 36, 0.12);
 }
 
 /* ==========================================================================
