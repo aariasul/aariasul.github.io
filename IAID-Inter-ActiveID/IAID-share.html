@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Compartir Inter-ActiveID</title>
-
+  
+  <meta property="og:title" content="Inter-ActiveID, promoviendo el contacto a través de la tecnología!">
+  <meta property="og:description" content="Inter-ActiveID,es el factor WOW! que grabará su marca en la mente de su cliente.">
+  <meta property="og:image" content="https://inter-activeid.com/IAID-Inter-ActiveID/Inter-ActiveID.png">
+  <meta property="og:url" content="https://inter-activeid.com/IAID-Inter-ActiveID/index.html">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" type="image/png" href="./Inter-ActiveID-icon-50x50.png">
   <link href="https://fonts.googleapis.com/css2?family=Averia+Libre:wght@300;400;700&display=swap" rel="stylesheet">
 
   <style>
@@ -461,6 +468,24 @@
     .phone-field-row input {
       flex: 1 1 auto;
       min-width: 0;
+    }
+
+	.phone-mode-btn {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-mode-btn.is-locked {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #ffffff;
+      color: #000000;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    }
+
+    .phone-mode-btn.is-locked:hover {
+      background: #ffffff;
+      color: #000000;
     }
 
     .button-stack {
@@ -932,7 +957,7 @@
             <span class="lang-en">Phone</span>
           </label>
 
-          <div class="phone-field-row">
+		  <div class="phone-field-row">
             <div id="phoneFlagBadge" class="phone-flag-badge" aria-hidden="true">
               <span id="phoneFlagEmoji" class="flag">🏳️</span>
               <span id="phoneDialCode">+--</span>
@@ -947,6 +972,15 @@
               autocomplete="tel-national"
               inputmode="numeric"
             />
+
+            <button
+              id="phoneModeBtn"
+              type="button"
+              class="lock-btn phone-mode-btn"
+              aria-pressed="false"
+              aria-label="Cambiar a modo texto para dictado"
+              onclick="togglePhoneInputMode()"
+            >123</button>
           </div>
         </div>
 
@@ -1181,6 +1215,7 @@
         MSG_MANUALLY_EDITED: "iaidMessageManuallyEdited",
         MSG_LOCKED: "iaidMessageLocked",
         MSG_BAKED_PHONE: "iaidMessageBakedPhone",
+		PHONE_MODE: "iaidPhoneInputMode",
         LANGUAGE: "iaidLanguage"
       };
 
@@ -1210,6 +1245,8 @@
           listSent: "WhatsApp se abrirá para enviar la lista completa.",
           listCleared: "Lista limpiada correctamente.",
           editCancelled: "Edición cancelada.",
+		  phoneModeToTextLabel: "Cambiar a modo texto para dictado",
+          phoneModeToNumericLabel: "Cambiar a modo numérico",
           savedCountSingular: "1 contacto guardado",
           savedCountPlural: function (count) {
             return `${count} contactos guardados`;
@@ -1245,6 +1282,8 @@
           listSent: "WhatsApp will open to send the full list.",
           listCleared: "List cleared successfully.",
           editCancelled: "Editing cancelled.",
+		  phoneModeToTextLabel: "Switch to text mode for dictation",
+          phoneModeToNumericLabel: "Switch to numeric mode",
           savedCountSingular: "1 saved contact",
           savedCountPlural: function (count) {
             return `${count} saved contacts`;
@@ -1594,6 +1633,59 @@
         try { localStorage.setItem(STORAGE_KEYS.COUNTRY_LOCKED, countryLocked ? "1" : "0"); } catch (e) { /* ignore */ }
         applyCountryLockUI();
       };
+
+let phoneTextMode = false;
+
+      function applyPhoneInputModeUI() {
+        const input = getElement("phoneNumber");
+        const btn = getElement("phoneModeBtn");
+        const activeCopy = getCopy();
+
+        if (input) {
+          if (phoneTextMode) {
+            input.type = "text";
+            input.removeAttribute("inputmode");
+          } else {
+            input.type = "tel";
+            input.setAttribute("inputmode", "numeric");
+          }
+        }
+
+        if (btn) {
+          btn.textContent = phoneTextMode ? "ABC" : "123";
+          btn.classList.toggle("is-locked", phoneTextMode);
+          btn.setAttribute("aria-pressed", phoneTextMode ? "true" : "false");
+          btn.setAttribute(
+            "aria-label",
+            phoneTextMode ? activeCopy.phoneModeToNumericLabel : activeCopy.phoneModeToTextLabel
+          );
+        }
+      }
+
+      window.togglePhoneInputMode = function togglePhoneInputMode() {
+        phoneTextMode = !phoneTextMode;
+        try {
+          localStorage.setItem(STORAGE_KEYS.PHONE_MODE, phoneTextMode ? "text" : "numeric");
+        } catch (e) { /* ignore */ }
+
+        applyPhoneInputModeUI();
+
+        const input = getElement("phoneNumber");
+        if (input) {
+          input.blur();
+          input.focus();
+        }
+      };
+
+      function initPhoneInputMode() {
+        try {
+          phoneTextMode = localStorage.getItem(STORAGE_KEYS.PHONE_MODE) === "text";
+        } catch (e) {
+          phoneTextMode = false;
+        }
+        applyPhoneInputModeUI();
+      }
+
 
       async function detectCountryViaIP() {
         try {
@@ -2276,7 +2368,7 @@
         setStatus(activeCopy.listCleared, "success");
       };
 
-      document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
         const savedContactsText = getElement("savedContactsText");
         const confirmEditYesBtn = getElement("confirmEditYesBtn");
         const confirmEditNoBtn = getElement("confirmEditNoBtn");
@@ -2287,6 +2379,7 @@
         applyEditLockUI();
         initCountryComboEvents();
         initCountryPicker();
+        initPhoneInputMode();
         initShareButton();
         initMessageField();
 
@@ -2343,6 +2436,7 @@
         updatePlaceholders();
         renderSavedList();
         applyEditLockUI();
+        applyPhoneInputModeUI();
         refreshMessage();
         applyMessageLockUI();
       });
