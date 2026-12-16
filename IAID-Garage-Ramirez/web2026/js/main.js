@@ -218,25 +218,6 @@
     }
   };
 
-  const guardarPerfil = (perfil) => {
-    try {
-      if (!perfil || (!perfil.nombre && (!perfil.vehiculos || perfil.vehiculos.length === 0))) {
-        localStorage.removeItem(STORAGE_KEY);
-      } else {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            ...perfil,
-            actualizado: new Date().toISOString()
-          })
-        );
-      }
-      actualizarEstadoBotonFlotante();
-    } catch (err) {
-      console.warn("No se pudo guardar en localStorage:", err);
-    }
-  };
-
   const actualizarEstadoBotonFlotante = () => {
     const btnFlotante = document.getElementById("btn-guantera-flotante");
     const textoFlotante = document.getElementById("texto-guantera-flotante");
@@ -252,6 +233,52 @@
     } else {
       btnFlotante.classList.remove("datos-guardados");
       textoFlotante.textContent = "Mi Guantera";
+    }
+  };
+
+  const actualizarLeyendaCtaPrincipal = () => {
+    const perfil = obtenerPerfilGuardado();
+    const tieneVehiculo = perfil && Array.isArray(perfil.vehiculos) && perfil.vehiculos.length > 0;
+
+    document.querySelectorAll("[data-cta-principal]").forEach((boton) => {
+      let grupo = boton.parentElement;
+      if (!grupo || !grupo.classList.contains("cta-con-leyenda")) {
+        grupo = document.createElement("div");
+        grupo.className = "cta-con-leyenda";
+        boton.parentNode.insertBefore(grupo, boton);
+        grupo.appendChild(boton);
+      }
+
+      let leyenda = grupo.querySelector(".leyenda-config-vehiculo");
+
+      if (tieneVehiculo) {
+        if (leyenda) leyenda.remove();
+      } else if (!leyenda) {
+        leyenda = document.createElement("span");
+        leyenda.className = "leyenda-config-vehiculo";
+        leyenda.textContent = "Haga clic para configurar su vehículo";
+        grupo.appendChild(leyenda);
+      }
+    });
+  };
+
+  const guardarPerfil = (perfil) => {
+    try {
+      if (!perfil || (!perfil.nombre && (!perfil.vehiculos || perfil.vehiculos.length === 0))) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            ...perfil,
+            actualizado: new Date().toISOString()
+          })
+        );
+      }
+      actualizarEstadoBotonFlotante();
+      actualizarLeyendaCtaPrincipal();
+    } catch (err) {
+      console.warn("No se pudo guardar en localStorage:", err);
     }
   };
 
@@ -450,6 +477,7 @@
 
     document.body.appendChild(btnFlotante);
     actualizarEstadoBotonFlotante();
+    actualizarLeyendaCtaPrincipal();
   };
 
   crearBotonGuanteraFlotante();
@@ -579,6 +607,9 @@
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) actualizarEstadoBotonFlotante();
+    if (e.key === STORAGE_KEY) {
+      actualizarEstadoBotonFlotante();
+      actualizarLeyendaCtaPrincipal();
+    }
   });
 })();

@@ -185,7 +185,7 @@
 }
 
 /* ==========================================================================
-   ENCABEZADO ADAPTATIVO (REGLA <300PX DEL LIBRO DE MARCA)
+   ENCABEZADO ADAPTATIVO
    ========================================================================== */
 .header-principal {
   position: sticky;
@@ -203,7 +203,6 @@
   height: 68px;
 }
 
-/* Tamaño del logotipo SVG oficial en móvil y escritorio */
 .logo-oficial-header {
   height: 40px;
   width: auto;
@@ -216,7 +215,6 @@
   }
 }
 
-/* Navegación Desktop y Móvil */
 .nav-desktop {
   display: none;
 }
@@ -294,7 +292,7 @@
 }
 
 /* ==========================================================================
-   BLOQUE 1: HERO + FRANJA DE CONFIANZA INTEGRADA
+   BLOQUE 1: HERO Y BOTONES PRINCIPALES
    ========================================================================== */
 .hero-seccion {
   position: relative;
@@ -386,8 +384,17 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
+/* Contenedor y leyenda dinámica debajo de botones principales */
+.cta-con-leyenda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 @media (max-width: 639px) {
-  .hero-botones .btn-rojo {
+  .hero-botones .btn-rojo,
+  .hero-botones .cta-con-leyenda .btn-rojo {
     width: 70%;
     align-self: center;
     border-radius: 24px;
@@ -395,22 +402,40 @@
     min-height: 98px;
   }
 }
-}
 
 @media (min-width: 640px) {
   .hero-botones {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .hero-botones .cta-con-leyenda {
+    width: auto;
   }
 }
 
-/* 4 Pilares Compactos Integrados */
+.leyenda-config-vehiculo {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--texto-secundario);
+}
+
+.hero-seccion .leyenda-config-vehiculo,
+.bg-carbon .leyenda-config-vehiculo {
+  color: #F1F5F9;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* Cuadrícula de datos/pilares (Nosotros) */
 .pilares-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -420,29 +445,11 @@
   }
 }
 
-.pilar-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.pilar-item strong {
-  font-family: var(--font-titular);
-  font-style: italic;
-  font-size: 1.3rem;
-  color: var(--color-arena);
-  text-transform: uppercase;
-  line-height: 1.1;
-  text-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.98),
-    0 3px 12px rgba(0, 0, 0, 0.85);
-}
-
-.pilar-item span {
-  font-size: 0.8rem;
-  color: #F1F5F9;
-  text-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.98),
-    0 2px 10px rgba(0, 0, 0, 0.88);
+.paso-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(216, 207, 192, 0.15);
+  border-radius: var(--radio-borde);
+  padding: 1.15rem;
 }
 
 /* ==========================================================================
@@ -521,7 +528,6 @@
   }
 }
 
-/* Recurso gráfico del Libro de Marca: Corte Diagonal */
 .corte-diagonal {
   position: relative;
   overflow: hidden;
@@ -733,52 +739,6 @@
   text-align: center;
 }
 
-/* ==========================================================================
-   BLOQUE 4: PROTOCOLO EN CASO DE ACCIDENTE Y BOTÓN CTA CENTRADO
-   ========================================================================== */
-.pasos-horizontales {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-@media (min-width: 768px) {
-  .pasos-horizontales {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
-  }
-}
-
-.paso-card {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(216, 207, 192, 0.15);
-  border-radius: var(--radio-borde);
-  padding: 1.15rem;
-}
-
-.paso-num {
-  display: inline-block;
-  font-family: var(--font-titular);
-  font-style: italic;
-  font-weight: 800;
-  font-size: 1.65rem;
-  color: var(--color-rojo);
-  line-height: 1;
-  margin-bottom: 0.4rem;
-}
-
-.paso-card h3 {
-  font-size: 1.1rem;
-  color: var(--color-blanco);
-  margin-bottom: 0.35rem;
-}
-
-.paso-card p {
-  font-size: 0.84rem;
-  color: var(--texto-muted-oscuro);
-}
-
 .centro-cta {
   text-align: center;
   margin-top: 2.25rem;
@@ -801,7 +761,6 @@
   }
 }
 
-/* Cajas destacadas con 4 franjas verticales progresivas finas (1px, 2px, 4px, 7px) */
 .caja-resenas {
   position: relative;
   background-color: var(--color-arena-claro);
@@ -904,7 +863,6 @@
   margin-top: 0.35rem;
 }
 
-/* Barra Fija Inferior Móvil (< 768px) */
 .barra-fija-movil {
   position: fixed;
   bottom: 0;
@@ -1033,7 +991,7 @@
    ========================================================================== */
 .guantera-flotante {
   position: fixed;
-  bottom: 74px; /* Encima de la barra móvil (60px) */
+  bottom: 74px;
   right: 16px;
   z-index: 9500;
   display: inline-flex;
@@ -1116,7 +1074,6 @@
   animation: destelloLineas 0.6s ease-in-out infinite;
 }
 
-/* Aviso de Verificación dentro del Modal cuando hay datos guardados */
 .aviso-verificacion-datos {
   background-color: #FEF3C7;
   border: 1px solid #F59E0B;
@@ -1152,7 +1109,6 @@
   background-color: #FDE68A;
 }
 
-/* Fila doble para Vehículo + Placa dentro del modal */
 .campo-fila-doble {
   display: grid;
   grid-template-columns: 1fr;
@@ -1217,7 +1173,6 @@ summary:focus-visible {
   margin: 0 auto;
 }
 
-/* 1. Estilo Cristal Metálico Oscuro (Fondo Carbón) */
 .capsula-oscura {
   position: relative;
   display: grid;
@@ -1295,7 +1250,6 @@ summary:focus-visible {
   color: var(--color-rojo);
 }
 
-/* 2. Estilo Placa Metálica Clara (Fondo Blanco / Arena) */
 .capsula-clara {
   position: relative;
   display: grid;
