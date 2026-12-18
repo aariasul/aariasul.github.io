@@ -367,11 +367,13 @@ body{
 
 .card p:last-child,
 .card ul:last-child,
+.card ol:last-child,
 .card .quote:last-child{
     margin-bottom:0;
 }
 
-.card ul{
+.card ul,
+.card ol{
     margin:14px 0 20px;
     padding-left:22px;
     color:var(--soft);
@@ -408,6 +410,11 @@ body{
 .highlight{
     color:var(--cyan) !important;
     font-weight:700;
+}
+
+.price-line{
+    font-size:1.25rem;
+    color:white !important;
 }
 
 .cta-wrap{
@@ -485,1015 +492,496 @@ footer p{
 <body>
 
 <div class="language-switch">
-
-<button id="btn-es" class="btn-secondary" onclick="setLanguage('es')"><span>Español</span></button>
-<button id="btn-en" class="btn-secondary" onclick="setLanguage('en')"><span>English</span></button>
-
+    <button id="btn-es" class="btn-secondary" onclick="setLanguage('es')"><span>Español</span></button>
+    <button id="btn-en" class="btn-secondary" onclick="setLanguage('en')"><span>English</span></button>
 </div>
 
-<!-- HERO -->
+<!-- 1. HERO -->
 
 <section class="hero">
 
 <div class="lang-es">
+    <img src="./svgicons/Inter-ActiveID-logo-curves-500x500.svg" alt="Inter-ActiveID">
+    <br>
+    <div class="badge">INTER-ACTIVEID</div>
 
-<img src="./svgicons/Inter-ActiveID-logo-curves-500x500.svg" alt="Inter-ActiveID">
-<br>
-<div class="badge">INTER-ACTIVEID</div>
+    <h1>
+        La reunión termina.<br>
+        <span class="accent">La presencia de tu negocio no.</span>
+    </h1>
 
-<h1>
-La reunión termina.<br>
-<span class="accent">La presencia de tu negocio no.</span>
-</h1>
+    <p>
+        Lo difícil no es conseguir una buena conversación. Lo difícil es que esa persona siga teniendo tu nombre a mano cuando finalmente necesite lo que vendes.
+    </p>
 
-<p>
-Inter‑ActiveID ayuda a profesionales, emprendedores y empresas a mantenerse accesibles,
-memorables y conectados mucho después de terminada la conversación.
-</p>
-
-<div class="line"></div>
-
+    <div class="line"></div>
 </div>
 
 <div class="lang-en">
+    <img src="./svgicons/Inter-ActiveID-logo-curves-500x500.svg" alt="Inter-ActiveID">
+    <br>
+    <div class="badge">INTER-ACTIVEID</div>
 
-<img src="./svgicons/Inter-ActiveID-logo-curves-500x500.svg" alt="Inter-ActiveID">
-<br>
-<div class="badge">INTER-ACTIVEID</div>
+    <h1>
+        The Meeting Ends.<br>
+        <span class="accent">Your Business Presence Doesn't.</span>
+    </h1>
 
-<h1>
-The Meeting Ends.<br>
-<span class="accent">Your Business Presence Doesn't.</span>
-</h1>
+    <p>
+        Getting a good conversation isn't the hard part. The hard part is making sure that person still has your name within reach when they finally need what you sell.
+    </p>
 
-<p>
-Inter‑ActiveID helps professionals, entrepreneurs and businesses remain accessible,
-memorable and connected long after the conversation ends.
-</p>
-
-<div class="line"></div>
-
+    <div class="line"></div>
 </div>
 
 </section>
 
-<!-- ¿CUÁL ES EL PROBLEMA? + LA DIFERENCIA (SECCIÓN CONSOLIDADA) -->
+<!-- 2. EL PROBLEMA REAL -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Lo que pasa después del apretón de manos</h2>
 
-<h2>¿Cuál es el problema?</h2>
+    <div class="card">
+        <p>
+            Conseguiste la reunión. Hubo buena química. Al despedirse, le diste tu tarjeta de papel —o le mandaste un mensaje con tres enlaces— y te fuiste confiado.
+        </p>
 
-<div class="card">
+        <p>
+            Pasan dos semanas. El cliente ahora sí te necesita. Busca la tarjeta en la billetera, no está. Revisa el chat, se perdió entre cien mensajes. Intenta buscar tu nombre en Google, pero no recuerda cómo se escribe tu apellido.
+        </p>
 
-<p>
-Inter‑ActiveID logra que su negocio permanezca presente en la mente del cliente, porque el verdadero desafío no es compartir información, es ser recordado.
-</p>
+        <ul>
+            <li>Una tarjeta de papel <strong>se pierde o termina en una gaveta</strong>.</li>
+            <li>Una lista de enlaces <strong>se ve igual a la de todo el mundo</strong>.</li>
+            <li>Un sitio web completo <strong>obliga al cliente a buscar lo que necesita</strong>.</li>
+        </ul>
 
-<p>
-Usted logró el contacto que buscaba desde hace tiempo, termina la reunión con su nuevo cliente y ahora... hay que esperar a que el cliente tome el siguiente paso.
-</p>
-
-<p>
-Unos entregan la vieja y confiable tarjeta de presentación, otros le envían una colección de enlaces probablemente con un diseño un poco limitado...
-</p>
-
-<p>
-¿Cuál es el problema?
-</p>
-
-<ul>
-    <li>Las tarjetas de presentación comparten información.</li>
-    <li>Las páginas de enlaces organizan información.</li>
-    <li>Los sitios web presentan mucha información.</li>
-</ul>
-
-<p class="highlight">
-Pero su cliente ¡simplemente ya no recuerda cómo contactarle otra vez!
-</p>
-
-<div class="line"></div>
-
-<h3>Inter‑ActiveID, la herramienta.</h3>
-
-<p>
-¿Y si el cliente pudiese hacer 1 click en su celular para tener toda su información de contacto instantáneamente?
-</p>
-
-<p>
-¿Y si recordara exactamente dónde hacer click en su celular para reanudar la conversación?
-</p>
-
-<div class="quote">
-
-El verdadero desafío es ser recordado.
-
-</div>
-
-</div>
-
+        <div class="quote">
+            El problema casi nunca es que no te conocieron. Es que no supieron cómo volver a encontrarte.
+        </div>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>What happens after the handshake</h2>
 
-<h2>What's the challenge?</h2>
+    <div class="card">
+        <p>
+            You landed the meeting. The conversation went well. On your way out, you handed over a paper card — or sent a message with three links — and felt confident about it.
+        </p>
 
-<div class="card">
+        <p>
+            Two weeks later, the client actually needs you. They check their wallet for the card — it's gone. They scroll through WhatsApp — buried under a hundred chats. They try looking you up online, but can't remember how to spell your name.
+        </p>
 
-<p>
-Inter‑ActiveID helps your business remain present in the customer's mind, because the real challenge is not sharing information, it is being remembered.
-</p>
+        <ul>
+            <li>A paper card <strong>gets lost or ends up in a drawer</strong>.</li>
+            <li>A list of links <strong>looks just like everyone else's</strong>.</li>
+            <li>A full website <strong>forces people to hunt for what they need</strong>.</li>
+        </ul>
 
-<p>
-You finally made the connection you were looking for, the meeting with your new customer ends and now... it is time to wait for the customer to take the next step.
-</p>
-
-<p>
-Some people hand over a traditional business card, others send a collection of links, often with a limited presentation.
-</p>
-
-<p>
-What's the challenge?
-</p>
-
-<ul>
-    <li>Business cards share information.</li>
-    <li>Link pages organize information.</li>
-    <li>Websites present a lot of information.</li>
-</ul>
-
-<p class="highlight">
-But your customer simply no longer remembers how to contact you again!
-</p>
-
-<div class="line"></div>
-
-<h3>Inter‑ActiveID, the tool.</h3>
-
-<p>
-What if your customer could access all your contact information instantly with a single click?
-</p>
-
-<p>
-What if the customer remembered exactly where to tap on their phone to continue the conversation?
-</p>
-
-<div class="quote">
-
-The real challenge is being remembered.
-
-</div>
-
-</div>
-
+        <div class="quote">
+            The problem is rarely that they didn't meet you. It's that they couldn't find you again.
+        </div>
+    </div>
 </div>
 
 </section>
 
-<!-- QUE ES INTER-ACTIVEID -->
+<!-- 3. QUÉ ES INTER-ACTIVEID -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Entonces, ¿qué es Inter‑ActiveID?</h2>
 
-<h2>¿Qué es Inter‑ActiveID?</h2>
+    <div class="card">
+        <p>
+            Es tu tarjeta de presentación convertida en una herramienta de bolsillo que <strong>se instala como un ícono en el celular del cliente</strong> y que <strong>trabaja para ti antes, durante y después de la reunión</strong>.
+        </p>
 
-<div class="card">
+        <p>
+            La persona la abre, guarda tu contacto con tu logotipo en segundos —sin errores de dedo— y deja un acceso directo tuyo en su pantalla de inicio. Sin descargas de tiendas de aplicaciones, sin papel y sin depender de que el cliente anote nada.
+        </p>
 
-<p>
-Inter‑ActiveID es una herramienta empresarial diseñada para que usted pueda enviar su información de contacto a los prospectos fácil y rápidamente, generando el factor WOW! que ayuda a posicionar su negocio en la mente del cliente.
-</p>
-
-<p>
-Una vez que el cliente tenga un ícono de su negocio en el celular, haya descargado su contacto con todo y logotipo y tenga acceso a toda la información de contacto de su Inter‑ActiveID, su negocio sobresale del montón.
-</p>
-
-<p>
-Ahora estamos jugando con nuestras reglas.
-</p>
-
-<div class="quote">
-
-Creará en la mente de su cliente un lugar especial para diferenciar su empresa o negocio del resto.
-
-</div>
-
-</div>
-
+        <div class="quote">
+            Ahora juegas con ventaja: cuando te busquen, ya estás en la primera pantalla de su teléfono.
+        </div>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>So, what is Inter‑ActiveID?</h2>
 
-<h2>What is Inter‑ActiveID?</h2>
+    <div class="card">
+        <p>
+            It's your business card turned into a pocket tool that <strong>sits as an icon on your client's phone</strong> and <strong>works for you before, during, and after the meeting</strong>.
+        </p>
 
-<div class="card">
+        <p>
+            They open it, save your contact with your logo in seconds — no typos — and leave a shortcut to your business right on their home screen. No app store downloads, no paper, and no hoping they remember to jot down your number.
+        </p>
 
-<p>
-Inter‑ActiveID is a business tool designed to help you share your contact information with prospects quickly and easily, creating a WOW factor that helps position your business in the customer’s mind.
-</p>
-
-<p>
-Once the customer has your business icon on their phone, has downloaded your contact information including your logo, and has instant access to all of your contact details in your Inter‑ActiveID, your business stands out from the crowd.
-</p>
-
-<p>
-Now we're playing by our rules.
-</p>
-
-<div class="quote">
-
-You will create a special place in the customer's mind while helping differentiate your business from the rest.
-
-</div>
-
-</div>
-
+        <div class="quote">
+            Now you have the edge: when they look for you, you're already on their phone's screen.
+        </div>
+    </div>
 </div>
 
 </section>
 
-<!-- POR QUÉ ELEGIR INTER-ACTIVEID -->
+<!-- 4. TRES COSAS QUE UNA TARJETA COMÚN NO PUEDE HACER -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Tres cosas que una tarjeta común no puede hacer</h2>
 
-<h2>¿Por qué elegir Inter‑ActiveID?</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>La primera impresión se nota de inmediato.</h3>
+            <p>
+                Sacas tu teléfono, enseñas tu tarjeta, la persona ve un diseño hecho a tu medida y en segundos ya tiene tu contacto y tu ícono guardados.
+            </p>
+            <p>
+                Nadie entrega un cartón impreso y genera ese momento. Sin decir una palabra de más, queda claro que tu negocio cuida los detalles.
+            </p>
+        </div>
 
-<div class="card-grid">
+        <div class="card">
+            <h3>Captura contactos en el acto, no "luego".</h3>
+            <p>
+                Estás en una feria, un evento o un café. En vez de esperar a llegar a la oficina para pasar datos en limpio, abres el modo de compartir de tu Inter‑ActiveID, escribes o dictas por voz el nombre y el teléfono de la persona y tocas enviar.
+            </p>
+            <p>
+                Ella recibe tu tarjeta por WhatsApp y tú te quedas con su nombre y número guardados en una lista numerada en tu propio celular. Al final del día te mandas la lista completa por WhatsApp y no se te escapó nadie.
+            </p>
+        </div>
 
-<div class="card">
-
-<h3>Genere confianza.</h3>
-
-<p>
-Las personas hacen negocios con empresas que ganan su confianza y esta es la gran ventaja de Inter‑ActiveID.
-</p>
-
-<p>
-Genera en el cliente un estado de confianza al poder acceder a toda su información fácilmente mediante una experiencia premium.
-</p>
-
-<p>
-Cuando llega el momento de tomar una decisión, la confianza suele convertirse en el factor decisivo.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Disponibilidad ilimitada.</h3>
-
-<p>
-Imagine encontrarse en una convención, feria comercial o evento de networking donde aparecen oportunidades valiosas de contacto y simplemente ya no le quedan tarjetas para entregar.
-</p>
-
-<p>
-Inter‑ActiveID elimina esa preocupación por completo.
-</p>
-
-<p>
-Puede compartir su información diez veces, cien veces o diez mil veces.
-Su presencia empresarial continuará disponible cada vez que aparezca una nueva oportunidad.
-</p>
-
-<p>
-¿Usted recuerda cuando deseaba darle la información de su negocio a una persona que acababa de conocer y representaba una excelente oportunidad comercial, pero no tenía tarjetas disponibles en ese momento?
-</p>
-
-<p class="highlight">
-¡Con Inter‑ActiveID nunca pierde oportunidades!
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Siempre actualizado.</h3>
-
-<p>
-Una tarjeta impresa queda obsoleta cuando cambia un número telefónico, dirección, correo electrónico, sitio web o logotipo.
-</p>
-
-<p>
-Con Inter‑ActiveID su información puede mantenerse actualizada sin necesidad de volver a imprimir materiales ni reemplazar inventario existente.
-</p>
-
-<p>
-Su presencia empresarial evoluciona junto con su negocio.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Su marca. Su identidad.</h3>
-
-<p>
-Cada Inter‑ActiveID se diseña específicamente para su empresa, emprendimiento o marca personal.
-</p>
-
-<p>
-Los colores corporativos, imágenes y elementos visuales pueden alinearse con la identidad gráfica de su organización para fortalecer la recordación de marca y transmitir profesionalismo.
-</p>
-
-<p>
-O podemos proponer un diseño pensado en resaltar sus servicios o productos de acuerdo al público meta.
-</p>
-
-</div>
-
-</div>
-
+        <div class="card">
+            <h3>Se arma según como tú trabajas.</h3>
+            <p>
+                No es una plantilla rígida para todo el mundo. La configuramos con lo que tu negocio realmente usa en el día a día:
+            </p>
+            <ul>
+                <li><strong>Para operar:</strong> ubicación, llamada en un toque y datos de facturación.</li>
+                <li><strong>Para vender:</strong> galería de fotos, videos, catálogos digitales y formularios.</li>
+                <li><strong>Para crecer:</strong> redes sociales y acceso directo para que te dejen reseñas en Google.</li>
+            </ul>
+        </div>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>Three things an ordinary card can't do</h2>
 
-<h2>Why choose Inter‑ActiveID?</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>The first impression lands right away.</h3>
+            <p>
+                You pull out your phone, show your card, they see a custom design made for your brand, and within seconds your contact and icon are saved on their device.
+            </p>
+            <p>
+                No piece of cardboard creates that moment. Without saying an extra word, it's clear your business pays attention to detail.
+            </p>
+        </div>
 
-<div class="card-grid">
+        <div class="card">
+            <h3>Capture contacts on the spot, not "later."</h3>
+            <p>
+                You're at a trade show, a networking event, or grabbing coffee. Instead of waiting until you're back at your desk to type things up, you open the share screen on your Inter‑ActiveID, type or dictate the person's name and phone number, and hit send.
+            </p>
+            <p>
+                They get your card on WhatsApp, and you keep their name and number saved in a numbered list right on your phone. At the end of the day, you send the full list to yourself on WhatsApp — nobody slips through the cracks.
+            </p>
+        </div>
 
-<div class="card">
-
-<h3>Build trust.</h3>
-
-<p>
-People do business with companies they trust.
-</p>
-
-<p>
-One of Inter‑ActiveID's greatest advantages is the confidence it creates by giving customers easy access to your information through a premium experience.
-</p>
-
-<p>
-Trust often becomes the deciding factor when opportunities appear.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Unlimited availability.</h3>
-
-<p>
-Imagine attending a convention, trade show or networking event and discovering that you have no more cards available to share.
-</p>
-
-<p>
-Inter‑ActiveID removes that concern completely.
-</p>
-
-<p>
-Whether you share your information ten times or ten thousand times, your business presence remains available whenever opportunity appears.
-</p>
-
-<p>
-Have you ever met someone who represented a valuable opportunity, only to realize you had no business card available?
-</p>
-
-<p class="highlight">
-With Inter‑ActiveID, opportunities are never lost because you ran out of cards.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Always up to date.</h3>
-
-<p>
-Printed business cards become outdated whenever phone numbers, email addresses, websites or logos change.
-</p>
-
-<p>
-Inter‑ActiveID keeps your information current without reprinting materials or replacing inventory.
-</p>
-
-<p>
-Your business presence evolves together with your business.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Your brand. Your identity.</h3>
-
-<p>
-Every Inter‑ActiveID is designed specifically for your company, business or personal brand.
-</p>
-
-<p>
-Corporate colors, imagery and visual elements can align with your existing identity to strengthen brand recognition and communicate professionalism.
-</p>
-
-<p>
-Or we can propose a design that highlights your products and services according to your target audience.
-</p>
-
-</div>
-
-</div>
-
+        <div class="card">
+            <h3>Built around how you actually work.</h3>
+            <p>
+                It's not a rigid template. We set it up with the tools your business actually uses day to day:
+            </p>
+            <ul>
+                <li><strong>To run things:</strong> location, one-tap calling, and billing details.</li>
+                <li><strong>To sell:</strong> photo galleries, videos, digital catalogs, and forms.</li>
+                <li><strong>To grow:</strong> social profiles and a direct link for Google reviews.</li>
+            </ul>
+        </div>
+    </div>
 </div>
 
 </section>
 
-<!-- BENEFICIOS EMPRESARIALES -->
+<!-- 5. PENSADA PARA LA CALLE -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Pensada para la calle, no solo para verse bonita</h2>
 
-<h2>Beneficios empresariales</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>Funciona aunque no haya señal.</h3>
+            <p>
+                Todos hemos estado en un sótano, un hotel o una feria donde el internet se muere justo cuando queremos enseñar algo. Inter‑ActiveID guarda lo esencial en el teléfono para seguir abriendo tu contacto y tu código QR aunque la señal falle.
+            </p>
+        </div>
 
-<div class="card">
+        <div class="card">
+            <h3>Español e inglés en un toque.</h3>
+            <p>
+                ¿Te toca atender a un cliente local y cinco minutos después a uno extranjero? Cambias de idioma al instante desde el mismo enlace, sin andar buscando otra versión.
+            </p>
+        </div>
 
-<p>
-Inter‑ActiveID ayuda a que su negocio permanezca accesible cuando los clientes están listos para tomar una decisión.
-</p>
+        <div class="card">
+            <h3>Adiós a la hoja en blanco.</h3>
+            <p>
+                Mucha gente quiere escribirte por WhatsApp o correo, pero lo deja para después porque no sabe cómo empezar el mensaje. Tus botones ya abren con un texto base escrito para ti: el cliente solo toca enviar.
+            </p>
+        </div>
 
-<p>
-Ayuda a fortalecer la recordación de marca mediante una experiencia profesional y consistente.
-</p>
+        <div class="card">
+            <h3>Se acabó eso de "se me acabaron las tarjetas".</h3>
+            <p>
+                La puedes compartir diez veces hoy y quinientas mañana. Y si cambias de número, correo o logotipo, no tiras una caja entera de cartón a la basura: actualizamos los datos y listo.
+            </p>
+        </div>
 
-<p>
-Facilita futuras conexiones comerciales eliminando obstáculos innecesarios entre usted y sus prospectos.
-</p>
+        <div class="card">
+            <h3>Tu marca se ve nítida en cualquier pantalla.</h3>
+            <p>
+                Desde un celular pequeño hasta un monitor grande, tu logotipo y tus íconos mantienen calidad total sin pixelarse.
+            </p>
+        </div>
 
-<p>
-Reduce la dependencia de materiales impresos, evita cualquier error en el nombre o información de contacto y permite que su presencia continúe trabajando incluso después de terminada una reunión.
-</p>
-
-</div>
-
+        <div class="card">
+            <h3>Menos papel, menos huella.</h3>
+            <p>
+                Dejar de imprimir cientos de tarjetas ahorra papel y tinta. Además, tu Inter‑ActiveID se hospeda en servidores cuyos proveedores compran créditos de energía renovable para compensar el consumo eléctrico.
+            </p>
+        </div>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>Built for the real world, not just to look good</h2>
 
-<h2>Business benefits</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>Works even with no signal.</h3>
+            <p>
+                We've all been in a basement, hotel ballroom, or convention hall where the signal dies right when you want to show something. Inter‑ActiveID caches the essentials on the phone so your contact and QR code still open when reception drops.
+            </p>
+        </div>
 
-<div class="card">
+        <div class="card">
+            <h3>Spanish and English in one tap.</h3>
+            <p>
+                Talking to a local client now and an international one five minutes later? Switch languages instantly from the same link — no digging around for a separate version.
+            </p>
+        </div>
 
-<p>
-Inter‑ActiveID helps keep your business accessible when prospects are ready to make a decision.
-</p>
+        <div class="card">
+            <h3>No more blank-page hesitation.</h3>
+            <p>
+                Plenty of people want to message you on WhatsApp or email, then put it off because they aren't sure how to start. Your buttons open with a short starter message already written: they just hit send.
+            </p>
+        </div>
 
-<p>
-It strengthens brand recall through a professional and consistent experience.
-</p>
+        <div class="card">
+            <h3>No more running out of cards.</h3>
+            <p>
+                Share it ten times today and five hundred times tomorrow. And if your phone number, email, or logo changes, you don't toss a whole box of printed cards in the trash — we update it and you keep going.
+            </p>
+        </div>
 
-<p>
-It supports future business connections by removing unnecessary barriers.
-</p>
+        <div class="card">
+            <h3>Your brand stays sharp on every screen.</h3>
+            <p>
+                From a compact smartphone to a large desktop monitor, your logo and icons stay crisp without pixelating.
+            </p>
+        </div>
 
-<p>
-It reduces reliance on printed materials, avoids contact information errors and allows your presence to keep working long after the meeting ends.
-</p>
-
-</div>
-
+        <div class="card">
+            <h3>Less paper, smaller footprint.</h3>
+            <p>
+                Skipping hundreds of printed cards cuts down on paper and ink. On top of that, your Inter‑ActiveID is hosted on servers whose providers buy renewable energy credits to offset electricity use.
+            </p>
+        </div>
+    </div>
 </div>
 
 </section>
 
-<!-- HOW INTER-ACTIVEID HELPS -->
+<!-- 6. SU INVERSIÓN -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Su inversión</h2>
 
-<h2>¿Cómo ayuda Inter‑ActiveID a que sus clientes den el siguiente paso?</h2>
+    <div class="card">
+        <p class="price-line">
+            <strong>Inversión inicial (primer año):</strong> <span class="highlight">¢96.000</span> <em>(equivale a ¢8.000 al mes — apenas ¢266 al día)</em>
+        </p>
 
-<p class="section-intro">
-Cada elemento de Inter‑ActiveID fue diseñado para facilitar que los clientes puedan volver a encontrarle, volver a contactarle y tomar acción cuando llegue el momento adecuado.
-</p>
+        <p>
+            Incluye diseño personalizado según la identidad de su marca, configuración completa y hospedaje eco responsable.
+        </p>
 
-<div class="card-grid">
-
-<div class="card">
-
-<h3>Guardar información sin errores.</h3>
-
-<p>
-Es posible que alguna vez haya conocido a un cliente cuyo nombre, apellido o dirección de correo electrónico eran difíciles de escribir correctamente.
-</p>
-
-<p>
-Esto sucede frecuentemente con nombres cuyo origen es distinto al nativo; por ejemplo, en Costa Rica de pronto nos encontramos con un nombre alemán, italiano, portugués o de cualquier otra procedencia que puede prestarse para errores involuntarios.
-</p>
-
-<p>
-Un pequeño error al guardar un nombre, un teléfono o una dirección de correo electrónico puede dificultar futuras comunicaciones.
-</p>
-
-<p>
-Inter‑ActiveID permite guardar su información en los contactos del dispositivo en segundos y sin errores.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Más fácil para el cliente... mejor.</h3>
-
-<p>
-Un sólo click inicia el contacto por WhatsApp o por correo electrónico.
-</p>
-
-<p>
-El cliente no tiene que preocuparse por ingresar un contacto al teléfono manualmente antes de iniciar la conversación.
-</p>
-
-<p>
-Cuando un cliente decide volver a contactarle, cada paso adicional representa una barrera; menos pasos significan más posibilidades de comunicación.
-</p>
-
-<p>
-Cuando el cliente no se decide a iniciar el contacto...
-</p>
-
-<p>
-Muchos clientes desean escribir un correo electrónico o iniciar un chat de WhatsApp, pero postergan el primer mensaje porque no saben cómo iniciarlo.
-</p>
-
-<p>
-Esto se conoce como el síndrome de la hoja en blanco: es el momento en que una persona desea comunicarse, pero no encuentra las palabras adecuadas para comenzar la conversación.
-</p>
-
-<p>
-Con Inter‑ActiveID, tanto el mensaje de WhatsApp como el correo electrónico muestran una plantilla básica personalizada según las necesidades de su negocio.
-</p>
-
-<p>
-Esto reduce la ansiedad y le quita la carga del trabajo duro al cliente.
-</p>
-
-<p>
-También reduce la sensación de presión y ayuda a fomentar la comunicación.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Inter‑ActiveID: ¡Versátil es mi segundo nombre!</h3>
-
-<p>
-¿Y qué información puede mostrar con Inter‑ActiveID?
-</p>
-
-<p>
-Estas son algunas de las opciones más frecuentes:
-</p>
-
-<ul>
-<li>Galerías de imágenes.</li>
-<li>Descripción de productos y servicios.</li>
-<li>Videos.</li>
-<li>Catálogos digitales.</li>
-<li>Formularios.</li>
-<li>Encuestas.</li>
-<li>Dirección de la empresa.</li>
-</ul>
-
-<p>
-Y si su necesidad es diferente, podemos adaptarlo para mostrar otro tipo de información relevante para su negocio.
-</p>
-
-</div>
-
-</div>
-
+        <ul>
+            <li>Diseño personalizado alineado con su logotipo y colores.</li>
+            <li>Configuración completa, lista para compartir desde el primer día.</li>
+            <li>Ícono instalable en el celular (Android y iPhone) y descarga de contacto sin errores.</li>
+            <li>Botón de WhatsApp y correo con mensajes prellenados en 1 toque.</li>
+            <li>Herramienta para compartir por WhatsApp, otras apps o código QR y guardar lista de contactos.</li>
+            <li>Selector de país inteligente, dictado por voz para teléfonos y funcionamiento sin señal.</li>
+            <li>Versión bilingüe (español / inglés).</li>
+            <li>Acceso al Programa de Referidos.</li>
+        </ul>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>Your investment</h2>
 
-<h2>How does Inter‑ActiveID help customers take the next step?</h2>
+    <div class="card">
+        <p class="price-line">
+            <strong>Initial investment (first year):</strong> <span class="highlight">₡96,000</span> <em>(equivalent to ₡8,000 per month — just ₡266 per day)</em>
+        </p>
 
-<p class="section-intro">
-Every part of Inter‑ActiveID was designed to make it easier for people to find you again, reconnect and take action when the moment is right.
-</p>
+        <p>
+            Includes custom design aligned with your brand identity, full setup, and eco-friendly hosting.
+        </p>
 
-<div class="card-grid">
-
-<div class="card">
-
-<h3>Save information without errors.</h3>
-
-<p>
-Have you ever met someone whose name, surname or email address was difficult to enter correctly?
-</p>
-
-<p>
-This often happens with international names or contact information that may be unfamiliar.
-</p>
-
-<p>
-Even a small mistake can make future communication more difficult.
-</p>
-
-<p>
-Inter‑ActiveID allows your information to be saved directly into device contacts in seconds and without errors.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Easier for the customer... better.</h3>
-
-<p>
-One click starts communication through WhatsApp or email.
-</p>
-
-<p>
-Customers do not need to manually enter contact information before starting the conversation.
-</p>
-
-<p>
-When someone decides to reconnect, every extra step becomes a barrier. Fewer steps usually mean more communication.
-</p>
-
-<p>
-When customers hesitate to make contact...
-</p>
-
-<p>
-Many people want to send an email or start a WhatsApp conversation but postpone the first message because they do not know how to begin.
-</p>
-
-<p>
-This is often called blank page syndrome: the moment someone wants to communicate but cannot find the right words.
-</p>
-
-<p>
-With Inter‑ActiveID, both WhatsApp messages and emails can display a customized starter template.
-</p>
-
-<p>
-This reduces anxiety, removes pressure and encourages communication.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Inter‑ActiveID: versatility is my middle name!</h3>
-
-<p>
-What kind of information can Inter‑ActiveID display?
-</p>
-
-<p>
-Some of the most common options include:
-</p>
-
-<ul>
-<li>Image galleries.</li>
-<li>Product and service descriptions.</li>
-<li>Videos.</li>
-<li>Digital catalogs.</li>
-<li>Forms.</li>
-<li>Surveys.</li>
-<li>Business location information.</li>
-</ul>
-
-<p>
-And if your business requires something different, the experience can be adapted accordingly.
-</p>
-
-</div>
-
-</div>
-
+        <ul>
+            <li>Custom design aligned with your logo and brand colors.</li>
+            <li>Full setup, ready to share from day one.</li>
+            <li>Installable phone icon (Android and iPhone) and error-free contact download.</li>
+            <li>One-tap WhatsApp and email buttons with pre-filled starter messages.</li>
+            <li>Sharing tool for WhatsApp, other apps, or QR code with a built-in contact list.</li>
+            <li>Smart country picker, voice dictation mode for phone numbers, and offline support.</li>
+            <li>Bilingual version (Spanish / English).</li>
+            <li>Access to the Referral Program.</li>
+        </ul>
+    </div>
 </div>
 
 </section>
 
-<!-- MAXIMA CALIDAD VISUAL -->
+<!-- 7. PROGRAMA DE REFERIDOS -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Programa de referidos</h2>
 
-<h2>Máxima calidad visual</h2>
+    <div class="card">
+        <div class="quote">
+            Que tu renovación anual se pague sola.
+        </div>
 
-<div class="card">
+        <p>
+            Por cada cliente que llegue recomendado por ti y adquiera su Tarjeta Interactiva de Negocios Inter‑ActiveID, te reconocemos <span class="highlight">¢10.000 colones</span>.
+        </p>
 
-<p>
-Su logotipo e íconos mantienen máxima calidad independientemente del dispositivo o tamaño de pantalla utilizado por el cliente.
-</p>
+        <ol>
+            <li>Los primeros cuatro referidos efectivos cubren los <strong>¢40.000</strong> de tu renovación anual.</li>
+            <li>A partir del quinto referido efectivo dentro del mismo año, recibes <strong>¢10.000</strong> por transferencia directa (SINPE Móvil).</li>
+            <li>Al iniciar el nuevo periodo anual, el conteo vuelve a cero para aplicar los siguientes referidos a la renovación del próximo año.</li>
+        </ol>
 
-<p>
-Ya sea que su Inter‑ActiveID se visualice en un teléfono, una tableta, una computadora portátil o un monitor de gran tamaño, la imagen de su empresa se verá profesional y consistente.
-</p>
-
-<p>
-Una mejor presentación contribuye a una mejor percepción de marca.
-</p>
-
-</div>
-
+        <p>
+            Aplica de forma individual para cada Tarjeta Interactiva de Negocios.
+        </p>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>Referral program</h2>
 
-<h2>Maximum visual quality</h2>
+    <div class="card">
+        <div class="quote">
+            Let your annual renewal pay for itself.
+        </div>
 
-<div class="card">
+        <p>
+            For every client who comes through your recommendation and purchases an Inter‑ActiveID Interactive Business Card, we credit you <span class="highlight">₡10,000 colones</span>.
+        </p>
 
-<p>
-Your logo and icons maintain maximum quality regardless of screen size or device.
-</p>
+        <ol>
+            <li>Your first four successful referrals cover the <strong>₡40,000</strong> annual renewal fee.</li>
+            <li>Starting with the fifth successful referral in the same year, you receive <strong>₡10,000</strong> via direct transfer (SINPE Móvil).</li>
+            <li>When your new annual cycle starts, the counter resets to zero so future referrals apply toward the following year's renewal.</li>
+        </ol>
 
-<p>
-Whether Inter‑ActiveID is viewed on a smartphone, tablet, laptop or large monitor, your business identity remains professional and consistent.
-</p>
-
-<p>
-Better presentation contributes to better brand perception.
-</p>
-
-</div>
-
+        <p>
+            This applies individually to each Interactive Business Card.
+        </p>
+    </div>
 </div>
 
 </section>
 
-<!-- ECO RESPONSABLE -->
+<!-- 8. EJEMPLO Y CIERRE -->
 
 <section class="section">
 
 <div class="lang-es">
+    <h2>Mejor mírala en acción</h2>
 
-<h2>Eco responsable</h2>
+    <div class="card">
+        <p>
+            Una cosa es leerlo y otra es tocarla desde el celular. Abre este ejemplo real y prueba cómo se siente tener un Inter‑ActiveID funcionando.
+        </p>
 
-<div class="card">
+        <div class="line"></div>
 
-<p>
-Cada pequeña decisión tiene un impacto.
-</p>
-
-<p>
-Elegir una solución digital en lugar de cientos o miles de tarjetas impresas ayuda a reducir el consumo de papel, tinta y otros recursos asociados a la impresión tradicional.
-</p>
-
-<p>
-Para muchas personas y empresas esto no es solamente una decisión práctica, sino también una declaración de principios.
-</p>
-
-<p>
-Inter‑ActiveID se hospeda en servidores cuya compañía compra créditos de energía renovable para compensar la energía utilizada por su sitio web.
-</p>
-
-<p>
-Al utilizar Inter‑ActiveID, su negocio reduce su huella de carbono y su empresa está más cerca de ser carbono neutral.
-</p>
-
-<p>
-Porque innovar no solamente significa adoptar nuevas tecnologías, también significa asumir responsabilidad con el futuro.
-</p>
-
-</div>
-
+        <div class="cta-wrap">
+            <a class="btn-premium" href="https://inter-activeid.com/IAID-Inter-ActiveID/" target="_blank" rel="noopener noreferrer">
+                https://inter-activeid.com/IAID-Inter-ActiveID/
+            </a>
+        </div>
+    </div>
 </div>
 
 <div class="lang-en">
+    <h2>See it in action</h2>
 
-<h2>Environmentally responsible</h2>
+    <div class="card">
+        <p>
+            Reading about it is one thing; tapping through it on your phone is another. Open this live example and feel how an Inter‑ActiveID works.
+        </p>
 
-<div class="card">
+        <div class="line"></div>
 
-<p>
-Every small decision creates an impact.
-</p>
-
-<p>
-Choosing a digital solution instead of hundreds or thousands of printed business cards helps reduce paper consumption, printing materials and waste.
-</p>
-
-<p>
-For many businesses this is not only a practical decision but also a statement of values.
-</p>
-
-<p>
-Inter‑ActiveID is hosted on servers whose provider purchases renewable energy credits to offset the energy consumed by your website.
-</p>
-
-<p>
-By using Inter‑ActiveID, your business reduces its carbon footprint and moves closer to becoming carbon neutral.
-</p>
-
-<p>
-Because innovation is not only about adopting new technologies, it is also about taking responsibility for the future.
-</p>
-
-</div>
-
+        <div class="cta-wrap">
+            <a class="btn-premium" href="https://inter-activeid.com/IAID-Inter-ActiveID/" target="_blank" rel="noopener noreferrer">
+                https://inter-activeid.com/IAID-Inter-ActiveID/
+            </a>
+        </div>
+    </div>
 </div>
 
 </section>
-
-<!-- PROGRAMA DE REFERIDOS -->
-
-<section class="section">
-
-<div class="lang-es">
-
-<h2>Programa de referidos</h2>
-
-<div class="card">
-
-<div class="quote">
-
-¡No pague renovación anual!<br>
-El programa de referencias Inter‑ActiveID la paga por usted.
-
-</div>
-
-<p>
-Le pagamos por promocionarse con SUS clientes.
-</p>
-
-<p>
-Por cada cliente referido que adquiera una Tarjeta Interactiva de Negocios Inter‑ActiveID, le reconocemos un monto equivalente a ¢10.000 colones costarricenses.
-</p>
-
-<p>
-En primera instancia, este monto será aplicado a la renovación de su membresía hasta completar los ¢40.000 correspondientes a la renovación anual.
-</p>
-
-<p>
-Posteriormente, a partir de la quinta referencia efectiva, usted recibirá una transferencia equivalente a ¢10.000 colones costarricenses por cada nuevo referido efectivo.
-</p>
-
-<p>
-Al terminar el período anual actual, el conteo comienza nuevamente desde cero para poder aplicar las siguientes referencias efectivas a la renovación del año siguiente.
-</p>
-
-<p>
-Esto aplica para cada una de las Tarjetas Interactivas de Negocio de forma individual.
-</p>
-
-</div>
-
-</div>
-
-<div class="lang-en">
-
-<h2>Referral program</h2>
-
-<div class="card">
-
-<div class="quote">
-
-Stop paying annual renewals.<br>
-The Inter‑ActiveID referral program can pay them for you.
-
-</div>
-
-<p>
-Get rewarded for promoting your business while recommending Inter‑ActiveID.
-</p>
-
-<p>
-For every successful referral that purchases an Inter‑ActiveID Business Card, a credit equivalent to ₡10,000 Costa Rican colones is recognized.
-</p>
-
-<p>
-The first ₡40,000 earned through referrals is applied toward your annual renewal fee.
-</p>
-
-<p>
-Starting with the fifth successful referral, rewards may be received as direct payments.
-</p>
-
-<p>
-At the end of each annual period, referral accumulation restarts for the next membership cycle.
-</p>
-
-<p>
-This applies individually to each Inter‑ActiveID membership.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- EJEMPLO -->
-
-<section class="section">
-
-<div class="lang-es">
-
-<h2>Vea Inter‑ActiveID en acción</h2>
-
-<div class="card">
-
-<p>
-La mejor forma de comprender Inter‑ActiveID es experimentarlo.
-</p>
-
-<p>
-Explore una implementación real y vea cómo la presencia empresarial, la facilidad de contacto y la recordación de marca trabajan juntas en una sola experiencia.
-</p>
-
-<div class="line"></div>
-
-<div class="cta-wrap">
-<a class="btn-premium" href="https://inter-activeid.com/IAID-Inter-ActiveID/" target="_blank" rel="noopener noreferrer">
-https://inter-activeid.com/IAID-Inter-ActiveID/
-</a>
-</div>
-
-</div>
-
-</div>
-
-<div class="lang-en">
-
-<h2>See Inter‑ActiveID in action</h2>
-
-<div class="card">
-
-<p>
-The best way to understand Inter‑ActiveID is to experience it.
-</p>
-
-<p>
-Explore a real implementation and discover how business presence, accessibility and brand recall work together.
-</p>
-
-<div class="line"></div>
-
-<div class="cta-wrap">
-<a class="btn-premium" href="https://inter-activeid.com/IAID-Inter-ActiveID/" target="_blank" rel="noopener noreferrer">
-https://inter-activeid.com/IAID-Inter-ActiveID/
-</a>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- CTA FINAL -->
 
 <section class="hero">
 
 <div class="lang-es">
-
-<h1>
-La reunión termina.<br>
-<span class="accent">La presencia de tu negocio no.</span>
-</h1>
-
-<p>
-Inter‑ActiveID ayuda a transformar una simple presentación en una presencia empresarial duradera.
-</p>
-
-<p>
-Manténgase accesible.<br>
-Manténgase memorable.<br>
-Manténgase conectado.
-</p>
-
-<div class="quote">
-
-Crear en la mente de su cliente un lugar especial para diferenciar su empresa o negocio del resto.
-
-</div>
-
+    <h1>
+        La reunión termina.<br>
+        <span class="accent">La presencia de tu negocio no.</span>
+    </h1>
 </div>
 
 <div class="lang-en">
-
-<h1>
-The Meeting Ends.<br>
-<span class="accent">Your Business Presence Doesn't.</span>
-</h1>
-
-<p>
-Inter‑ActiveID helps transform a simple introduction into a lasting business presence.
-</p>
-
-<p>
-Stay accessible.<br>
-Stay memorable.<br>
-Stay connected.
-</p>
-
-<div class="quote">
-
-Create a special place in the customer's mind that helps differentiate your business from the rest.
-
-</div>
-
+    <h1>
+        The Meeting Ends.<br>
+        <span class="accent">Your Business Presence Doesn't.</span>
+    </h1>
 </div>
 
 </section>
@@ -1501,23 +989,13 @@ Create a special place in the customer's mind that helps differentiate your busi
 <footer>
 
 <div class="lang-es">
-
-<h3>Inter‑ActiveID</h3>
-
-<p>
-Presencia empresarial más allá de la reunión
-</p>
-
+    <h3>Inter‑ActiveID</h3>
+    <p>Presencia empresarial más allá de la reunión</p>
 </div>
 
 <div class="lang-en">
-
-<h3>Inter‑ActiveID</h3>
-
-<p>
-Business presence beyond the meeting
-</p>
-
+    <h3>Inter‑ActiveID</h3>
+    <p>Business presence beyond the meeting</p>
 </div>
 
 </footer>
@@ -1544,6 +1022,7 @@ function setLanguage(lang){
         btnEn.classList.toggle('active', lang === 'en');
     }
 
+    document.documentElement.lang = lang;
     localStorage.setItem('preferredLanguage', lang);
 }
 
