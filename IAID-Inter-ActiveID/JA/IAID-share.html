@@ -884,12 +884,17 @@
           <button id="btn-en" class="lang-btn" type="button" onclick="setLanguage('en')" aria-label="Change language to English">
             EN
           </button>
+
+          <button id="btn-pt" class="lang-btn" type="button" onclick="setLanguage('pt')" aria-label="Mudar idioma para português">
+            PT
+          </button>
         </div>
       </div>
 
       <h1>
         <span class="lang-es">Comparta su Inter-ActiveID</span>
         <span class="lang-en">Share your Inter-ActiveID</span>
+        <span class="lang-pt">Compartilhe seu Inter-ActiveID</span>
       </h1>
 
       <p class="intro">
@@ -899,6 +904,9 @@
         <span class="lang-en">
           Enter a name and phone number. When you send the IAID through WhatsApp, that contact will be automatically saved to the list.
         </span>
+        <span class="lang-pt">
+          Digite um nome e um telefone. Ao enviar o IAID pelo WhatsApp, esse contato será salvo automaticamente na lista.
+        </span>
       </p>
 
       <div class="form-grid">
@@ -906,6 +914,7 @@
           <label for="personName">
             <span class="lang-es">Nombre</span>
             <span class="lang-en">Name</span>
+            <span class="lang-pt">Nome</span>
           </label>
 
           <input
@@ -913,6 +922,7 @@
             id="personName"
             data-placeholder-es="Nombre de la persona"
             data-placeholder-en="Person's name"
+            data-placeholder-pt="Nome da pessoa"
             placeholder="Nombre de la persona"
             autocomplete="name"
           />
@@ -922,6 +932,7 @@
           <label for="countryInput">
             <span class="lang-es">País</span>
             <span class="lang-en">Country</span>
+            <span class="lang-pt">País</span>
           </label>
 
           <div class="country-field-row">
@@ -935,6 +946,7 @@
                 aria-controls="countryOptions"
                 data-placeholder-es="Buscar país o código..."
                 data-placeholder-en="Search country or code..."
+                data-placeholder-pt="Buscar país ou código..."
                 placeholder="Buscar país o código..."
               />
               <ul id="countryOptions" class="country-options" role="listbox" hidden></ul>
@@ -955,6 +967,7 @@
           <label for="phoneNumber">
             <span class="lang-es">Teléfono</span>
             <span class="lang-en">Phone</span>
+            <span class="lang-pt">Telefone</span>
           </label>
 
 		  <div class="phone-field-row">
@@ -968,6 +981,7 @@
               id="phoneNumber"
               data-placeholder-es="Número local (sin código de país)"
               data-placeholder-en="Local number (without country code)"
+              data-placeholder-pt="Número local (sem código do país)"
               placeholder="Número local (sin código de país)"
               autocomplete="tel-national"
               inputmode="numeric"
@@ -989,6 +1003,7 @@
             <label for="iaidMessageText">
               <span class="lang-es">Mensaje a enviar</span>
               <span class="lang-en">Message to send</span>
+              <span class="lang-pt">Mensagem a enviar</span>
             </label>
 
             <div class="message-header-actions">
@@ -1000,6 +1015,7 @@
               >
                 <span class="lang-es">Restablecer</span>
                 <span class="lang-en">Reset</span>
+                <span class="lang-pt">Redefinir</span>
               </button>
 
               <button
@@ -1018,6 +1034,7 @@
             rows="4"
             data-placeholder-es="El mensaje se generará automáticamente. Puede editarlo antes de enviar."
             data-placeholder-en="The message will be generated automatically. You may edit it before sending."
+            data-placeholder-pt="A mensagem será gerada automaticamente. Você pode editá-la antes de enviar."
             placeholder="El mensaje se generará automáticamente. Puede editarlo antes de enviar."
           ></textarea>
         </div>
@@ -1027,11 +1044,13 @@
         <button id="sendAndSaveContactBtn" class="btn" type="button" onclick="sendIAIDAndSaveContact()">
           <span class="lang-es">Enviar IAID y guardar contacto</span>
           <span class="lang-en">Send IAID and save contact</span>
+          <span class="lang-pt">Enviar IAID e salvar contato</span>
         </button>
 
         <button id="shareOtherAppsBtn" class="btn secondary" type="button" onclick="shareIAIDViaOtherApps()" hidden>
           <span class="lang-es">Compartir por otra app</span>
           <span class="lang-en">Share via other app</span>
+          <span class="lang-pt">Compartilhar por outro app</span>
         </button>
       </div>
 
@@ -1042,11 +1061,13 @@
           <div class="saved-list-title">
             <span class="lang-es">Nombres y teléfonos guardados</span>
             <span class="lang-en">Saved names and phone numbers</span>
+            <span class="lang-pt">Nomes e telefones salvos</span>
           </div>
 
           <div id="savedCount" class="saved-count">
             <span class="lang-es">0 contactos guardados</span>
             <span class="lang-en">0 saved contacts</span>
+            <span class="lang-pt">0 contatos salvos</span>
           </div>
         </div>
 
@@ -1055,6 +1076,7 @@
           readonly
           data-placeholder-es="Aquí aparecerán los nombres y teléfonos guardados."
           data-placeholder-en="Saved names and phone numbers will appear here."
+          data-placeholder-pt="Os nomes e telefones salvos aparecerão aqui."
           placeholder="Aquí aparecerán los nombres y teléfonos guardados."
           aria-label="Nombres y teléfonos guardados"
         ></textarea>
@@ -1071,29 +1093,34 @@
           <span id="editToggleText" class="edit-toggle-text">
             <span class="lang-es">Bloqueado. Toque el candado para editar los nombres y teléfonos.</span>
             <span class="lang-en">Locked. Tap the lock to edit the names and phone numbers.</span>
+            <span class="lang-pt">Bloqueado. Toque no cadeado para editar os nomes e telefones.</span>
           </span>
         </div>
 
         <p id="editWarning" class="edit-warning" hidden>
           <span class="lang-es">Modo edición activado. Los cambios se guardan automáticamente.</span>
           <span class="lang-en">Edit mode is active. Changes are saved automatically.</span>
+          <span class="lang-pt">Modo de edição ativado. As alterações são salvas automaticamente.</span>
         </p>
 
         <div class="button-stack">
           <button id="sendSavedListBtn" class="btn hidden-btn" type="button" onclick="sendSavedContactsList()">
             <span class="lang-es">Enviar lista a mi celular</span>
             <span class="lang-en">Send list to my phone</span>
+            <span class="lang-pt">Enviar lista para meu celular</span>
           </button>
 
           <button id="clearSavedListBtn" class="btn danger hidden-btn" type="button" onclick="clearSavedContactsList()">
             <span class="lang-es">Limpiar nombres y teléfonos</span>
             <span class="lang-en">Clear names and phone numbers</span>
+            <span class="lang-pt">Limpar nomes e telefones</span>
           </button>
         </div>
 
         <p class="helper-text">
           <span class="lang-es">La lista se guarda en este dispositivo aunque cierre o refresque la página.</span>
           <span class="lang-en">The list stays saved on this device even if you close or refresh the page.</span>
+          <span class="lang-pt">A lista permanece salva neste dispositivo mesmo se você fechar ou atualizar a página.</span>
         </p>
       </div>
     </section>
@@ -1102,11 +1129,13 @@
       <button class="btn secondary" type="button" onclick="window.location.reload();">
         <span class="lang-es">Refrescar</span>
         <span class="lang-en">Refresh</span>
+        <span class="lang-pt">Atualizar</span>
       </button>
 
       <a href="./index.html" class="btn secondary" role="button">
         <span class="lang-es">Volver</span>
         <span class="lang-en">Go Back</span>
+        <span class="lang-pt">Voltar</span>
       </a>
     </div>
   </main>
@@ -1125,6 +1154,7 @@
     <h2 id="editConfirmTitle">
       <span class="lang-es">Confirmar edición</span>
       <span class="lang-en">Confirm editing</span>
+      <span class="lang-pt">Confirmar edição</span>
     </h2>
 
     <p id="editConfirmText">
@@ -1134,17 +1164,22 @@
       <span class="lang-en">
         You are about to edit the saved names and phone numbers. Do you want to continue?
       </span>
+      <span class="lang-pt">
+        Você está prestes a editar os nomes e telefones salvos. Deseja continuar?
+      </span>
     </p>
 
     <div class="modal-actions">
       <button id="confirmEditYesBtn" class="btn" type="button">
         <span class="lang-es">Sí, continuar</span>
         <span class="lang-en">Yes, continue</span>
+        <span class="lang-pt">Sim, continuar</span>
       </button>
 
       <button id="confirmEditNoBtn" class="btn secondary" type="button">
         <span class="lang-es">No, cancelar</span>
         <span class="lang-en">No, cancel</span>
+        <span class="lang-pt">Não, cancelar</span>
       </button>
     </div>
   </section>
@@ -1181,11 +1216,13 @@
     <h2 id="qrModalTitle">
       <span class="lang-es">Código QR</span>
       <span class="lang-en">QR Code</span>
+      <span class="lang-pt">Código QR</span>
     </h2>
 
     <p id="qrModalText">
       <span class="lang-es">Escanee este código para abrir la Tarjeta Interactiva Inter-ActiveID.</span>
       <span class="lang-en">Scan this code to open the Inter-ActiveID Interactive Card.</span>
+      <span class="lang-pt">Escaneie este código para abrir o Cartão Interativo Inter-ActiveID.</span>
     </p>
 
     <img src="./QR_code.svg" alt="QR code" />
@@ -1193,6 +1230,7 @@
     <button class="btn secondary qr-modal-close" type="button" onclick="closeQrModal()">
       <span class="lang-es">Cerrar</span>
       <span class="lang-en">Close</span>
+      <span class="lang-pt">Fechar</span>
     </button>
   </section>
 
@@ -1255,7 +1293,9 @@
             return `Hola ${name}. Te comparto mi Tarjeta Interactiva de Negocios Inter-ActiveID: ${url}`;
           },
           notifyMessage: function (listText) {
-            return `Lista de contactos Inter-ActiveID:\n\n${listText}`;
+            return `Lista de contactos Inter-ActiveID:
+
+${listText}`;
           }
         },
 
@@ -1292,7 +1332,48 @@
             return `Hi ${name}. I am sharing my Inter-ActiveID Interactive Business Card with you: ${url}`;
           },
           notifyMessage: function (listText) {
-            return `Inter-ActiveID contact list:\n\n${listText}`;
+            return `Inter-ActiveID contact list:
+
+${listText}`;
+          }
+        },
+
+        pt: {
+          documentTitle: "Compartilhar Inter-ActiveID",
+          namePlaceholder: "Nome da pessoa",
+          phonePlaceholder: "Número local (sem código do país)",
+          countryPlaceholder: "Buscar país ou código...",
+          messagePlaceholder: "A mensagem será gerada automaticamente. Você pode editá-la antes de enviar.",
+          savedPlaceholder: "Os nomes e telefones salvos aparecerão aqui.",
+          missingFields: "Digite nome e telefone antes de enviar.",
+          missingCountry: "Selecione um país antes de enviar.",
+          invalidPhone: "Digite um número de telefone válido.",
+          noCountryMatches: "Sem resultados",
+          lockCountryLabel: "Bloquear país",
+          unlockCountryLabel: "Desbloquear país",
+          lockMessageLabel: "Bloquear mensagem",
+          unlockMessageLabel: "Desbloquear mensagem",
+          contactSaved: "Contato salvo. O WhatsApp será aberto para enviar o IAID.",
+          contactSavedShared: "Contato salvo. Escolha um app para compartilhar o IAID.",
+          shareCancelled: "O compartilhamento por outro app foi cancelado.",
+          shareFailed: "Não foi possível abrir o painel de compartilhamento.",
+          listEmpty: "Ainda não há nomes nem telefones salvos.",
+          listSent: "O WhatsApp será aberto para enviar a lista completa.",
+          listCleared: "Lista limpa com sucesso.",
+          editCancelled: "Edição cancelada.",
+		  phoneModeToTextLabel: "Mudar para modo texto para ditado",
+          phoneModeToNumericLabel: "Mudar para modo numérico",
+          savedCountSingular: "1 contato salvo",
+          savedCountPlural: function (count) {
+            return `${count} contatos salvos`;
+          },
+          iaidMessage: function (name, url) {
+            return `Olá ${name}. Compartilho meu Cartão de Visita Interativo Inter-ActiveID: ${url}`;
+          },
+          notifyMessage: function (listText) {
+            return `Lista de contatos Inter-ActiveID:
+
+${listText}`;
           }
         }
       };
@@ -1524,6 +1605,11 @@
         { iso2:"ZW", en:"Zimbabwe", es:"Zimbabue", code:"263" }
       ];
 
+      const ptRegionNames =
+        typeof Intl !== "undefined" && Intl.DisplayNames
+          ? new Intl.DisplayNames(["pt"], { type: "region" })
+          : null;
+
       let selectedCountry = null;
       let countryLocked = false;
 
@@ -1537,7 +1623,12 @@
       }
 
       function countryDisplayName(country) {
-        return getLanguage() === "en" ? country.en : country.es;
+        const lang = getLanguage();
+        if (lang === "en") return country.en;
+        if (lang === "pt") {
+          return (ptRegionNames && ptRegionNames.of(country.iso2)) || country.es;
+        }
+        return country.es;
       }
 
       function countryLabel(country) {
@@ -1562,6 +1653,7 @@
           : COUNTRIES.filter((c) =>
               c.en.toLowerCase().includes(q) ||
               c.es.toLowerCase().includes(q) ||
+              countryDisplayName(c).toLowerCase().includes(q) ||
               c.iso2.toLowerCase() === q ||
               c.code.includes(q)
             );
@@ -1634,7 +1726,7 @@
         applyCountryLockUI();
       };
 
-let phoneTextMode = false;
+      let phoneTextMode = false;
 
       function applyPhoneInputModeUI() {
         const input = getElement("phoneNumber");
@@ -1685,7 +1777,6 @@ let phoneTextMode = false;
         }
         applyPhoneInputModeUI();
       }
-
 
       async function detectCountryViaIP() {
         try {
@@ -1790,7 +1881,7 @@ let phoneTextMode = false;
       function getLanguage() {
         try {
           const savedLanguage = localStorage.getItem(STORAGE_KEYS.LANGUAGE);
-          return savedLanguage === "en" ? "en" : "es";
+          return (savedLanguage === "en" || savedLanguage === "pt") ? savedLanguage : "es";
         } catch (e) {
           return "es";
         }
@@ -1944,15 +2035,15 @@ let phoneTextMode = false;
           btn.setAttribute(
             "aria-label",
             editUnlocked
-              ? (lang === "en" ? "Lock editing" : "Bloquear edición")
-              : (lang === "en" ? "Unlock to edit" : "Desbloquear para editar")
+              ? (lang === "en" ? "Lock editing" : lang === "pt" ? "Bloquear edição" : "Bloquear edición")
+              : (lang === "en" ? "Unlock to edit" : lang === "pt" ? "Desbloquear para editar" : "Desbloquear para editar")
           );
         }
 
         if (textEl) {
           textEl.innerHTML = editUnlocked
-            ? '<span class="lang-es">Editando. Toque el candado para bloquear.</span><span class="lang-en">Editing. Tap the lock to lock it again.</span>'
-            : '<span class="lang-es">Bloqueado. Toque el candado para editar los nombres y teléfonos.</span><span class="lang-en">Locked. Tap the lock to edit the names and phone numbers.</span>';
+            ? '<span class="lang-es">Editando. Toque el candado para bloquear.</span><span class="lang-en">Editing. Tap the lock to lock it again.</span><span class="lang-pt">Editando. Toque no cadeado para bloquear.</span>'
+            : '<span class="lang-es">Bloqueado. Toque el candado para editar los nombres y teléfonos.</span><span class="lang-en">Locked. Tap the lock to edit the names and phone numbers.</span><span class="lang-pt">Bloqueado. Toque no cadeado para editar os nomes e telefones.</span>';
         }
       }
 
@@ -2368,7 +2459,7 @@ let phoneTextMode = false;
         setStatus(activeCopy.listCleared, "success");
       };
 
-document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("DOMContentLoaded", function () {
         const savedContactsText = getElement("savedContactsText");
         const confirmEditYesBtn = getElement("confirmEditYesBtn");
         const confirmEditNoBtn = getElement("confirmEditNoBtn");

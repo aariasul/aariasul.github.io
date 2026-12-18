@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "inter-activeid-ja-";
-const CACHE_NAME = "inter-activeid-ja-v1";
+const CACHE_NAME = "inter-activeid-ja-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
