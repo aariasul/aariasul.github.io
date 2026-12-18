@@ -185,7 +185,33 @@ body.intro-finished .scroll-track {
     drop-shadow(0 0 30px rgba(89, 49, 235, calc(var(--logo-progress) * 0.35)));
 }
 
+/* Owner name under shrunk logo */
+.owner-name {
+  margin-top: 8px;
+  text-align: center;
+  color: #ffffff;
+  font-family: "Averia Libre", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(30px, 1.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: var(--logo-shrink);
+  transform: translateY(calc((1 - var(--logo-shrink)) * -8px));
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(89, 49, 235, 0.45);
+  transition:
+    opacity 900ms var(--soft-ease) 500ms,
+    transform 900ms var(--soft-ease) 500ms;
+}
 
+@media (max-width: 760px) {
+  .owner-name {
+    margin-top: 6px;
+    font-size: clamp(25px, 3.8vw, 17px);
+  }
+}
 
 /* Pen */
 .pen-wrap {
@@ -1132,6 +1158,7 @@ body.intro-finished .intro-stage::after {
 
     <div class="logo-wrap" aria-hidden="true">
       <img src="../Inter-ActiveID-logo.svg" alt="Inter-ActiveID logo" />
+	  <div class="owner-name">Ing. Juan Arias</div>
     </div>
 
     <div class="pen-wrap" aria-hidden="true">
